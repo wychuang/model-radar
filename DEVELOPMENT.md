@@ -21,11 +21,11 @@ model-radar-seed.mjs
   -> update-model-radar.mjs checks fixed public pages
   -> model-radar-snapshot.mjs
   -> model-radar.mjs validates and ranks each metric
-  -> app.mjs renders V1 / app-v2.mjs renders the V2 research desk
+  -> app.mjs renders classic.html / app-v2.mjs renders the V2 research desk
   -> radar-layout.mjs projects truthful benchmark/freshness coordinates
   -> model-profile.mjs builds five-axis profiles and missing-data reasons
   -> model-choice.mjs ranks use-case choices with explicit weights and coverage gates
-  -> app-radar.mjs renders the local radar observatory
+  -> app-radar.mjs renders the radar homepage
 ```
 
 The updater records source status only. Curated models, events, prices, and
@@ -49,7 +49,7 @@ benchmark values remain unchanged until reviewed in the seed file.
 - `src/model-frontier.mjs`: raw intelligence/output-price dominance, Pareto frontier, and inclusive budget/ability filters; missing evidence never participates in dominance.
 - `src/frontier-view.mjs`: the model kill line, persistent plot geometry, selectable points, rival explanations, and shortlist.
 - `src/app-radar.mjs`: linked radar, five-axis profile, metric, ranking, inspector, event, cadence, and source interactions.
-- `radar.html` and `styles-radar.css`: published radar-first entry with a direct switch to the Apple-inspired research desk.
+- `index.html` and `styles-radar.css`: published radar-first entry with a direct switch to the Apple-inspired research desk.
 - `scripts/update-model-radar.mjs`: serial low-frequency source checker and snapshot writer.
 - `.github/workflows/model-radar.yml`: daily snapshot refresh.
 - GitHub Pages: branch deployment from the `main` repository root.
@@ -79,29 +79,28 @@ picker may scroll inside its own boundary on narrow screens; the document itself
 must not gain horizontal overflow. Metric tabs support Left/Right/Home/End, and
 ranking rows support Up/Down/Home/End. The main picker must contain the same seven
 metrics as the radar page. Specialist evidence only renders measured rows for the
-selected model, and the `RADAR VIEW` link must remain visible on mobile.
+selected model, and the `模型雷达` link must remain visible on mobile.
 
 运行 `npm start` 后，在 1440px、768px 和 375px 下检查 `/v2.html`。窄屏时指标
 选择器允许在控件内部横向滚动，页面本身不能出现横向溢出。指标标签支持
 Left/Right/Home/End，排名行支持 Up/Down/Home/End。主指标必须与雷达页保持同样的
-七项口径；专项证据仅显示所选模型已有实测值的项目；移动端保留 `RADAR VIEW` 入口。
+七项口径；专项证据仅显示所选模型已有实测值的项目；移动端保留 `模型雷达` 入口。
 
 ## Radar Edition Verification / 雷达版验证
 
-Run `npm start`, then inspect `/radar.html` at desktop and narrow viewports.
+Run `npm start`, then inspect `/` at desktop and narrow viewports.
 Verify that changing metrics moves model signals, lower-is-better metrics still
 place better values toward the right, missing measurements stay in `NO SIGNAL`,
 radar/leader/inspector selection remains linked, and incomplete five-axis
 profiles never close across a missing dimension. In dense top-score clusters,
-selected/top-three labels must stay disjoint, avoid model nodes, and retain
-visible connector lines. At 2560px width, the scan sweep must reach the farthest
+show one temporary hover or focus label with its connector. At 2560px width, the scan sweep must reach the farthest
 corner of the measured radar field. The four decision modes must update the
 winner and automatic comparison without exposing a manual pair selector.
 
-运行 `npm start` 后，在桌面与窄屏视口检查 `/radar.html`。确认切换指标会移动模型
+运行 `npm start` 后，在桌面与窄屏视口检查 `/`。确认切换指标会移动模型
 信号；越低越优的指标仍把更优值放在右侧；缺失测量停留在 `NO SIGNAL`；雷达、
 排名和详情选择保持联动；五维剖面遇到缺失维度时不封闭连线。
-高分密集区还需确认选中项与前三名标签互不遮挡、不压住模型节点，并保留清晰引导线。
+高分密集区只显示一个悬浮或键盘聚焦标签及引导线。点选不改坐标，重叠时再点切换。
 在 2560px 宽屏下，扫描束必须覆盖实际雷达区域的最远角。四种选型用途需自动更新首选
 和对手，界面不再提供手动排列组合下拉框。
 
@@ -144,15 +143,14 @@ The price scale is visual only; dominance and budget filters use raw numbers.
 Budget is an inclusive maximum; intelligence is an inclusive minimum. The shortlist
 contains only frontier models satisfying both. Filtering never hides or relocates dots.
 
-快速检查：点 DeepSeek-V4 Pro 0813，应显示 GLM-5.3 Flash 输出价便宜 $3.46、智能高 5.63 分
-（2026-09-10 的 AA v4.3 与高峰价格记录，数据更新后以记录为准）。预算调到 0 应显示空结果；用 Tab、
-方向键操作滑块和模型选择器，移动端也可用下拉框选择重叠的模型点。
+打开 `/?budget=5&min=50&model=openai-gpt-6-1-terra#value-frontier`，12 月 13 日快照中应只有 GPT-6.1 Terra 入选。将预算调到 0 可验空结果，重置后选择 GPT-6.3 Astra 可见同价差 0.74 分。旧入口 `radar.html` 保留查询参数与锚点。
 
+雷达分享使用 `metric`、`model` 和 `skin` 参数，斩杀线分享使用 `model`、`budget`、`min` 和 `skin`。链接保留筛选条件，底层数值会随日后核实的快照更新。手动切换皮肤时才写入 `radar-skin`。新增厂商时同步更新 `assets/marks.svg`，保持 symbol ID 与 provider ID 一致。
 
 ## Curated evidence / 人工核实资料
 
 `curatedAt` is the manual review date, independent of `generatedAt`. Each AA
-intelligence row declares `version: "4.3"`; Terminal-Bench rows declare `version: "4.0"`.
+intelligence row declares `version: "5.0.2"`; Terminal-Bench rows declare `version: "4.1"`.
 The validator rejects mismatched versions, and the metric reader excludes them
 from ranking, profiles, recommendations, and the value frontier. New snapshots
 must not inherit their predecessors' scores. `dateBasis: "observed"` means the
@@ -163,6 +161,4 @@ introductory pricing, peak/off-peak rates, context tiers, or secondary evidence.
 Keep these fields with the price; a release announcement is not automatically
 a pricing source. For context, use `contextSourceId` and `contextAsOf` when verified.
 
-本轮保留 DeepSeek 高峰价，闲时价在条件中注明；Meta 与 Gemini Flash-Lite
-暂采用 AA 的价格记录，不能标为已直接核实官方定价。Arena 当前来源日期为
-2026-09-02，不跟随资料核实日变化。
+本轮按 DeepSeek 高峰价比较，闲时价见详情。订阅专属与未获统一报价的型号不参与价格比较。Arena 使用 2026-11-22 榜单，部分条目来自 AI Rank 转载。FrontierCode-AA 2.0 进入主视图，SWE-Bench Pro 保留为专项。来源检查限于种子文件中列明的 58 个公开 HTTPS 页面，新增地址必须先人工核对。脚本拒绝重定向，检查失败保留已有记录。

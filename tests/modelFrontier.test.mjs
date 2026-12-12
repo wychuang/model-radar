@@ -45,11 +45,11 @@ test("budget and intelligence filters are inclusive and retain the global compar
 test("curated data has traceable dominance examples and missing rows remain separate", () => {
   assert.equal(typeof frontier.buildValueFrontier, "function");
   const result = frontier.buildValueFrontier(modelRadarSnapshot);
-  const flash = result.frontier.find((row) => row.id === "zhipu-glm-5-3-flash");
-  const pro = result.comparable.find((row) => row.id === "deepseek-v4-pro");
-  assert.ok(flash);
-  assert.ok(pro.dominatedBy.includes(flash.id));
-  assert.equal(flash.price, 0.5);
-  assert.equal(flash.intelligence, 41.91);
+  const fable = result.frontier.find((row) => row.id === "anthropic-claude-fable-5-2");
+  const astra = result.comparable.find((row) => row.id === "openai-gpt-6-3-astra");
+  assert.ok(fable && astra);
+  assert.equal(fable.price, astra.price);
+  assert.ok(astra.dominatedBy.includes(fable.id));
+  assert.equal(Number((fable.intelligence - astra.intelligence).toFixed(2)), 0.74);
   assert.ok(result.missing.some((row) => row.id === "cohere-command-a-plus"));
 });

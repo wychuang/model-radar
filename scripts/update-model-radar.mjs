@@ -118,7 +118,7 @@ async function defaultFetchText(url) {
   try {
     const response = await fetch(url, {
       signal: controller.signal,
-      redirect: "follow",
+      redirect: "error",
       headers: {
         "accept": "text/html,application/json,text/plain;q=0.9,*/*;q=0.5",
         "user-agent": "model-radar/0.2 low-frequency public-source checker"
@@ -135,37 +135,41 @@ async function defaultFetchText(url) {
   }
 }
 
-function isAllowedOfficialUrl(rawUrl) {
+export function isAllowedOfficialUrl(rawUrl) {
   const url = new URL(rawUrl);
   const allowedHosts = new Set([
     "openai.com",
     "developers.openai.com",
-    "www.anthropic.com",
     "platform.claude.com",
-    "deepmind.google",
     "ai.google.dev",
-    "x.ai",
     "docs.x.ai",
     "api-docs.deepseek.com",
     "www.kimi.com",
     "platform.kimi.ai",
     "docs.mistral.ai",
+    "legal.mistral.ai",
     "qwen.ai",
     "www.qwencloud.com",
-    "ai.meta.com",
+    "docs.qwencloud.com",
+    "dev.meta.ai",
+    "research.meta.ai",
     "docs.cohere.com",
-    "aws.amazon.com",
+    "docs.aws.amazon.com",
+    "www.minimax.io",
+    "platform.minimax.io",
+    "developer.ant-ling.com",
+    "huggingface.co",
     "z.ai",
     "docs.z.ai",
     "artificialanalysis.ai",
     "arena.ai",
+    "airanks.app",
     "www.swebench.com",
-    "www.tbench.ai",
-    "arcprize.org",
     "agents-last-exam.org"
   ]);
 
-  return url.protocol === "https:" && allowedHosts.has(url.hostname);
+  return url.protocol === "https:" && allowedHosts.has(url.hostname)
+    && modelRadarSeed.sources.some((source) => source.url === rawUrl);
 }
 
 async function writeSnapshot(outputPath, snapshot) {

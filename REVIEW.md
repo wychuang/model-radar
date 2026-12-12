@@ -117,3 +117,13 @@
 浏览器已核对更新后的雷达与斩杀线，17 个点、39 个来源正常渲染；点 Pro 0813 的差价、分差与峰谷说明正确。375px 手机宽度下，雷达和研究桌面没有横向溢出；研究桌面点 Gemini 3.8 Flash 可直接看到优惠截止及后续价格。首页同步显示 20 个模型和 9 月 10 日数据，浏览器未报告脚本错误。
 
 本轮模型资料、斩杀线、来源检查改进和说明文档已获确认，发布目标为 `main`；GitHub Pages 沿用根目录发布，部署结果以仓库的 Pages 构建记录为准。
+
+## 2026 年 12 月 13 日 · 首页与数据更新
+
+我把雷达移到 [Pages 首页](https://wychuang.github.io/model-radar/)，将原首页留在 [经典榜单](https://wychuang.github.io/model-radar/classic.html)。点最新发布可以直接看模型详情。既有的雷达链接仍保留原锚点。三套皮肤共用布局与数据。
+
+我按 [Artificial Analysis](https://artificialanalysis.ai/models) 的 v5.0.2 重新匹配型号。31 款模型中 29 款有可比的智力成绩，28 款可以同时比较输出价格。FrontierCode-AA 2.0 覆盖 24 款，因此进入七项主视图及编程用途的 10% 工程权重。SWE-Bench Pro 的历史成绩留在专项证据中。[Arena](https://arena.ai/leaderboard/chat/text) 使用 11 月 22 日榜单，部分条目依赖 [AI Rank 转载](https://airanks.app/models/top-rated)，保留原日期。
+
+我用 [5 美元、50 分](https://wychuang.github.io/model-radar/?budget=5&min=50&model=openai-gpt-6-1-terra#value-frontier) 检查筛选。该日快照只有 GPT-6.1 Terra 通过。调高预算会增加候选，不会移动散点。订阅制或缺少统一价格的模型仍可在雷达上选中。
+
+此次整理扩大了固定来源表。58 个页面中有 15 个沿用 12 月 12 日同网址的成功检查结果，另 43 个初始标为未检查，后续由每日任务补充。人工资料核实、榜单原始日期与脚本最近访问日期分别展示。

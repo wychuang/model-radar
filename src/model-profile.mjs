@@ -20,15 +20,15 @@ const MISSING_REASONS = {
     short: "榜单未确认",
     detail: "当前已核对榜单未找到完全同名、同版本条目。"
   },
-  "swebench-pro": {
+  "frontier-code": {
     code: "comparable-result-unpublished",
     short: "未公布同口径成绩",
-    detail: "当前官方资料未确认同版本、同 benchmark 口径的成绩。"
+    detail: "尚未确认这一型号在 FrontierCode-AA 2.0 的成绩。"
   },
   terminalbench: {
     code: "comparable-result-unpublished",
     short: "未公布同口径成绩",
-    detail: "当前资料未确认同版本、同 AA 框架的 Terminal-Bench 4.0 成绩。"
+    detail: "当前资料未确认同版本、同 AA 框架的 Terminal-Bench 4.1 成绩。"
   },
   "output-speed": {
     code: "independent-speed-unconfirmed",

@@ -8,21 +8,21 @@ import { modelRadarSnapshot } from "../src/model-radar-snapshot.mjs";
 test("radar projects higher-is-better metrics toward the right", () => {
   const metric = modelRadarSnapshot.benchmarks.find((entry) => entry.id === "aa-index");
   const ranking = rankModelsByMetric(modelRadarSnapshot, metric.id);
-  const points = projectRadarModels(ranking, metric, "2026-08-06");
-  const leader = points.find((entry) => entry.id === "anthropic-claude-opus-5");
-  const mistral = points.find((entry) => entry.id === "mistral-medium-3-5");
+  const points = projectRadarModels(ranking, metric, "2026-12-13");
+  const leader = points.find((entry) => entry.id === "anthropic-claude-fable-5-2");
+  const mistral = points.find((entry) => entry.id === "mistral-large-4");
 
   assert.ok(leader.radar.x > mistral.radar.x);
   assert.equal(leader.radar.missing, false);
-  assert.equal(leader.radar.ageDays, 13);
+  assert.equal(leader.radar.ageDays, 34);
 });
 
 test("radar inverts lower-is-better metrics without changing raw values", () => {
   const metric = modelRadarSnapshot.benchmarks.find((entry) => entry.id === "output-price");
   const ranking = rankModelsByMetric(modelRadarSnapshot, metric.id);
-  const points = projectRadarModels(ranking, metric, "2026-08-06");
+  const points = projectRadarModels(ranking, metric, "2026-12-13");
   const deepseek = points.find((entry) => entry.id === "deepseek-v4-pro");
-  const fable = points.find((entry) => entry.id === "anthropic-claude-fable-5");
+  const fable = points.find((entry) => entry.id === "anthropic-claude-fable-5-2");
 
   assert.ok(deepseek.radar.x > fable.radar.x);
   assert.equal(deepseek.metricValue, 3.96);
@@ -32,9 +32,9 @@ test("radar inverts lower-is-better metrics without changing raw values", () => 
 test("confirmed measurements leave the no-signal lane", () => {
   const metric = modelRadarSnapshot.benchmarks.find((entry) => entry.id === "terminalbench");
   const ranking = rankModelsByMetric(modelRadarSnapshot, metric.id);
-  const points = projectRadarModels(ranking, metric, "2026-08-06");
-  const openai = points.find((entry) => entry.id === "openai-gpt-5-6-sol");
-  const grok = points.find((entry) => entry.id === "xai-grok-4-6");
+  const points = projectRadarModels(ranking, metric, "2026-12-13");
+  const openai = points.find((entry) => entry.id === "openai-gpt-6-3-astra");
+  const grok = points.find((entry) => entry.id === "xai-grok-4-7");
 
   assert.equal(openai.radar.missing, false);
   assert.ok(openai.radar.x > grok.radar.x);
@@ -132,16 +132,18 @@ test("changing the active model cannot move radar labels", () => {
 test("current Arena leaders stay readable in the real top-score cluster", () => {
   const metric = modelRadarSnapshot.benchmarks.find((entry) => entry.id === "arena-elo");
   const ranking = rankModelsByMetric(modelRadarSnapshot, metric.id);
-  const projected = projectRadarModels(ranking, metric, "2026-08-07");
+  const projected = projectRadarModels(ranking, metric, "2026-12-13");
   const placed = placeRadarLabels(projected, {
     width: 900,
     height: 600,
     labelWidth: 106,
     labelHeight: 44,
     topRankCount: 3,
-    activeId: "anthropic-claude-fable-5"
+    activeId: "anthropic-claude-fable-5-2"
   });
-  const persistent = placed.filter((point) => point.computedRank <= 3 || point.id === "anthropic-claude-fable-5");
+  const persistent = placed.filter((point) =>
+    (Number.isFinite(point.computedRank) && point.computedRank <= 3) || point.id === "anthropic-claude-fable-5-2");
+  assert.equal(persistent.length, 4);
 
   for (let left = 0; left < persistent.length; left += 1) {
     for (let right = left + 1; right < persistent.length; right += 1) {

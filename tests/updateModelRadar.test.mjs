@@ -7,10 +7,20 @@ import { test } from "node:test";
 import {
   buildSourceStatus,
   extractSignals,
+  isAllowedOfficialUrl,
   mergeSourceStatuses,
   runUpdate
 } from "../scripts/update-model-radar.mjs";
 import { modelRadarSeed } from "../src/model-radar-seed.mjs";
+
+test("daily checks only allow the curated HTTPS pages on trusted hosts", () => {
+  for (const { url } of modelRadarSeed.sources) {
+    assert.equal(isAllowedOfficialUrl(url), true, url);
+    assert.equal(isAllowedOfficialUrl(url.replace("https:", "http:")), false);
+    assert.equal(isAllowedOfficialUrl(url + "?unlisted"), false);
+  }
+  assert.equal(isAllowedOfficialUrl("https://arena.ai.example.com/leaderboard/chat/text"), false);
+});
 
 test("extractSignals finds model and benchmark identifiers from watched pages", () => {
   const signals = extractSignals("<main>GPT-5.6, Claude Opus 5, and Terminal-Bench are listed.</main>", [
@@ -28,14 +38,14 @@ test("buildSourceStatus records freshness without live network in tests", async 
   const source = modelRadarSeed.sources.find((item) => item.id === "benchmark-arena");
   const status = await buildSourceStatus(source, {
     fetchedAt,
-    fetchText: async () => "Leaderboard includes Claude-Fable-5 and Qwen3.8."
+    fetchText: async () => "Leaderboard includes gemini-4-carbon and Claude Fable 5.2."
   });
 
   assert.equal(status.id, source.id);
   assert.equal(status.lastCheckedAt, fetchedAt);
   assert.equal(status.ok, true);
   assert.match(status.sha256, /^[a-f0-9]{64}$/);
-  assert.deepEqual(status.foundSignals, ["leaderboard", "claude-fable-5", "qwen3.8"]);
+  assert.deepEqual(status.foundSignals, ["leaderboard", "Gemini 4 Carbon", "Claude Fable 5.2"]);
 });
 
 test("mergeSourceStatuses preserves curated benchmark rows", () => {

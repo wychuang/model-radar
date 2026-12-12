@@ -11,23 +11,22 @@ import { modelRadarSnapshot } from "./model-radar-snapshot.mjs";
 import { initValueFrontier } from "./frontier-view.mjs";
 import { autoMatchModel, CHOICE_MODES, evidenceLabel as choiceEvidenceLabel } from "./model-choice.mjs";
 import { buildModelProfile, missingMetricReason, profileGeometry } from "./model-profile.mjs";
-import { modelAgeDays, placeRadarLabels, projectRadarModels, radarSweepDiameter, shortModelName } from "./radar-layout.mjs";
-import { clockStatusLabel, eventStatusLabel, isoShortDate, shortDate, evidenceSummaryLabel, sourceCheckSummaryLabel, sourceStatusLabel } from "./ui-helpers.mjs";
+import { metricQuality, placeRadarLabels, projectRadarModels, radarSweepDiameter, shortModelName } from "./radar-layout.mjs";
+import { clockStatusLabel, eventStatusLabel, isoShortDate, shortDate, evidenceSummaryLabel, sourceCheckSummaryLabel, sourceStatusLabel, copyView, hitSignal } from "./ui-helpers.mjs";
 
 const today = new Date();
 const view = buildRadarViewModel(modelRadarSnapshot, today);
 const radarMetrics = view.benchmarks.filter((metric) => metric.radar !== false);
-const initialMetric = radarMetrics[0] ?? null;
+const params = new URLSearchParams(location.search);
+const initialMetric = radarMetrics.find(item => item.id === params.get("metric")) ?? radarMetrics[0];
 const initialLeader = initialMetric
   ? rankModelsByMetric(modelRadarSnapshot, initialMetric.id).find((model) => Number.isFinite(model.metricValue))
   : null;
-const initialProfileModel = initialMetric
-  ? rankModelsByMetric(modelRadarSnapshot, initialMetric.id).find((model) => buildModelProfile(modelRadarSnapshot, model)?.complete)
-  : null;
+let selectFrontier;
 
 const state = {
   metricId: initialMetric?.id ?? null,
-  selectedId: initialProfileModel?.id ?? initialLeader?.id ?? view.models[0]?.id ?? null,
+  selectedId: view.models.find(item => item.id === params.get("model"))?.id ?? initialLeader?.id ?? view.models[0]?.id ?? null,
   choiceModeId: CHOICE_MODES[0].id
 };
 
@@ -37,7 +36,7 @@ const elements = {
   metricTabs: document.querySelector("#metric-tabs"),
   coverageReadout: document.querySelector("#coverage-readout"),
   metricAxis: document.querySelector("#metric-axis"),
-  radarCaption: document.querySelector("#radar-caption"),
+  recent: document.querySelector("#recent-models"),
   radarSweep: document.querySelector(".radar-sweep"),
   modelDots: document.querySelector("#model-dots"),
   nowTitle: document.querySelector("#now-title"),
@@ -57,16 +56,115 @@ const elements = {
 function init() {
   document.querySelector("#evidence-summary").textContent = evidenceSummaryLabel(view.evidenceSummary);
   document.querySelector("#source-summary").textContent = sourceCheckSummaryLabel(view.evidenceSummary);
-  elements.snapshotDate.textContent = view.asOfLabel;
-  elements.refreshDate.textContent = `CHECKED ${view.refreshedLabel}`;
+  elements.snapshotDate.textContent = modelRadarSnapshot.curatedAt;
+  document.querySelector("#model-count").textContent = `${view.models.length} 款模型 · ${view.providers.length} 家厂商`;
+  bindTools();
+  renderRecent();
+  elements.refreshDate.textContent = `来源检查 ${view.refreshedLabel}`;
   renderMetricTabs();
+  const currentTab = elements.metricTabs.querySelector('[aria-selected="true"]');
+  if (currentTab && currentTab.offsetLeft + currentTab.offsetWidth > elements.metricTabs.clientWidth) {
+    elements.metricTabs.scrollLeft = currentTab.offsetLeft - elements.metricTabs.offsetLeft;
+  }
   renderMetricWorkspace();
   renderReleaseClocks();
   renderEvents();
   renderSources();
-  initValueFrontier(modelRadarSnapshot);
+  selectFrontier = initValueFrontier(modelRadarSnapshot, state.selectedId, id => selectModel(id, false, true));
   syncRadarSweepGeometry();
   bindResponsiveRadar();
+}
+
+function mark(id) {
+  const svg = createSvgElement("svg", { class: "brand-mark", "aria-hidden": true, viewBox: "0 0 24 24" });
+  svg.append(createSvgElement("use", { href: "./assets/marks.svg#" + id }));
+  return svg;
+}
+
+function renderRecent() {
+  const recent = [...view.models].sort((a, b) => b.releasedAt.localeCompare(a.releasedAt)).slice(0, 5);
+  elements.recent.replaceChildren(...recent.map(model => {
+    const button = createElement("button");
+    button.dataset.modelId = model.id;
+    button.setAttribute("aria-pressed", String(model.id === state.selectedId));
+    button.style.setProperty("--accent", providerById(model.providerId).accent);
+    button.append(mark(model.providerId), createElement("strong", "", model.name),
+      createElement("time", "", model.releasedAt.slice(5).replace("-", " / ")));
+    button.addEventListener("click", () => {
+      selectModel(model.id);
+      const mobile = matchMedia("(max-width: 850px)").matches;
+      (mobile ? elements.modelInspector : document.querySelector("#now")).scrollIntoView({block:"nearest"});
+    });
+    return button;
+  }));
+}
+
+function setRanking(open) {
+  const toggle = document.querySelector("#rank-expand");
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.textContent = open ? "收起排名 ↑" : "全部排名 ↓";
+  document.querySelector(".command-strip").classList.toggle("expanded", open);
+  if (!open) {
+    const selected = elements.leaderList.querySelector('[aria-pressed=true]');
+    if (selected) elements.leaderList.scrollTop = Math.max(0, selected.offsetTop - 2 * selected.offsetHeight);
+  }
+}
+
+function bindTools() {
+  const skins = document.querySelectorAll("[data-skin]");
+  function applySkin(name) {
+    document.documentElement.dataset.theme = name;
+    for (const btn of skins) btn.setAttribute("aria-pressed", String(btn.dataset.skin === name));
+  }
+  applySkin(document.documentElement.dataset.theme || "lime");
+  for (const btn of skins) btn.addEventListener("click", () => {
+    applySkin(btn.dataset.skin);
+    try { localStorage.setItem("radar-skin", btn.dataset.skin); } catch {}
+  });
+  document.querySelector("#share").addEventListener("click", event => {
+    copyView(event.currentTarget.querySelector("span"), { metric: state.metricId, model: state.selectedId });
+  });
+  const pause = document.querySelector("#pause");
+  function setPaused(value) {
+    pause.title = value ? "继续扫描" : "暂停扫描";
+    pause.setAttribute("aria-label", pause.title);
+    pause.setAttribute("aria-pressed", String(value));
+    document.querySelector(".radar-grid").classList.toggle("paused", value);
+  }
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  setPaused(motion.matches);
+  motion.addEventListener("change", () => setPaused(motion.matches));
+  pause.addEventListener("click", () => setPaused(pause.getAttribute("aria-pressed") !== "true"));
+  const expand = document.querySelector("#expand");
+  function setExpanded(open) {
+    document.querySelector(".instrument").classList.toggle("fullscreen", open);
+    document.body.classList.toggle("viewing", open);
+    expand.title = open ? "还原雷达" : "放大雷达";
+    expand.setAttribute("aria-label", expand.title);
+    expand.setAttribute("aria-pressed", String(open));
+    for (const node of document.querySelectorAll(".mast, .page-heading, .command-strip, .recent, #now ~ section, #evidence, .method-strip")) node.inert = open;
+    syncRadarSweepGeometry();
+    renderMetricWorkspace();
+  }
+  expand.addEventListener("click", () => setExpanded(expand.getAttribute("aria-pressed") !== "true"));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && expand.getAttribute("aria-pressed") === "true") {
+      setExpanded(false);
+      expand.focus();
+    }
+  });
+  const ranks = document.querySelector("#rank-expand");
+  ranks.addEventListener("click", () => setRanking(ranks.getAttribute("aria-expanded") !== "true"));
+  const nav = [...document.querySelectorAll('.mast-nav [href^="#"]')];
+  function updateNav() {
+    const current = nav.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= innerHeight * 0.25).at(-1) ?? nav[0];
+    for (const link of nav) {
+      if (link === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  window.addEventListener("scroll", updateNav, {passive: true});
+  updateNav();
 }
 
 function renderMetricTabs() {
@@ -79,11 +177,8 @@ function renderMetricTabs() {
     button.setAttribute("aria-controls", "model-dots");
     button.setAttribute("aria-selected", String(metric.id === state.metricId));
     button.tabIndex = metric.id === state.metricId ? 0 : -1;
-    button.append(
-      createElement("span", "", String(index + 1).padStart(2, "0")),
-      createElement("strong", "", metric.displayLabel),
-      createElement("small", "", metric.shortLabel)
-    );
+    button.textContent = metric.displayLabel;
+    button.title = metric.description;
     button.addEventListener("click", () => selectMetric(metric.id, true));
     button.addEventListener("keydown", (event) => moveMetricFocus(event, index));
     return button;
@@ -143,25 +238,22 @@ function renderMetricWorkspace() {
 
 function renderCoverage(metric) {
   const coverage = metricCoverage(modelRadarSnapshot, metric.id);
-  const percent = Math.round(coverage.ratio * 100);
-  const meter = createElement("span", "coverage-meter");
-  const fill = createElement("i");
-  fill.style.setProperty("--coverage", `${percent}%`);
-  meter.append(fill);
-
-  elements.coverageReadout.replaceChildren(
-    createElement("strong", "", `${coverage.covered}/${coverage.total}`),
-    createElement("span", "", `COVERAGE ${percent}%`),
-    meter
-  );
+  elements.coverageReadout.textContent = `${coverage.covered}/${coverage.total} 已测`;
 }
 
 function renderAxis(metric) {
-  const direction = metric.direction === "lower" ? "LOWER IS BETTER / INVERTED" : "HIGHER IS BETTER";
-  elements.metricAxis.textContent = `${metric.shortLabel} / ${direction}`;
-  elements.radarCaption.textContent = `X / ${metric.displayLabel.toUpperCase()}`;
-  elements.nowTitle.textContent = metric.displayLabel;
-  elements.methodNote.textContent = `右侧代表 ${metric.displayLabel} 表现更优；上方代表发布时间更近；左侧 N/A 会在模型详情中说明当前缺失原因。`;
+  const direction = metric.direction === "lower" ? "越低" : "越高";
+  elements.metricAxis.textContent = `${metric.displayLabel}${direction} →`;
+  elements.nowTitle.textContent = metric.displayLabel + "排名";
+  elements.methodNote.textContent = metric.description;
+  const ticks = metric.scale === "log" ? [0, 1, 5, 15, metric.max]
+    : metric.id === "aa-index" ? Array.from({length: 1 + metric.max / 10}, (_, i) => i * 10)
+    : Array.from({length: 5}, (_, i) => metric.min + (metric.max - metric.min) * i / 4);
+  document.querySelector("#x-scale").replaceChildren(...ticks.map(value => {
+    const label = createElement("span", "", formatMetricValue(metric, value).replace(" t/s", ""));
+    label.style.left = `${18 + metricQuality(value, metric) * 74}%`;
+    return label;
+  }));
 }
 
 function renderRadar(metric, ranking) {
@@ -172,7 +264,7 @@ function renderRadar(metric, ranking) {
     height: elements.modelDots.clientHeight || 600,
     labelWidth: parseCssPixels(radarStyle.getPropertyValue("--signal-label-width"), 106),
     labelHeight: parseCssPixels(radarStyle.getPropertyValue("--signal-label-height"), 44),
-    topRankCount: 0
+    nodeSize: 28, gap: 23, topRankCount: 0
   });
   const signals = points.map((model) => {
     const provider = model.provider ?? providerById(model.providerId);
@@ -191,9 +283,6 @@ function renderRadar(metric, ranking) {
     button.style.setProperty("--link-angle", `${model.radar.linkAngle}deg`);
     button.style.setProperty("--accent", model.accent ?? provider?.accent ?? "#ece7d6");
     button.style.setProperty("--accent-text", model.accentText ?? provider?.accentText ?? "#11120f");
-    button.title = model.radar.missing
-      ? `${model.name} / N/A / ${missingMetricReason(metric.id).short}`
-      : `${model.name} / ${formatMetricValue(metric, model.metricValue)}`;
     button.setAttribute("aria-pressed", String(model.id === state.selectedId));
     button.setAttribute("aria-label", radarAriaLabel(model, metric));
 
@@ -205,8 +294,10 @@ function renderRadar(metric, ranking) {
     );
     const link = createElement("span", "signal-link");
     link.setAttribute("aria-hidden", "true");
-    button.append(link, createElement("span", "signal-node"), label);
-    button.addEventListener("click", () => selectModel(model.id, false));
+    const marker = createElement("span", "signal-node");
+    marker.append(mark(model.providerId));
+    button.append(link, marker, label);
+    button.addEventListener("click", event => selectModel(hitSignal(event).dataset.modelId, false));
     return button;
   });
 
@@ -232,11 +323,10 @@ function syncRadarSweepGeometry() {
 }
 
 function renderLeaders(metric, ranking) {
-  const covered = ranking.filter((model) => Number.isFinite(model.metricValue)).slice(0, 5);
-  const rows = covered.map((model, index) => {
+  const rows = ranking.map((model, index) => {
     const button = createElement("button", "leader-row");
     button.type = "button";
-    button.role = "listitem";
+    button.style.setProperty("--accent", model.accent ?? model.provider.accent);
     button.dataset.modelId = model.id;
     button.dataset.active = String(model.id === state.selectedId);
     button.setAttribute("aria-pressed", String(model.id === state.selectedId));
@@ -248,16 +338,21 @@ function renderLeaders(metric, ranking) {
     );
 
     button.append(
-      createElement("span", "leader-rank", `#${model.computedRank ?? index + 1}`),
+      createElement("span", "leader-rank", model.computedRank ? String(model.computedRank).padStart(2, "0") : "–"),
+      mark(model.providerId),
       identity,
       createElement("strong", "leader-value", formatMetricValue(metric, model.metricValue))
     );
-    button.addEventListener("click", () => selectModel(model.id, false));
-    button.addEventListener("keydown", (event) => moveLeaderFocus(event, index, covered));
+    button.addEventListener("click", () => {
+      selectModel(model.id, false);
+      if (matchMedia("(max-width: 680px)").matches) elements.modelInspector.scrollIntoView({block:"nearest"});
+    });
+    button.addEventListener("keydown", (event) => moveLeaderFocus(event, index, ranking));
     return button;
   });
 
   elements.leaderList.replaceChildren(...rows);
+  elements.leaderList.scrollTop = 0;
 }
 
 function moveLeaderFocus(event, index, leaders) {
@@ -273,11 +368,13 @@ function moveLeaderFocus(event, index, leaders) {
   selectModel(leaders[nextIndex].id, true);
 }
 
-function selectModel(modelId, restoreFocus) {
-  if (modelId === state.selectedId) return;
+function selectModel(modelId, restoreFocus, fromFrontier = false) {
+  const changed = state.selectedId !== modelId;
   state.selectedId = modelId;
-
-  syncModelSelectionState();
+  if (changed) syncModelSelectionState();
+  if (!restoreFocus && document.querySelector(".command-strip.expanded")) setRanking(false);
+  if (!changed) return;
+  if (!fromFrontier) selectFrontier?.(modelId);
   const metric = getBenchmarkMetric(modelRadarSnapshot, state.metricId);
   if (metric) {
     const ranking = rankModelsByMetric(modelRadarSnapshot, metric.id);
@@ -295,7 +392,7 @@ function selectModel(modelId, restoreFocus) {
 }
 
 function syncModelSelectionState() {
-  for (const container of [elements.modelDots, elements.leaderList]) {
+  for (const container of [elements.modelDots, elements.leaderList, elements.recent]) {
     for (const control of container.querySelectorAll("[data-model-id]")) {
       const active = control.dataset.modelId === state.selectedId;
       control.dataset.active = String(active);
@@ -315,37 +412,43 @@ function renderInspector(metric, ranking) {
   const activeSource = sourceForMeasurement(activeMeasurement, metric, model);
 
   const head = createElement("header", "inspector-head");
-  const providerLine = createElement("div", "provider-line");
-  const providerMark = createElement("i", "provider-mark");
-  providerMark.style.setProperty("--provider-accent", model.accent ?? provider?.accent ?? "#11120f");
-  providerLine.append(providerMark, createElement("span", "", `${provider?.region ?? "--"} / ${provider?.name ?? model.providerId}`));
   const title = createElement("h2", "", model.name);
   title.id = "inspector-title";
-  head.append(providerLine, title, createElement("p", "", model.posture));
-
-  const score = createElement("section", "active-score");
-  const scoreLabel = createElement("span");
-  scoreLabel.append(
-    createElement("span", "", `${metric.shortLabel} / ${activeMeasurement?.asOf ?? metric.asOf}`),
-    createElement("b", "", activeMissingReason?.short ?? evidenceLabel(activeMeasurement))
-  );
-  if (activeMissingReason) score.title = activeMissingReason.detail;
-  score.append(scoreLabel, createElement("strong", "", formatMetricValue(metric, activeRow?.metricValue)));
-  if (activeSource && activeMeasurement) {
-    score.append(externalLink(activeSource.url, `打开 ${activeSource.label}`, "", "OPEN SOURCE ↗"));
-  }
-
+  const meta = createElement("div", "provider-line");
+  meta.append(mark(model.providerId), createElement("span", "", provider.name),
+    createElement("time", "", model.releasedAt));
+  head.append(meta, title, createElement("p", "", model.posture));
   const facts = createElement("dl", "inspector-facts");
-  const factRows = [
-    ["RELEASE", isoShortDate(model.releasedAt)],
-    ["AGE", `${modelAgeDays(model.releasedAt, today)}D`],
-    ["CONTEXT", formatTokenWindow(model.contextTokens)]
-  ];
-  for (const [label, value] of factRows) {
+  const keys = [...new Set([metric.id, "output-price", "context-window", "aa-index"])].slice(0, 3);
+  for (const id of keys) {
+    const item = getBenchmarkMetric(modelRadarSnapshot, id);
+    const value = getMetricMeasurement(model, item)?.value;
     const group = createElement("div");
-    group.append(createElement("dt", "", label), createElement("dd", "", value));
+    group.append(createElement("dt", "", id === "output-price" ? "输出 / 百万" : item.displayLabel),
+      createElement("dd", "", formatMetricValue(item, value)));
     facts.append(group);
   }
+  const actions = createElement("div", "inspector-actions");
+  const compare = createElement("a", "", "查看斩杀线 ↘");
+  compare.href = "#value-frontier";
+  if (getMetricMeasurement(model, getBenchmarkMetric(modelRadarSnapshot, "aa-index")) && Number.isFinite(model.priceUsd?.outputPerMTok)) actions.append(compare);
+  const more = createElement("button", "", "详细数据 ＋");
+  more.setAttribute("aria-expanded", "false");
+  const details = createElement("div", "details");
+  details.hidden = true;
+  more.addEventListener("click", () => {
+    details.hidden = !details.hidden;
+    more.textContent = details.hidden ? "详细数据 ＋" : "收起数据 −";
+    more.setAttribute("aria-expanded", String(!details.hidden));
+    elements.modelInspector.scrollTop = details.hidden ? 0 : actions.offsetTop - 10;
+  });
+  actions.append(more);
+  const score = createElement("div", "active-score");
+  score.append(createElement("p", "", metric.description));
+  if (activeSource && activeMeasurement) {
+    score.append(externalLink(activeSource.url, activeSource.label, "",
+      `${activeMeasurement.variant ?? metric.label} · ${activeMeasurement.asOf} ↗`));
+  } else if (activeMissingReason) score.append(createElement("p", "", activeMissingReason.detail));
 
   const matrix = createElement("section", "metric-matrix");
   for (const matrixMetric of radarMetrics) {
@@ -366,7 +469,9 @@ function renderInspector(metric, ranking) {
     const priceSource = sourceById(model.priceUsd.sourceId);
     if (priceSource) priceNote.append(externalLink(priceSource.url, "打开价格来源", "", `价格核实 ${model.priceUsd.asOf} ↗`));
   } else priceNote.hidden = true;
-  elements.modelInspector.replaceChildren(head, score, facts, matrix, priceNote, specialty, official);
+  details.append(score, matrix, priceNote, specialty, official);
+  elements.modelInspector.replaceChildren(head, facts, actions, details);
+  elements.modelInspector.scrollTop = 0;
 }
 
 function renderMetricCell(model, metric) {
@@ -379,9 +484,9 @@ function renderMetricCell(model, metric) {
   cell.dataset.missing = String(!measurement);
   if (missingReason) cell.title = missingReason.detail;
   cell.append(
-    createElement("span", "", metric.shortLabel),
+    createElement("span", "", metric.label),
     createElement("strong", "", formatMetricValue(metric, measurement?.value)),
-    createElement("small", "", missingReason?.short ?? evidenceLabel(measurement))
+    createElement("small", "", missingReason?.short ?? `${evidenceLabel(measurement)} · ${measurement.asOf}`)
   );
   if (source && measurement) setExternalLink(cell, source.url, `打开 ${metric.label} 来源`);
   return cell;
@@ -410,9 +515,10 @@ function renderSpecialtyScores(model) {
     const source = sourceForMeasurement(measurement, metric, model);
     const item = createElement(source ? "a" : "div", "specialty-score");
     item.append(
-      createElement("span", "", metric.shortLabel),
+      createElement("span", "", metric.label),
       createElement("strong", "", formatMetricValue(metric, measurement.value)),
-      createElement("small", "", evidenceLabel(measurement))
+      createElement("small", "", `${evidenceLabel(measurement)} · ${measurement.asOf}`),
+      createElement("small", "", measurement.variant ?? metric.label)
     );
     if (source) setExternalLink(item, source.url, `打开 ${metric.label} 来源`);
     grid.append(item);
@@ -450,6 +556,12 @@ function renderChoiceControls(decision) {
   elements.choiceModes.replaceChildren(...buttons);
 
   const verdict = decision.winner;
+  const weights = Object.entries(decision.mode.weights).map(([id, weight]) => {
+    const metric = getBenchmarkMetric(modelRadarSnapshot, id);
+    return `${metric.displayLabel} ${Math.round(weight * 100)}%`;
+  });
+  document.querySelector("#choice-weights").textContent =
+    `${weights.join("、")}。已测指标的权重合计须达到 ${Math.round(decision.mode.minEvidence * 100)}%。按已测项加权，缺项越多，排序越保守。`;
   elements.choiceVerdict.replaceChildren(
     createElement("small", "", `${decision.mode.shortLabel} / 当前首选`),
     createElement("strong", "", verdict?.name ?? "证据不足"),
@@ -462,6 +574,7 @@ function renderChoiceControls(decision) {
 function selectChoiceMode(modeId, announce) {
   state.choiceModeId = modeId;
   renderModelProfiles();
+  elements.choiceModes.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
   if (!announce) return;
   const decision = autoMatchModel(modelRadarSnapshot, state.selectedId, modeId);
   elements.viewStatus.textContent = `${decision.mode.label}用途的当前首选是${decision.winner?.name ?? "暂无"}。`;
@@ -476,7 +589,6 @@ function moveChoiceFocus(event, index) {
   if (event.key === "ArrowLeft") nextIndex = (index - 1 + CHOICE_MODES.length) % CHOICE_MODES.length;
   if (event.key === "ArrowRight") nextIndex = (index + 1) % CHOICE_MODES.length;
   selectChoiceMode(CHOICE_MODES[nextIndex].id, true);
-  elements.choiceModes.querySelector(`[data-mode-id="${CHOICE_MODES[nextIndex].id}"]`)?.focus();
 }
 
 function renderProfileChart(primary, comparison) {

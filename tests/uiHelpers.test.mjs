@@ -55,3 +55,10 @@ test("past deadlines ask for verification without claiming the event occurred", 
   assert.equal(eventStatusLabel("deadline", "2026-10-10", "2026-09-10"), "将到期");
   assert.equal(eventStatusLabel("watch", "2026-08-01", "2026-09-10"), "待官方确认");
 });
+
+test("price pairs distinguish subscription-only, missing and free rates", () => {
+  assert.equal(helpers.formatPricePair(null), "N/A");
+  assert.equal(helpers.formatPricePair({ inputPerMTok: null, outputPerMTok: null }), "N/A");
+  assert.equal(helpers.formatPricePair({ inputPerMTok: 0 }), "$0 / N/A");
+  assert.equal(helpers.formatPricePair({ inputPerMTok: 2, outputPerMTok: 10 }), "$2 / $10");
+});

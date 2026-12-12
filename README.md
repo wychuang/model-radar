@@ -1,84 +1,27 @@
-# Model Radar / 世界大模型雷达
+# Model Radar · 全球大模型雷达
 
-Model Radar is a static, source-backed switchboard for current frontier models,
-benchmark rankings, official launches, and inferred provider release cadence.
+[打开雷达](https://wychuang.github.io/model-radar/) · [大模型斩杀线](https://wychuang.github.io/model-radar/#value-frontier) · [五维选型](https://wychuang.github.io/model-radar/#profile) · [发布动态](https://wychuang.github.io/model-radar/#next)
 
-世界大模型雷达是一块可追溯来源的静态观察台，用来切换查看前沿模型排名、官方发布、benchmark 覆盖和企业发行节奏。
+Model Radar is a static, dependency-free dashboard for comparing model releases, benchmarks and API output prices. Each point links to its underlying evidence.
 
-Public site / 在线页面:
+打开首页，越靠上的模型发布越近，越靠右的模型在所选指标上表现越好。切到「输出价格」时，越靠右越便宜。左边的 `NO SIGNAL` 收纳缺少这项测量的型号。点厂商标记或排名行看详情，重叠的点可以连续点选，完整型号也可以在全部排名里找。
 
-<https://wychuang.github.io/model-radar/>
+**2026 年 12 月 13 日**核对了 14 家厂商、31 款模型。28 款同时有可比的智力分数和输出价格，其中 7 款在性价比前沿。其余 3 款保留缺口。每日定时任务检查来源页面，模型和评测仍需人工核对。
 
-V2 research desk / V2 研究桌面:
+## 先试两个例子
 
-<https://wychuang.github.io/model-radar/v2.html>
+- [每百万输出 tokens 最多 5 美元，AA 智力至少 50 分](https://wychuang.github.io/model-radar/?budget=5&min=50&model=openai-gpt-6-1-terra&skin=ocean#value-frontier)。这批模型中仅 GPT-6.1 Terra 符合条件，51.39 分。调高预算后，看看哪些点会亮起来。
+- [看同价的 GPT-6.3 Astra 和 Claude Fable 5.2](https://wychuang.github.io/model-radar/?model=openai-gpt-6-3-astra#value-frontier)。两者每百万输出 tokens 都是 40 美元，后者的 AA 智力高 0.74 分。小分差未必能在真实任务中感受到。
 
-Radar observatory / 雷达观测站:
+当另一款模型价格更低且分数不低，或者同价但分数更高，当前型号就被「斩杀」。散点图的横轴采用 `log(1 + 输出价格)`，实际筛选按原始价格计算。输入、缓存、工具调用、思考长度和长上下文加价都会影响总账单。
 
-<https://wychuang.github.io/model-radar/radar.html>
+## 选视图
 
-模型斩杀线 / Intelligence × price:
-
-打开 `radar.html#value-frontier`。把所有具有可比数据的模型放在智能与价格散点图中，
-点选模型即可看到更优替代、差价和智能分差。预算与最低智能滑块筛选前沿模型。
-判断采用 AA 智力原始值与每百万输出 tokens 的美元单价；更便宜且不弱、或同价更强，
-即可淘汰缺乏优势的选择。缺少价格或智能的模型单独列出。
-
-本地研究、具体案例及维护建议见 [`REVIEW.md`](./REVIEW.md)。
-
-V2 keeps the same curated snapshot and ranking logic while presenting the
-current leader, NOW/NEXT signals, evidence labels, and release timing in a
-responsive evidence workspace. Its main switcher uses the same seven comparable
-metrics as the radar observatory, while model-specific specialist scores appear
-only when an exact measured row exists. Both views link directly to each other.
-
-V2 继续使用同一份人工确认快照与排序逻辑，并把当前领先、NOW/NEXT 信号、
-证据标签和发布节奏组织为响应式研究桌面。主切换器与雷达观测站共用七项可比指标，
-模型专项分数只在存在完全匹配的实测记录时显示。两个视图可直接来回切换。
-
-Radar observatory details / 雷达观测站说明:
-
-<http://127.0.0.1:4174/radar.html>
-
-The local radar edition restores the original spatial `radar-map / model-dots`
-identity. Its horizontal axis follows the selected source-backed benchmark,
-its vertical axis shows release freshness, and missing measurements move into a
-visible `NO SIGNAL` lane with a verification reason. A second five-axis decision
-profile compares intelligence, preference, output speed, price efficiency, and
-context coverage. Four use-case modes automatically select the strongest current
-choice and the most relevant alternative; engineering and agent benchmarks stay
-visible as separate raw evidence. The visual and interaction rules live in
-[`DESIGN.md`](./DESIGN.md).
-
-本地雷达版恢复原始 `radar-map / model-dots` 空间交互。横轴跟随当前选择的可追溯
-benchmark，纵轴显示发布新鲜度，缺失测量进入清晰的 `NO SIGNAL` 轨道。视觉与
-详情会说明当前缺失原因。第二层五维选型对比智能、偏好、生成速度、价格效率和上下文，
-并按综合、编程 Agent、高吞吐、性价比四种用途自动给出首选与最相关替代。工程与 Agent
-专项 benchmark 保留原始分值。视觉与交互规则记录在 [`DESIGN.md`](./DESIGN.md)。
-
-## What It Shows / 展示内容
-
-- 20 model rows across 12 provider lanes, curated on 2026-09-10; 17 have comparable intelligence and output-price evidence.
-- Seven switchable views: Artificial Analysis Intelligence Index, Arena Text,
-  output speed, SWE-Bench Pro, Terminal-Bench, output price, and advertised context.
-- Raw values, measurement dates, source links, preliminary/vendor labels, and
-  visible `N/A` cells where comparable evidence is missing.
-- A five-axis decision profile with four automatic use-case recommendations,
-  coverage gates, honest gaps, and provider-family colors.
-- Model-specific specialist evidence including AA Coding Agent Index, GDPval-AA,
-  AA-Briefcase, Agents' Last Exam, and DeepSeek's published agent suite.
-- Dated release/confirmation/deadline events and cadence windows inferred from public release dates.
-- Additional watched sources for ARC Prize and Agents Last Exam.
-
-- 12 家企业、20 个模型条目，2026-09-10 核实；17 个具有可比的智能与输出价格记录。
-- 7 种可切换视图：AA 智力指数 v4.3、Arena 人类偏好、生成速度、SWE-Bench Pro、
-  Terminal-Bench 4.0（AA 框架）、输出价格、标称上下文。
-- 展示原始分值、测量日期、来源链接、初步/厂商自报标签；缺少可比证据时明确显示 `N/A`。
-- 带证据门槛、真实缺口、模型家族色和四种用途自动推荐的五维选型。
-- 模型详情按需显示 AA Coding Agent Index、GDPval-AA、AA-Briefcase、
-  Agents' Last Exam 和 DeepSeek 官方 Agent 套件等专项原始分数。
-- 已发布、待确认、截止事件，以及根据公开发布日期推算的历史节奏窗口。
-- 额外观察 ARC Prize 和 Agents Last Exam。
+- 三套皮肤共用一套数据和布局。[夜航绿](https://wychuang.github.io/model-radar/?skin=lime) · [深海蓝](https://wychuang.github.io/model-radar/?skin=ocean) · [琥珀橙](https://wychuang.github.io/model-radar/?skin=amber)。手选皮肤会保存在浏览器里，分享链接可以指定皮肤。
+- [研究桌面](https://wychuang.github.io/model-radar/v2.html) 和 [经典榜单](https://wychuang.github.io/model-radar/classic.html) 继续提供表格式阅读。原来的 `radar.html` 链接会带着参数和锚点跳回首页。
+- 七个指标包括 [AA 智力 v5.0.2](https://artificialanalysis.ai/models)、[Arena 人类偏好](https://arena.ai/leaderboard/chat/text)、生成速度、FrontierCode-AA 2.0、Terminal-Bench 4.1、输出价格和上下文。专项成绩保留原始口径与日期。
+- 五维选型提供综合、编程 Agent、高吞吐、性价比四种用途。展开「推荐怎么算？」能看到每项权重和最低证据覆盖要求。五维图遇到缺失值会断开。
+- 地图和厂商图标均在本地加载，见[来源与许可](assets/credits.txt)。地图只作背景，点的位置由模型数据决定。
 
 ## Run / 运行
 
@@ -90,9 +33,9 @@ Open <http://127.0.0.1:4174/>.
 
 Open V2 at <http://127.0.0.1:4174/v2.html>.
 
-Open the local radar edition at <http://127.0.0.1:4174/radar.html>.
+Open the classic ranking at <http://127.0.0.1:4174/classic.html>.
 
-Open the model kill line at <http://127.0.0.1:4174/radar.html#value-frontier>.
+Open the model kill line at <http://127.0.0.1:4174/#value-frontier>.
 
 Requires Node.js 22 or later. No dependency installation is needed.
 
@@ -104,11 +47,11 @@ Requires Node.js 22 or later. No dependency installation is needed.
 npm run update
 ```
 
-The refresh performs one serial pass over a fixed 39-page allowlist. It records
+The refresh performs one serial pass over a fixed 58-page allowlist. It records
 freshness, page hashes, failures, and watched terms. It has no login, cookies,
 proxy, link crawling, endpoint discovery, bypass behavior, or retry loop.
 
-刷新任务每天串行检查固定的 39 个公开页面，记录新鲜度、页面摘要、失败状态和观察词。任务不登录、不带 cookie、不使用代理、不扩展爬取链接、不探测接口、不绕过限制，也不进行循环重试。
+刷新任务每天串行检查固定的 58 个公开页面，记录新鲜度、页面摘要、失败状态和观察词。任务不登录、不带 cookie、不使用代理、不扩展爬取链接、不探测接口、不绕过限制，也不进行循环重试。
 
 Benchmark values stay curated because leaderboards use different harnesses,
 variants, and update schedules. A source page change becomes a review signal;
@@ -124,7 +67,7 @@ Benchmark 分数保留人工确认流程，因为各榜单的 harness、模型�
 `changed` 仍然只表示本轮页面摘要发生变化；历史变化日期在后续内容不变时继续保留。
 页面摘要可能受动态内容影响，观察词变化也需要人工核实。历史记录从新版检查器运行后逐步积累。
 
-GitHub automation:
+### GitHub automation
 
 ```text
 .github/workflows/model-radar.yml  # daily source check and snapshot commit

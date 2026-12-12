@@ -167,7 +167,7 @@ provider becomes the comparison.
 | Mode | Weights | Minimum evidence |
 | --- | --- | --- |
 | 综合 | AA 30%, Arena 20%, speed 18%, output price 17%, context 15% | 70% |
-| 编程 Agent | AA Coding Agent 30%, Terminal 35%, SWE Pro 10%, ALE 10%, AA 5%, speed 5%, price 5% | 50% |
+| 编程 Agent | AA Coding Agent 30%, Terminal 35%, FrontierCode-AA 10%, ALE 10%, AA 5%, speed 5%, price 5% | 50% |
 | 高吞吐 | speed 50%, AA 15%, output price 20%, context 15% | 75% |
 | 性价比 | output price 45%, AA 25%, speed 20%, context 10% | 75% |
 
@@ -178,8 +178,8 @@ evidence coverage, never that internal value as if it were a measured score.
 
 Two voices are enough:
 
-- Display and controls: `Bahnschrift`, `Aptos Display`, `Microsoft YaHei UI`.
-- Values and metadata: `Cascadia Mono`, `IBM Plex Mono`, `Consolas`.
+- Display and controls: `Avenir Next`, `PingFang SC`, `Microsoft YaHei UI`.
+- Values and metadata: `SFMono-Regular`, `Menlo`, `Consolas`.
 
 Display type may be wide and blunt in the mast and selected model name. Compact
 panels use normal-size headings. All letter spacing is `0`; uppercase is reserved
@@ -195,20 +195,20 @@ single job.
 
 | Token | Value | Job |
 | --- | --- | --- |
-| Night | `#11120F` | Main instrument field |
-| Panel | `#1B1E19` | Secondary dark surfaces |
-| Paper | `#ECE7D6` | Readable evidence surfaces and text |
-| Muted | `#999482` | Secondary labels |
-| Acid | `#CFFF26` | Radar geometry, active metric, scan state |
-| Hot | `#FF5A1F` | New release and urgent watch signal |
-| Sky | `#35A7FF` | Informational event and source link |
-| Rose | `#EF5D91` | Deadline pressure only |
+| Night | `#0C1110` | Main instrument field |
+| Panel | `#141A18` | Secondary dark surfaces |
+| Paper | `#F2F3E9` | Readable evidence surfaces and text |
+| Muted | `#9CA99E` | Secondary labels |
+| Acid | `#C1FA52` | Radar geometry, active metric, scan state |
+| Hot | `#FF8152` | New release and urgent watch signal |
+| Sky | `#65BFFF` | Informational event and source link |
+| Rose | `#EF5D91` | Deadlines and the dominated price region |
 
 Rules:
 
 - The radar field stays dark.
 - Acid may occupy one structural block and active controls.
-- Hot and rose appear only where time pressure exists.
+- Reserve rose for deadlines and the dominated region of the price chart.
 - Provider accents stay local to model signals.
 - Paper panels provide visual rest and long-form readability.
 - No gradients except the radar sweep mask and subtle scan texture.
@@ -240,9 +240,9 @@ unverified model-by-model color variation is not invented.
 
 The base rhythm is `4px`. Major gaps use `8 / 12 / 16 / 24 / 32px`.
 
-- Desktop instrument width: full viewport up to `1800px`.
-- First-view radar height: `min(72vh, 760px)`, never below `590px` on desktop.
-- Radar and command rail: `minmax(0, 1fr) / 340px`.
+- Desktop instrument width: full viewport up to `1740px`.
+- First-view radar height: `min(68vh, 760px)`, never below `590px` on desktop.
+- Radar and command rail: `minmax(0, 1fr) / clamp(335px, 26vw, 430px)`.
 - Corners: `0` on instrument structure, up to `4px` on small buttons.
 - Borders: `1px` paper or low-opacity paper; active model uses `2px`.
 - No card nesting. Sections form continuous horizontal bands.
@@ -260,7 +260,7 @@ callsigns; the full model identity remains in the inspector.
 
 - Use a segmented instrument strip.
 - Click or use Left/Right/Home/End.
-- Every switch animates dots to their new evidence-backed coordinates.
+- Every switch moves dots to their new evidence-backed coordinates.
 - The axis, leader list, coverage, source date, and selected value update together.
 
 ### Model selection
@@ -282,10 +282,10 @@ callsigns; the full model identity remains in the inspector.
 
 Motion should feel physical and slow:
 
-- Radar sweep: `12s` linear rotation.
+- Radar sweep: `16s` linear rotation.
 - Sweep radius extends beyond the outer ring and clips only at the radar field boundary.
 - Scan pulse: `2.4s` soft opacity cycle on the center point.
-- Dot movement: `420ms` with an ease-out curve.
+- Update positions immediately on metric changes. Selection leaves coordinates intact.
 - Selection response: `140ms`.
 - No page-entry choreography and no continuous panel movement.
 - `prefers-reduced-motion` disables sweep, pulse, and coordinate transitions.
@@ -373,3 +373,9 @@ dominates. A picker provides access to overlapping dots on touch screens.
 筛选只淡化不符合条件的点，不移动坐标。缺失价格或智能时列明原因。
 “证据覆盖”只描述已有指标比例。页首明确评测日期范围和来源检查结果，
 每日来源检查不改变分数日期。公开首页与研究桌面都有斩杀线入口。
+
+### 2026-12-13 · 雷达成为首页
+
+桌面首屏保留指标、雷达、排名、模型读数和最新发布。手机上先看雷达，再看选中的模型和完整排名。厂商标记落在真实坐标，重叠时允许连续点选。点阵世界地图只提供背景，国家位置不编码数据。扫描可暂停，放大后按 Esc 还原。
+
+夜航绿是默认皮肤。深海蓝和琥珀橙共用布局，切换时只改变背景、纸面、扫描与状态颜色。三套皮肤保持厂商标识和读图方向一致。斩杀线单独标明横轴越左越便宜，分享时保留预算、智力门槛和当前型号。

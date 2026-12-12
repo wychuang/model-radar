@@ -11,6 +11,7 @@ import { modelRadarSnapshot } from "./model-radar-snapshot.mjs";
 import {
   clockStatusLabel,
   eventStatusLabel,
+  formatPricePair,
   isoShortDate,
   metricBarStyle,
   shortDate,
@@ -21,7 +22,8 @@ import {
 
 const today = new Date();
 const view = buildRadarViewModel(modelRadarSnapshot, today);
-const firstMetricId = view.benchmarks[0]?.id;
+const primaryMetrics = view.benchmarks.filter(metric => metric.radar !== false);
+const firstMetricId = primaryMetrics[0]?.id;
 const initialLeader = firstMetricId
   ? rankModelsByMetric(modelRadarSnapshot, firstMetricId).find((row) => Number.isFinite(row.metricValue))
   : null;
@@ -73,7 +75,7 @@ function renderSignals() {
 }
 
 function renderMetricTabs() {
-  elements.metricTabs.replaceChildren(...view.benchmarks.map((metric, index) => {
+  elements.metricTabs.replaceChildren(...primaryMetrics.map((metric, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "metric-tab";
@@ -93,8 +95,8 @@ function moveMetricFocus(event, index) {
   if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
   event.preventDefault();
   const offset = event.key === "ArrowRight" ? 1 : -1;
-  const nextIndex = (index + offset + view.benchmarks.length) % view.benchmarks.length;
-  const nextMetric = view.benchmarks[nextIndex];
+  const nextIndex = (index + offset + primaryMetrics.length) % primaryMetrics.length;
+  const nextMetric = primaryMetrics[nextIndex];
   selectMetric(nextMetric.id);
   document.querySelector(`#metric-tab-${nextMetric.id}`)?.focus();
 }
@@ -206,7 +208,7 @@ function renderSelected(activeMetric, ranking) {
     ${model.priceUsd ? `<p class="price-evidence">${model.priceUsd.note ?? "标准 API 价格，输入、缓存与工具调用另计。"}
       <a href="${sourceById(model.priceUsd.sourceId)?.url ?? "#"}" target="_blank" rel="noreferrer">价格核实 ${model.priceUsd.asOf} ↗</a></p>` : ""}
     <div class="benchmark-matrix">
-      ${view.benchmarks.map((metric) => renderBenchmarkCell(model, metric)).join("")}
+      ${primaryMetrics.map((metric) => renderBenchmarkCell(model, metric)).join("")}
     </div>
     <div class="watch-copy">
       <span>NEXT WATCH</span>
@@ -308,11 +310,6 @@ function sourceForMeasurement(measurement, metric) {
 
 function sourceById(sourceId) {
   return view.sources.find((source) => source.id === sourceId);
-}
-
-function formatPricePair(price) {
-  if (!price) return "N/A";
-  return `$${price.inputPerMTok} / $${price.outputPerMTok}`;
 }
 
 init();

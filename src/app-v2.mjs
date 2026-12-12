@@ -11,6 +11,7 @@ import { modelRadarSnapshot } from "./model-radar-snapshot.mjs";
 import {
   clockStatusLabel,
   eventStatusLabel,
+  formatPricePair,
   isoShortDate,
   metricBarStyle,
   shortDate,
@@ -151,7 +152,7 @@ function renderLeaderStory(metric, ranking) {
   const title = createElement("h1");
   title.append(
     createElement("span", "leader-name", leader.name),
-    createElement("span", "leader-verb", " 当前领先")
+    createElement("span", "leader-verb", runnerUp?.metricValue === leader.metricValue ? " 并列领先" : " 当前领先")
   );
 
   const scoreRow = createElement("div", "leader-score-row");
@@ -164,8 +165,11 @@ function renderLeaderStory(metric, ranking) {
   summary.append(document.createTextNode(`${provider} · ${leader.measurement?.dateBasis === "observed" ? "榜单读取" : "来源日期"} ${leader.measurement?.asOf ?? metric.asOf}`));
   if (runnerUp) {
     const gap = Math.abs(leader.metricValue - runnerUp.metricValue);
-    const relation = metric.direction === "lower" ? "低于" : "领先";
-    summary.append(document.createTextNode(` · ${relation} #2 ${formatMetricValue(metric, gap)}`));
+    const relation = metric.direction === "lower" ? "低" : "高";
+    const delta = formatMetricValue(metric, gap).replace("%", " 个百分点");
+    summary.append(document.createTextNode(gap === 0
+      ? ` · 与 ${runnerUp.name} 并列`
+      : ` · 比 ${runnerUp.name} ${relation} ${delta}`));
   }
 
   wrapper.append(title, scoreRow, summary);
@@ -536,11 +540,6 @@ function rankingAriaLabel(model, metric) {
   const value = formatMetricValue(metric, model.metricValue);
   const evidence = qualifierLabel(model.measurement);
   return `${model.name}，${provider}，${value}，${evidence}。打开模型详情。`;
-}
-
-function formatPricePair(price) {
-  if (!price) return "N/A";
-  return `$${price.inputPerMTok} / $${price.outputPerMTok}`;
 }
 
 function createElement(tag, className = "", text = null) {

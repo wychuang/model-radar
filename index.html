@@ -3,98 +3,224 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A source-backed radar for frontier AI models, benchmarks, release events, and provider cadence.">
-    <title>Model Radar / 世界大模型雷达</title>
-    <link rel="stylesheet" href="./styles.css">
+    <meta name="description" content="浏览最新上线的大模型，用智力、价格、速度和上下文选型。在大模型斩杀线上按预算找出更划算的选择。">
+    <meta name="theme-color" content="#0c1110">
+    <link rel="icon" type="image/svg+xml" href="./assets/radar.svg">
+    <title>Model Radar · 全球大模型雷达与斩杀线</title>
+    <script>
+      try {
+        const skin = new URLSearchParams(location.search).get("skin") || localStorage.getItem("radar-skin");
+        if (["lime", "ocean", "amber"].includes(skin)) document.documentElement.dataset.theme = skin;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="./styles-radar.css?v=20261213">
   </head>
   <body>
-    <main id="app" class="app" data-smoke="model-radar">
+    <a class="skip-link" href="#radar-map">跳到雷达</a>
+
+    <main class="observatory" data-smoke="model-radar-observatory">
       <header class="mast">
-        <div class="brand-block">
-          <p>GLOBAL MODEL INTELLIGENCE</p>
-          <h1>Model Radar</h1>
-          <span>世界大模型雷达</span>
-        </div>
-        <div class="mast-manifesto">
-          <strong>发生了什么，接下来盯什么</strong>
-          <p>官方发布 · 独立评测 · 发行节奏</p>
-          <nav class="view-nav" aria-label="选择浏览方式"><a href="./radar.html">探索模型雷达 ↗</a><a href="./radar.html#value-frontier">模型斩杀线 ↗</a><a href="./v2.html">研究桌面 ↗</a></nav>
-        </div>
-        <div class="mast-readout" aria-label="snapshot status">
-          <span>AS OF</span>
-          <strong id="as-of-label">--</strong>
-          <small id="refresh-label">--</small>
+        <a class="identity" href="./" aria-label="Model Radar 首页">
+          <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M37 17a17 17 0 1 1-12-13M31 19a11 11 0 1 1-8-10M20 20 34 6"/>
+            <circle cx="20" cy="20" r="3" fill="currentColor"/><circle cx="34" cy="6" r="2" fill="currentColor"/>
+          </svg>
+          <strong>Model Radar</strong>
+        </a>
+        <nav class="mast-nav" aria-label="页面导航">
+          <a href="#now" aria-current="location">模型雷达</a>
+          <a href="#value-frontier">斩杀线</a>
+          <a href="#profile">按用途选</a>
+          <a href="#next">发布动态</a>
+          <a href="./v2.html">研究桌面 ↗</a>
+        </nav>
+        <div class="utilities">
+          <div class="skins" role="group" aria-label="切换皮肤">
+            <button data-skin="lime" aria-label="夜航绿" title="夜航绿" aria-pressed="true"></button>
+            <button data-skin="ocean" aria-label="深海蓝" title="深海蓝" aria-pressed="false"></button>
+            <button data-skin="amber" aria-label="琥珀橙" title="琥珀橙" aria-pressed="false"></button>
+          </div>
+          <a class="github" href="https://github.com/wychuang/model-radar" target="_blank" rel="noreferrer" aria-label="GitHub 项目">
+            <svg width="22" height="22" aria-hidden="true"><use href="./assets/marks.svg#github"/></svg>
+          </a>
         </div>
       </header>
 
-      <aside class="evidence-status" aria-label="数据与来源检查状态">
-        <span id="evidence-summary"></span>
-        <a id="source-summary" href="#source-title"></a>
-      </aside>
-
-      <section id="signals" class="signal-grid" aria-label="global model signals"></section>
-
-      <section class="switchboard" aria-labelledby="switchboard-title">
-        <header class="switchboard-head">
-          <div>
-            <p>BENCHMARK VIEW</p>
-            <h2 id="switchboard-title">切换指标，查看同一批模型如何重排</h2>
-          </div>
-          <div id="metric-tabs" class="metric-tabs" role="tablist" aria-label="选择评分口径"></div>
-        </header>
-
-        <div class="scoreboard">
-          <aside id="metric-hero" class="metric-hero" aria-live="polite"></aside>
-          <section class="ranking-panel" aria-label="model ranking">
-            <div class="ranking-head">
-              <span>排名 / 模型</span>
-              <span>相对位置</span>
-              <span>分值</span>
+      <section id="now" aria-labelledby="map-title">
+        <div class="page-heading">
+          <h1 id="map-title">全球模型雷达</h1>
+          <span id="model-count"></span>
+          <a class="update" href="#evidence"><i></i> 数据更新 <time id="snapshot-date"></time></a>
+          <button id="share" class="outlined" aria-label="复制当前雷达视图链接">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>
+            <span>分享视图</span>
+          </button>
+        </div>
+        <div class="radar-shell">
+          <div class="instrument">
+            <div id="metric-tabs" class="metric-tabs" role="tablist" aria-label="对比指标"></div>
+            <div id="radar-map" class="radar-map" tabindex="-1">
+              <div class="radar-grid" aria-hidden="true">
+                <div class="world"></div>
+                <div class="scope">
+                  <i class="radar-ring"></i><i class="radar-ring"></i><i class="radar-ring"></i>
+                  <i class="radar-ring"></i><i class="radar-ring"></i>
+                  <i class="ticks"></i><i class="radar-sweep"></i><i class="radar-origin"></i>
+                </div>
+              </div>
+              <div class="no-signal-lane" aria-hidden="true"><span>NO SIGNAL</span></div>
+              <div class="y-scale" aria-hidden="true">
+                <span>今天</span><span>45 天</span><span>90 天</span><span>135 天</span><span>180 天+</span>
+              </div>
+              <div id="x-scale" aria-hidden="true"></div>
+              <div id="model-dots" class="model-dots" role="group" aria-label="选择模型信号"></div>
+              <div class="plot-tools">
+                <button id="pause" aria-pressed="false" aria-label="暂停扫描" title="暂停扫描"></button>
+                <button id="expand" aria-label="放大雷达" aria-pressed="false" title="放大雷达">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+                </button>
+              </div>
             </div>
-            <div id="leaderboard" class="leaderboard"></div>
-          </section>
-          <aside id="selected-model" class="selected-model" aria-live="polite"></aside>
+            <div class="radar-caption">
+              <span>↑ 发布越近</span>
+              <strong id="metric-axis"></strong>
+              <span class="legend"><i></i>开放权重</span>
+              <span id="coverage-readout"></span>
+            </div>
+          </div>
+          <aside class="command-strip">
+            <section class="now-panel" aria-labelledby="now-title">
+              <header class="strip-heading">
+                <h2 id="now-title"></h2>
+                <button id="rank-expand" aria-expanded="false" aria-controls="leader-list">全部排名 ↓</button>
+              </header>
+              <div id="leader-list" class="leader-list" aria-label="当前指标排名"></div>
+            </section>
+            <section id="model-inspector" class="model-inspector" aria-labelledby="inspector-title" aria-live="polite"></section>
+          </aside>
+        </div>
+        <section class="recent" aria-label="最新发布">
+          <div class="recent-title"><span class="pulse-line" aria-hidden="true"><svg width="26" height="20" viewBox="0 0 26 20"><path d="M0 10h6l4-8 5 16 4-8h7" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><h2>最新发布</h2></div>
+          <div id="recent-models"></div>
+          <a href="#next" aria-label="所有发布动态">↗</a>
+        </section>
+      </section>
+
+      <p id="view-status" class="sr-only" role="status" aria-live="polite"></p>
+
+      <section id="value-frontier" class="frontier-band" aria-labelledby="frontier-title">
+        <header class="frontier-heading">
+          <div>
+            <span class="frontier-eyebrow">PRICE × INTELLIGENCE</span>
+            <h2 id="frontier-title">大模型斩杀线</h2>
+            <p id="frontier-counts"></p>
+          </div>
+          <div class="frontier-heading-note">
+            <strong>越靠左上，越便宜、越聪明。</strong>
+            <p>有模型更便宜且不弱，或同价却更强，你选的模型就被“斩杀”了。<br>调一下预算，看看哪些模型还值得选。</p>
+          </div>
+        </header>
+        <div class="frontier-controls">
+          <div class="budget-control">
+            <label for="frontier-budget">输出预算</label>
+            <span>$<input id="frontier-budget-value" type="number" min="0" step="0.01" inputmode="decimal" aria-label="每百万输出 tokens 的美元预算"></span>
+            <input id="frontier-budget" type="range" min="0" max="50" step="0.01" value="50">
+            <small>美元 / 百万输出 tokens</small>
+          </div>
+          <label for="frontier-minimum">最低智能 <output id="frontier-minimum-value" for="frontier-minimum"></output>
+            <input id="frontier-minimum" type="range" min="20" max="70" step="1" value="20">
+            <small>Artificial Analysis 智力指数</small>
+          </label>
+          <div class="picker-row">
+            <label for="frontier-model">选择模型</label>
+            <button id="frontier-reset">重置筛选 ↺</button>
+            <select id="frontier-model"></select>
+          </div>
+        </div>
+        <div class="frontier-results">
+          <span id="frontier-matches" role="status"></span>
+          <button id="frontier-best" hidden></button>
+          <button id="frontier-share">分享筛选 ↗</button>
+        </div>
+        <div class="frontier-workspace">
+          <div class="frontier-chart" aria-label="模型智能与输出价格散点图">
+            <span class="frontier-y-title">更聪明 ↑ · AA 智力</span>
+            <div class="frontier-field" role="group" aria-label="可选择的模型点"></div>
+            <span class="frontier-x-title">← 更便宜 · 输出单价（美元 / 百万 tokens，对数刻度）</span>
+          </div>
+          <aside id="frontier-inspector" class="frontier-inspector" aria-live="polite"></aside>
+        </div>
+        <div class="frontier-legend"><span><i></i> 性价比前沿</span><span><i></i> 有更优替代</span><span>淡红区：选中模型可以斩杀的范围</span><span>淡出点：超出筛选条件</span></div>
+        <div id="frontier-shortlist" class="frontier-shortlist" aria-live="polite"></div>
+        <footer class="frontier-footnote">
+          <p id="frontier-missing"></p>
+          <p>只比较同版本 AA 智力与每百万输出 tokens 的价格。输入、缓存、工具调用和实际用量另计。小分差未必代表真实任务表现有明显区别。虚线连接前沿型号，具体计价条件见详情。</p>
+          <a href="https://artificialanalysis.ai/articles/gpt-5-6-intelligence-vs-cost-across-sol-terra-luna" target="_blank" rel="noreferrer">了解性价比前沿的比较方法 ↗</a>
+        </footer>
+      </section>
+
+      <section id="profile" class="profile-band" aria-labelledby="profile-title">
+        <header class="profile-heading">
+          <div>
+            <span>MODEL DECISION / 5 AXES</span>
+            <h2 id="profile-title">五维选型</h2>
+            <p>选一个用途，看看当前模型和推荐模型各自擅长什么。图上的断点表示缺少可比成绩。</p>
+          </div>
+          <div class="choice-control">
+            <span>你要解决什么</span>
+            <div id="choice-modes" class="choice-modes" role="tablist" aria-label="选择模型用途"></div>
+            <div id="choice-verdict" class="choice-verdict" aria-live="polite"></div>
+            <details class="choice-method">
+              <summary>推荐怎么算？</summary>
+              <p id="choice-weights"></p>
+            </details>
+          </div>
+        </header>
+        <div class="profile-workspace">
+          <div id="profile-chart" class="profile-chart" aria-label="所选模型五维能力对比图"></div>
+          <div id="profile-readout" class="profile-readout"></div>
         </div>
       </section>
 
-      <section class="event-band" aria-labelledby="event-title">
-        <header>
-          <p>TIMELINE</p>
-          <h2 id="event-title">发生与待观察</h2>
+      <section id="next" class="event-band" aria-labelledby="event-title">
+        <header class="band-heading event-heading">
+          <span>RELEASE LOG</span>
+          <h2 id="event-title">发布动态</h2>
+          <p>点击一条动态，查看原始公告。</p>
         </header>
         <div id="event-list" class="event-list"></div>
       </section>
 
-      <section class="lower-deck">
-        <section class="clock-panel" aria-labelledby="clock-title">
-          <header class="section-head">
-            <div>
-              <p>RELEASE RHYTHM</p>
-              <h2 id="clock-title">发行节奏</h2>
-            </div>
-            <span>推断窗口 / 不承诺日期</span>
-          </header>
-          <div id="clock-list" class="clock-list"></div>
-        </section>
-
-        <section class="source-panel" aria-labelledby="source-title">
-          <header class="section-head">
-            <div>
-              <p>BENCHMARK INPUTS</p>
-              <h2 id="source-title">来源与变化</h2>
-            </div>
-            <span>点击进入原始页面</span>
-          </header>
-          <div id="source-list" class="source-list"></div>
-        </section>
+      <section class="next-band" aria-labelledby="next-title">
+        <header class="band-heading signal-heading">
+          <span>RELEASE TIMING</span>
+          <h2 id="next-title">历史发布节奏</h2>
+          <p>根据历史间隔估算下一段值得关注的时间。实际发布日期以厂商公告为准。</p>
+        </header>
+        <div id="release-clocks" class="release-clocks"></div>
       </section>
 
-      <footer class="footnotes">
-        <strong>口径说明</strong>
-        <div id="notes"></div>
+      <aside id="evidence" class="evidence-status" aria-label="数据与来源检查状态">
+        <span id="evidence-summary"></span>
+        <span id="refresh-date"></span>
+        <span id="source-summary"></span>
+      </aside>
+      <section class="evidence-band" aria-labelledby="evidence-title">
+        <header class="band-heading evidence-heading">
+          <span>EVIDENCE</span>
+          <h2 id="evidence-title">来源与变化</h2>
+          <p>原始值、来源日期和缺口保持可见。</p>
+        </header>
+        <div id="source-list" class="source-list"></div>
+      </section>
+
+      <footer class="method-strip">
+        <a href="#now">↑ 回到雷达</a>
+        <p id="method-note">右侧代表当前指标表现更优；上方代表发布时间更近；左侧 N/A 会在模型详情中说明缺失原因。</p>
+        <a href="./classic.html">经典榜单 ↗</a>
       </footer>
     </main>
 
-    <script type="module" src="./src/app.mjs"></script>
+    <script type="module" src="./src/app-radar.mjs?v=20261213"></script>
   </body>
 </html>

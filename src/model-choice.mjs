@@ -25,7 +25,7 @@ export const CHOICE_MODES = Object.freeze([
     weights: {
       "aa-coding-agent": 0.3,
       terminalbench: 0.35,
-      "swebench-pro": 0.1,
+      "frontier-code": 0.1,
       "agent-last-exam": 0.1,
       "aa-index": 0.05,
       "output-speed": 0.05,

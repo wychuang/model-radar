@@ -105,13 +105,13 @@ try {
 
   $browser = $browserCandidates[0]
   Write-Host "Running headless browser smoke check with $browser..."
-  $v1Dom = Get-RenderedDom -Browser $browser -Url "http://127.0.0.1:$port/" -ScratchRoot $browserScratch -Name "v1"
+  $v1Dom = Get-RenderedDom -Browser $browser -Url "http://127.0.0.1:$port/classic.html" -ScratchRoot $browserScratch -Name "v1"
 
   if ($v1Dom -notmatch 'data-smoke="model-radar"') {
     throw "Expected V1 app shell was not rendered."
   }
 
-  if ($v1Dom -notmatch 'GPT-5.6 Sol') {
+  if ($v1Dom -notmatch 'class="metric-tab"') {
     throw "Expected current V1 model content was not rendered."
   }
 
@@ -121,11 +121,11 @@ try {
     throw "Expected V2 app shell was not rendered."
   }
 
-  if ($v2Dom -notmatch 'Claude Opus 5') {
+  if ($v2Dom -notmatch 'class="leader-name"') {
     throw "Expected current V2 leader content was not rendered."
   }
 
-  if ($v2Dom -notmatch 'RADAR VIEW') {
+  if ($v2Dom -notmatch '模型雷达') {
     throw "Expected V2-to-radar view switch was not rendered."
   }
 
@@ -139,7 +139,7 @@ try {
     throw "Expected 7 shared primary metrics in V2, found $v2MetricCount."
   }
 
-  $radarDom = Get-RenderedDom -Browser $browser -Url "http://127.0.0.1:$port/radar.html" -ScratchRoot $browserScratch -Name "radar"
+  $radarDom = Get-RenderedDom -Browser $browser -Url "http://127.0.0.1:$port/" -ScratchRoot $browserScratch -Name "radar"
 
   if ($radarDom -notmatch 'data-smoke="model-radar-observatory"') {
     throw "Expected radar observatory app shell was not rendered."
@@ -153,11 +153,11 @@ try {
     throw "Expected five-axis model profile was not rendered."
   }
 
-  if ($radarDom -notmatch 'DeepSeek-V4 Flash 0731') {
-    throw "Expected DeepSeek V4 Flash evidence was not rendered."
+  if ($radarDom -notmatch 'class="frontier-dot"') {
+    throw "Expected price and intelligence plot was not rendered."
   }
 
-  if ($radarDom -notmatch 'APPLE VIEW') {
+  if ($radarDom -notmatch '研究桌面') {
     throw "Expected radar-to-V2 view switch was not rendered."
   }
 

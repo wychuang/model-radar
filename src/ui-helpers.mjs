@@ -94,3 +94,40 @@ function clamp(value, min, max) {
 function round(value) {
   return Math.round(value * 10) / 10;
 }
+
+export function formatPricePair(price) {
+  const rates = [price?.inputPerMTok, price?.outputPerMTok];
+  if (!rates.some(Number.isFinite)) return "N/A";
+  return rates.map(value => Number.isFinite(value) ? `$${value}` : "N/A").join(" / ");
+}
+
+// Select stacked dots in stable DOM order without changing their coordinates.
+export function hitSignal(event) {
+  const current = event.currentTarget;
+  if (!event.detail || current.getAttribute("aria-pressed") !== "true") return current;
+  const hits = document.elementsFromPoint(event.clientX, event.clientY);
+  const siblings = hits.filter(node => node.parentElement === current.parentElement && node.matches("button"));
+  if (siblings.length < 2) return current;
+  const ordered = [...current.parentElement.children].filter(node => siblings.includes(node));
+  return ordered[(ordered.indexOf(current) + 1) % ordered.length];
+}
+
+export async function copyView(label, params, hash = "") {
+  const url = new URL(location.href);
+  url.search = new URLSearchParams({ ...params, skin: document.documentElement.dataset.theme });
+  url.hash = hash;
+  try {
+    await navigator.clipboard.writeText(url.href);
+    if (label.dataset.copied) return;
+    const original = label.textContent;
+    label.dataset.copied = "true";
+    label.textContent = "已复制";
+    document.querySelector("#view-status").textContent = "链接已复制";
+    setTimeout(() => {
+      label.textContent = original;
+      delete label.dataset.copied;
+    }, 1800);
+  } catch {
+    window.prompt("复制这个视图的链接", url.href);
+  }
+}

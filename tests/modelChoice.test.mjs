@@ -10,8 +10,11 @@ test("balanced mode produces one direct winner from well-covered evidence", () =
 
   assert.equal(winner.eligible, true);
   assert.equal(winner.choiceRank, 1);
-  assert.ok(winner.evidenceRatio >= 0.9);
+  assert.ok(winner.evidenceRatio >= winner.mode.minEvidence);
   assert.ok(winner.evidence.some((entry) => entry.metric.id === "output-speed"));
+  const ember = ranking.find((model) => model.id === "meta-muse-ember-1-1");
+  assert.equal(ember.evidenceRatio, 0.8);
+  assert.equal(ember.evidence.some((entry) => entry.metric.id === "arena-elo"), false);
 });
 
 test("automatic comparison uses the mode winner unless it is already selected", () => {
@@ -21,21 +24,21 @@ test("automatic comparison uses the mode winner unless it is already selected", 
   assert.notEqual(flashDecision.comparison.id, flashDecision.winner.id);
   assert.notEqual(flashDecision.comparison.providerId, flashDecision.winner.providerId);
 
-  const otherDecision = autoMatchModel(modelRadarSnapshot, "amazon-nova-2-omni", "value");
+  const otherDecision = autoMatchModel(modelRadarSnapshot, "cohere-command-a-plus", "value");
   assert.equal(otherDecision.comparison.id, otherDecision.winner.id);
 });
 
 test("code-agent mode requires enough specialist evidence", () => {
-  const decision = autoMatchModel(modelRadarSnapshot, "amazon-nova-2-omni", "code-agent");
-  const flash = decision.ranking.find((model) => model.id === "zhipu-glm-5-3-flash");
-  const nova = decision.ranking.find((model) => model.id === "amazon-nova-2-omni");
+  const decision = autoMatchModel(modelRadarSnapshot, "cohere-command-a-plus", "code-agent");
+  const flash = decision.ranking.find((model) => model.id === "deepseek-v4-1-flash-1017");
+  const command = decision.ranking.find((model) => model.id === "cohere-command-a-plus");
 
   assert.equal(decision.winner.eligible, true);
   assert.ok(decision.winner.evidence.some((entry) => entry.metric.id === "aa-coding-agent"));
   assert.equal(flash.eligible, true);
   assert.ok(flash.evidence.some((entry) => entry.metric.id === "terminalbench"));
-  assert.equal(nova.eligible, false);
-  assert.match(evidenceLabel(nova.evidenceRatio), /证据覆盖/);
+  assert.equal(command.eligible, false);
+  assert.match(evidenceLabel(command.evidenceRatio), /证据覆盖/);
 });
 
 test("evidence coverage is described without claiming recommendation confidence", () => {

@@ -1,6 +1,6 @@
 export const modelRadarSeed = {
   schemaVersion: 2,
-  generatedAt: "2026-08-06T16:54:25.169Z",
+  generatedAt: "2026-12-12T11:49:15.969Z",
   refresh: {
     cadence: "daily",
     nextRunHint: "GitHub Actions checks the fixed source list once per day.",
@@ -9,31 +9,31 @@ export const modelRadarSeed = {
   benchmarks: [
     {
       id: "aa-index",
-      label: "Artificial Analysis Intelligence Index v4.3",
-      shortLabel: "AA v4.3",
+      label: "Artificial Analysis Intelligence Index v5.0.2",
+      shortLabel: "AA v5.0.2",
       displayLabel: "AA 智力",
       direction: "higher",
       format: "index",
       min: 0,
-      max: 60,
+      max: 70,
       sourceId: "benchmark-aa",
-      asOf: "2026-09-10",
-      description: "AA 智力指数 v4.3；2026-09-10 读取榜单。10 项评测组成，各型号保留所测推理档位；不与旧版指数直接比较。读取日不代表所有测试在当天运行。",
-      version: "4.3",
+      asOf: "2026-12-13",
+      description: "AA v5.0.2 汇总 9 项评测，覆盖推理、代码和专业工作。按型号注明思考档位，读取日期为 2026-12-13。",
+      version: "5.0.2",
       dateBasis: "observed"
     },
     {
       id: "arena-elo",
-      label: "Arena Text Leaderboard",
+      label: "Arena Text",
       shortLabel: "ARENA",
       displayLabel: "人类偏好",
       direction: "higher",
       format: "elo",
       min: 1350,
-      max: 1520,
+      max: 1550,
       sourceId: "benchmark-arena",
-      asOf: "2026-09-02",
-      description: "Arena 文字偏好榜；榜单标注更新于 2026-09-02。保留原始型号、推理档位及初步结果标记。"
+      asOf: "2026-11-22",
+      description: "Arena 文字对战的用户偏好分。采用 11 月 22 日榜单，部分分数来自 AI Rank 12 月 7 日的转载，保留榜单原始档位。"
     },
     {
       id: "output-speed",
@@ -45,36 +45,38 @@ export const modelRadarSeed = {
       min: 0,
       max: 400,
       sourceId: "benchmark-aa",
-      asOf: "2026-09-10",
-      description: "2026-09-10 读取 AA 输出速度；长提示词口径。速度表示开始输出后的 tokens/s，不包含思考等待时间。",
+      asOf: "2026-12-13",
+      description: "AA 记录的每秒输出 tokens 数。表示开始生成后的速度，不包含等待首字的时间。",
       dateBasis: "observed"
     },
     {
-      id: "swebench-pro",
-      label: "SWE-Bench Pro",
-      shortLabel: "SWE PRO",
+      id: "frontier-code",
+      label: "FrontierCode-AA 2.0",
+      shortLabel: "FRONTIER",
       displayLabel: "真实工程",
       direction: "higher",
       format: "percent",
-      min: 40,
-      max: 85,
-      sourceId: "benchmark-swe",
-      asOf: "2026-08-06",
-      description: "Repository-level software engineering tasks. Values here are vendor-reported unless noted."
+      min: 0,
+      max: 60,
+      sourceId: "benchmark-aa",
+      asOf: "2026-12-13",
+      dateBasis: "observed",
+      version: "2.0",
+      description: "在 132 个开源代码库任务中，AA 评估提交能否达到维护者愿意合并的标准。"
     },
     {
       id: "terminalbench",
-      label: "Terminal-Bench 4.0 / AA harness",
+      label: "Terminal-Bench 4.1 / AA harness",
       shortLabel: "TERMINAL",
       displayLabel: "终端 Agent",
       direction: "higher",
       format: "percent",
       min: 0,
-      max: 70,
+      max: 80,
       sourceId: "benchmark-aa",
-      asOf: "2026-09-10",
-      description: "AA 公布的 Terminal-Bench 4.0，同一通用评测框架。与厂商框架及 2.1 版成绩分开，2026-09-10 读取。",
-      version: "4.0",
+      asOf: "2026-12-13",
+      description: "使用 AA 统一工具环境，统计模型在 66 个终端任务中的成功率。",
+      version: "4.1",
       dateBasis: "observed"
     },
     {
@@ -89,8 +91,8 @@ export const modelRadarSeed = {
       scale: "log",
       sourceId: null,
       derivedFrom: "outputPrice",
-      asOf: "2026-09-10",
-      description: "美元 / 百万输出 tokens；按各模型的价格来源与核实日期。默认标准 API，DeepSeek 采用高峰价，限时价单独注明；输入、缓存、工具调用及实际任务用量另计。"
+      asOf: "2026-12-13",
+      description: "每百万输出 tokens 的美元价格。DeepSeek 取高峰价，限免与订阅不计入。输入、缓存和工具费用另计。"
     },
     {
       id: "context-window",
@@ -103,8 +105,22 @@ export const modelRadarSeed = {
       max: 1050000,
       sourceId: null,
       derivedFrom: "contextTokens",
-      asOf: "2026-09-10",
-      description: "Advertised input context. Effective long-context quality is a separate question."
+      asOf: "2026-12-13",
+      description: "各型号的上下文窗口，单位为 tokens。窗口大小不反映长文检索的准确率。"
+    },
+    {
+      id: "swebench-pro",
+      label: "SWE-Bench Pro",
+      shortLabel: "SWE PRO",
+      displayLabel: "真实工程",
+      direction: "higher",
+      format: "percent",
+      min: 40,
+      max: 85,
+      sourceId: "benchmark-swe",
+      asOf: "2026-07-09",
+      description: "厂商公布的代码库修复成绩，单独保留原始日期。",
+      radar: false
     },
     {
       id: "agent-last-exam",
@@ -116,13 +132,13 @@ export const modelRadarSeed = {
       min: 0,
       max: 60,
       sourceId: "benchmark-ale",
-      asOf: "2026-08-07",
+      asOf: "2026-07-09",
       radar: false,
-      description: "Long-running professional workflows across many fields. Displayed only when the exact model configuration is documented."
+      description: "厂商公布的长程专业工作流任务成绩。"
     },
     {
       id: "aa-coding-agent",
-      label: "Artificial Analysis Coding Agent Index",
+      label: "Artificial Analysis Coding Agent Index v2.1",
       shortLabel: "AA CODING",
       displayLabel: "编程 Agent 指数",
       direction: "higher",
@@ -130,10 +146,11 @@ export const modelRadarSeed = {
       min: 0,
       max: 70,
       sourceId: "benchmark-aa-coding",
-      asOf: "2026-09-09",
+      asOf: "2026-12-13",
       radar: false,
-      description: "AA 2026-09-09 对比：模型搭配各自编程工具的 Coding Agent Index。保留工具名，不能当作裸模型成绩。",
-      version: "2026-09-09"
+      description: "指定模型配合编程工具，在工程、终端与代码库问答三项任务上的综合表现。",
+      version: "2.1",
+      dateBasis: "observed"
     },
     {
       id: "gdpval-aa-v2",
@@ -147,21 +164,23 @@ export const modelRadarSeed = {
       sourceId: "benchmark-aa-gdpval",
       asOf: "2026-09-10",
       radar: false,
-      description: "Independent agentic real-world knowledge-work evaluation reported as Elo."
+      description: "专业工作任务的 Elo，保留 9 月的原始读数。"
     },
     {
       id: "aa-briefcase",
-      label: "AA-Briefcase Elo",
+      label: "AA-Briefcase v1.1",
       shortLabel: "AA BRIEFCASE",
       displayLabel: "知识工作交付",
       direction: "higher",
       format: "elo",
       min: 400,
-      max: 1800,
+      max: 2000,
       sourceId: "benchmark-aa-briefcase",
-      asOf: "2026-09-10",
+      asOf: "2026-12-13",
       radar: false,
-      description: "Independent agentic knowledge-work benchmark combining rubric completion and output quality."
+      description: "模型交付专业知识工作成果的相对表现，以 Elo 计。",
+      version: "1.1",
+      dateBasis: "observed"
     },
     {
       id: "terminalbench-vendor",
@@ -172,108 +191,55 @@ export const modelRadarSeed = {
       format: "percent",
       min: 40,
       max: 90,
-      sourceId: "deepseek-v4-flash",
-      asOf: "2026-07-31",
+      sourceId: "openai-gpt-56",
+      asOf: "2026-07-09",
       radar: false,
-      description: "Provider-reported Terminal-Bench 2.1 result retained beside an independent run when both configurations are available."
+      description: "厂商工具环境下的 Terminal-Bench 2.1，保留供查阅。"
     },
     {
-      id: "nl2repo",
-      label: "NL2Repo",
-      shortLabel: "NL2REPO",
-      displayLabel: "需求到仓库",
+      id: "hle-diamond",
+      label: "HLE-Diamond",
+      shortLabel: "HLE-Diamond",
+      displayLabel: "综合推理",
       direction: "higher",
       format: "percent",
       min: 0,
-      max: 70,
-      sourceId: "deepseek-v4-flash",
-      asOf: "2026-07-31",
+      max: 100,
+      sourceId: "benchmark-aa",
+      asOf: "2026-12-13",
+      dateBasis: "observed",
       radar: false,
-      description: "Repository construction from natural-language requirements, reported with DeepSeek Harness."
+      description: "跨学科知识与推理问题的正确率。"
     },
     {
-      id: "cybergym",
-      label: "CyberGym",
-      shortLabel: "CYBERGYM",
-      displayLabel: "网络任务",
+      id: "gdp-pdf",
+      label: "GDP.pdf",
+      shortLabel: "GDP.pdf",
+      displayLabel: "文档推理",
       direction: "higher",
       format: "percent",
       min: 0,
-      max: 90,
-      sourceId: "deepseek-v4-flash",
-      asOf: "2026-07-31",
+      max: 100,
+      sourceId: "benchmark-aa",
+      asOf: "2026-12-13",
+      dateBasis: "observed",
       radar: false,
-      description: "Cybersecurity agent tasks reported by DeepSeek under its published harness configuration."
+      description: "读取专业文档后答对全部问题的比例。"
     },
     {
-      id: "deepswe",
-      label: "DeepSWE",
-      shortLabel: "DEEPSWE",
-      displayLabel: "长程工程",
+      id: "automation-aa",
+      label: "AutomationBench-AA",
+      shortLabel: "AutomationBench-AA",
+      displayLabel: "应用操作",
       direction: "higher",
       format: "percent",
       min: 0,
-      max: 80,
-      sourceId: "deepseek-v4-flash",
-      asOf: "2026-07-31",
+      max: 100,
+      sourceId: "benchmark-aa",
+      asOf: "2026-12-13",
+      dateBasis: "observed",
       radar: false,
-      description: "Long-horizon software engineering tasks reported by the model provider."
-    },
-    {
-      id: "toolathlon",
-      label: "Toolathlon Verified",
-      shortLabel: "TOOLATHLON",
-      displayLabel: "工具调用",
-      direction: "higher",
-      format: "percent",
-      min: 0,
-      max: 80,
-      sourceId: "deepseek-v4-flash",
-      asOf: "2026-07-31",
-      radar: false,
-      description: "Verified multi-tool task performance reported by DeepSeek."
-    },
-    {
-      id: "automation-bench",
-      label: "Automation Bench Public",
-      shortLabel: "AUTOMATION",
-      displayLabel: "自动化工作流",
-      direction: "higher",
-      format: "percent",
-      min: 0,
-      max: 60,
-      sourceId: "deepseek-v4-flash",
-      asOf: "2026-07-31",
-      radar: false,
-      description: "Public automation workflow benchmark reported by DeepSeek."
-    },
-    {
-      id: "dsbench-fullstack",
-      label: "DSBench FullStack",
-      shortLabel: "DS FULLSTACK",
-      displayLabel: "全栈 Agent",
-      direction: "higher",
-      format: "percent",
-      min: 0,
-      max: 80,
-      sourceId: "deepseek-v4-flash",
-      asOf: "2026-07-31",
-      radar: false,
-      description: "Full-stack agent benchmark reported by DeepSeek."
-    },
-    {
-      id: "dsbench-hard",
-      label: "DSBench Hard",
-      shortLabel: "DS HARD",
-      displayLabel: "困难 Agent",
-      direction: "higher",
-      format: "percent",
-      min: 0,
-      max: 70,
-      sourceId: "deepseek-v4-flash",
-      asOf: "2026-07-31",
-      radar: false,
-      description: "Hard subset of DSBench reported by DeepSeek."
+      description: "在模拟办公应用中执行多步任务的完成情况。"
     }
   ],
   providers: [
@@ -283,14 +249,18 @@ export const modelRadarSeed = {
       region: "US",
       accent: "#e8e6df",
       accentText: "#11120f",
-      latestModelId: "openai-gpt-6-astra",
-      cycleLabel: "numbered frontier train",
+      latestModelId: "openai-gpt-6-3-astra",
+      cycleLabel: "GPT 系列",
       releaseHistory: [
         { date: "2025-08-07", label: "GPT-5" },
         { date: "2025-12-11", label: "GPT-5.2" },
         { date: "2026-04-23", label: "GPT-5.5" },
         { date: "2026-07-09", label: "GPT-5.6 Sol" },
-        { date: "2026-09-03", label: "GPT-6 Astra" }
+        { date: "2026-09-03", label: "GPT-6 Astra" },
+        { date: "2026-09-22", label: "GPT-6 Luna" },
+        { date: "2026-10-26", label: "GPT-6.1 Terra" },
+        { date: "2026-11-17", label: "GPT-6.2 Sol" },
+        { date: "2026-12-11", label: "GPT-6.3 Astra" }
       ]
     },
     {
@@ -299,14 +269,18 @@ export const modelRadarSeed = {
       region: "US",
       accent: "#d97757",
       accentText: "#11120f",
-      latestModelId: "anthropic-claude-fable-5-1",
-      cycleLabel: "Opus/Sonnet alternating train",
+      latestModelId: "anthropic-claude-fable-5-2",
+      cycleLabel: "Claude 系列",
       releaseHistory: [
         { date: "2025-11-24", label: "Claude Opus 4.5" },
         { date: "2026-02-17", label: "Claude Sonnet 4.6" },
         { date: "2026-06-09", label: "Claude Fable 5" },
         { date: "2026-07-24", label: "Claude Opus 5" },
-        { date: "2026-09-01", label: "Claude Fable 5.1" }
+        { date: "2026-09-01", label: "Claude Fable 5.1" },
+        { date: "2026-09-22", label: "Claude Opus 5.5" },
+        { date: "2026-09-28", label: "Claude Sonnet 5.5" },
+        { date: "2026-10-07", label: "Claude Haiku 5.5" },
+        { date: "2026-11-09", label: "Claude Fable 5.2" }
       ]
     },
     {
@@ -315,14 +289,17 @@ export const modelRadarSeed = {
       region: "US",
       accent: "#4285f4",
       accentText: "#ece7d6",
-      latestModelId: "google-gemini-3-8-flash",
-      cycleLabel: "Gemini preview to stable stream",
+      latestModelId: "google-gemini-4-neon",
+      cycleLabel: "Gemini 系列",
       releaseHistory: [
         { date: "2025-11-18", label: "Gemini 3 Pro" },
         { date: "2026-02-19", label: "Gemini 3.1 Pro" },
         { date: "2026-05-12", label: "Gemini 3.5 Flash" },
         { date: "2026-07-21", label: "Gemini 3.6 Flash" },
-        { date: "2026-09-02", label: "Gemini 3.8 Flash" }
+        { date: "2026-09-02", label: "Gemini 3.8 Flash" },
+        { date: "2026-11-10", label: "Gemini 4 Carbon" },
+        { date: "2026-11-12", label: "Gemini 4 Hydrogen" },
+        { date: "2026-11-18", label: "Gemini 4 Neon" }
       ]
     },
     {
@@ -331,14 +308,15 @@ export const modelRadarSeed = {
       region: "US",
       accent: "#c7c9c2",
       accentText: "#11120f",
-      latestModelId: "xai-grok-4-6",
-      cycleLabel: "rapid Grok reasoning stream",
+      latestModelId: "xai-grok-4-7",
+      cycleLabel: "Grok 系列",
       releaseHistory: [
         { date: "2025-07-09", label: "Grok 4" },
         { date: "2025-11-17", label: "Grok 4.1" },
         { date: "2026-05-09", label: "Grok 4.3" },
         { date: "2026-07-16", label: "Grok 4.5" },
-        { date: "2026-08-12", label: "Grok 4.6" }
+        { date: "2026-08-12", label: "Grok 4.6" },
+        { date: "2026-09-21", label: "Grok 4.7" }
       ]
     },
     {
@@ -347,14 +325,15 @@ export const modelRadarSeed = {
       region: "CN",
       accent: "#4d6bfe",
       accentText: "#ece7d6",
-      latestModelId: "deepseek-v4-pro",
-      cycleLabel: "price pressure plus long reasoning",
+      latestModelId: "deepseek-v4-1-flash-1017",
+      cycleLabel: "DeepSeek 系列",
       releaseHistory: [
         { date: "2025-01-20", label: "DeepSeek-R1" },
         { date: "2025-12-01", label: "DeepSeek-V3.2" },
         { date: "2026-04-24", label: "DeepSeek-V4 Pro Preview" },
         { date: "2026-07-31", label: "DeepSeek-V4 Flash 0731" },
-        { date: "2026-08-13", label: "DeepSeek-V4 Pro 0813" }
+        { date: "2026-08-13", label: "DeepSeek-V4 Pro 0813" },
+        { date: "2026-10-17", label: "DeepSeek V4.1 Flash 1017" }
       ]
     },
     {
@@ -363,13 +342,14 @@ export const modelRadarSeed = {
       region: "CN",
       accent: "#d85c9a",
       accentText: "#11120f",
-      latestModelId: "moonshot-kimi-k3",
-      cycleLabel: "Kimi coding and agent stream",
+      latestModelId: "moonshot-kimi-k3-1-pro",
+      cycleLabel: "Kimi 系列",
       releaseHistory: [
         { date: "2025-07-11", label: "Kimi K2" },
         { date: "2025-11-06", label: "Kimi K2 Thinking" },
         { date: "2026-05-18", label: "Kimi K2.6" },
-        { date: "2026-07-16", label: "Kimi K3" }
+        { date: "2026-07-16", label: "Kimi K3" },
+        { date: "2026-10-24", label: "Kimi K3.1 Pro" }
       ]
     },
     {
@@ -378,12 +358,13 @@ export const modelRadarSeed = {
       region: "EU",
       accent: "#f0a202",
       accentText: "#11120f",
-      latestModelId: "mistral-medium-3-5",
-      cycleLabel: "open and enterprise model lattice",
+      latestModelId: "mistral-large-4",
+      cycleLabel: "Mistral 系列",
       releaseHistory: [
         { date: "2025-05-07", label: "Mistral Medium 3" },
         { date: "2025-12-01", label: "Mistral Large 3" },
-        { date: "2026-04-28", label: "Mistral Medium 3.5" }
+        { date: "2026-04-28", label: "Mistral Medium 3.5" },
+        { date: "2026-10-29", label: "Mistral Large 4" }
       ]
     },
     {
@@ -392,14 +373,16 @@ export const modelRadarSeed = {
       region: "CN",
       accent: "#7c6cf2",
       accentText: "#11120f",
-      latestModelId: "qwen-3-8-max-0902",
-      cycleLabel: "dense and MoE release stream",
+      latestModelId: "qwen4-35b-a3b",
+      cycleLabel: "Qwen 系列",
       releaseHistory: [
         { date: "2025-04-29", label: "Qwen3" },
         { date: "2025-07-21", label: "Qwen3 2507" },
         { date: "2026-01-15", label: "Qwen3 long context" },
         { date: "2026-05-20", label: "Qwen3.7 Max" },
-        { date: "2026-09-02", label: "Qwen3.8 Max 0902" }
+        { date: "2026-09-02", label: "Qwen3.8 Max 0902" },
+        { date: "2026-11-16", label: "Qwen4-Max" },
+        { date: "2026-12-04", label: "Qwen4-35B-A3B" }
       ]
     },
     {
@@ -408,14 +391,16 @@ export const modelRadarSeed = {
       region: "US",
       accent: "#168cf0",
       accentText: "#11120f",
-      latestModelId: "meta-muse-spark-1-3",
-      cycleLabel: "open and API multimodal waves",
+      latestModelId: "meta-muse-ember-1-1",
+      cycleLabel: "Llama 与 Muse 系列",
       releaseHistory: [
         { date: "2024-12-06", label: "Llama 3.3" },
         { date: "2025-04-05", label: "Llama 4" },
         { date: "2026-04-08", label: "Muse Spark" },
         { date: "2026-07-09", label: "Muse Spark 1.1" },
-        { date: "2026-09-02", label: "Muse Spark 1.3" }
+        { date: "2026-09-02", label: "Muse Spark 1.3" },
+        { date: "2026-10-12", label: "Muse Wonder" },
+        { date: "2026-12-08", label: "Muse Ember 1.1" }
       ]
     },
     {
@@ -425,7 +410,7 @@ export const modelRadarSeed = {
       accent: "#73c69a",
       accentText: "#11120f",
       latestModelId: "cohere-command-a-plus",
-      cycleLabel: "enterprise RAG and Command stream",
+      cycleLabel: "Command 系列",
       releaseHistory: [
         { date: "2025-03-13", label: "Command A" },
         { date: "2025-08-19", label: "Command A Reasoning" },
@@ -438,12 +423,13 @@ export const modelRadarSeed = {
       region: "US",
       accent: "#ff9900",
       accentText: "#11120f",
-      latestModelId: "amazon-nova-2-omni",
-      cycleLabel: "Bedrock platform train",
+      latestModelId: "amazon-ergo",
+      cycleLabel: "Bedrock 模型",
       releaseHistory: [
         { date: "2024-12-03", label: "Nova family" },
         { date: "2025-04-30", label: "Nova Premier" },
-        { date: "2025-12-02", label: "Nova 2 family" }
+        { date: "2025-12-02", label: "Nova 2 family" },
+        { date: "2026-12-01", label: "Amazon Ergo" }
       ]
     },
     {
@@ -452,19 +438,953 @@ export const modelRadarSeed = {
       region: "CN",
       accent: "#e5484d",
       accentText: "#ece7d6",
-      latestModelId: "zhipu-glm-5-3-flash",
-      cycleLabel: "GLM agent and coding stream",
+      latestModelId: "zhipu-glm-5-4",
+      cycleLabel: "GLM 系列",
       releaseHistory: [
         { date: "2025-06-30", label: "GLM-4.5" },
         { date: "2025-09-30", label: "GLM-4.6" },
         { date: "2026-02-11", label: "GLM-5" },
         { date: "2026-06-16", label: "GLM-5.2" },
         { date: "2026-08-18", label: "GLM-5.3" },
-        { date: "2026-08-26", label: "GLM-5.3 Flash" }
+        { date: "2026-08-26", label: "GLM-5.3 Flash" },
+        { date: "2026-11-23", label: "GLM-5.4" }
+      ]
+    },
+    {
+      id: "minimax",
+      name: "MiniMax",
+      region: "CN",
+      accent: "#ee6895",
+      accentText: "#11120f",
+      latestModelId: "minimax-m4",
+      cycleLabel: "MiniMax M 系列",
+      releaseHistory: [{ date: "2026-03-18", label: "M2.7" }, { date: "2026-06-01", label: "M3" }, { date: "2026-12-04", label: "M4" }]
+    },
+    {
+      id: "ling",
+      name: "蚂蚁百灵",
+      region: "CN",
+      accent: "#46c8c7",
+      accentText: "#11120f",
+      latestModelId: "ling-3-2-flash",
+      cycleLabel: "Ling Flash 系列",
+      releaseHistory: [
+        { date: "2026-07-23", label: "Ling 3.0 Flash" },
+        { date: "2026-09-04", label: "Ling 3.0 Flash VL" },
+        { date: "2026-11-05", label: "Ling 3.2 Flash" }
       ]
     }
   ],
   models: [
+    {
+      id: "openai-gpt-6-3-astra",
+      providerId: "openai",
+      name: "GPT-6.3 Astra",
+      modelIds: ["gpt-6.3-astra"],
+      releasedAt: "2026-12-11",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1050000,
+      outputTokens: 128000,
+      priceUsd: {
+        inputPerMTok: 8,
+        outputPerMTok: 40,
+        sourceId: "openai-gpt-6-3-astra",
+        asOf: "2026-12-13",
+        note: "标准 API 价。输入超过 272K 时，整次请求输入单价翻倍，输出单价乘 1.5。"
+      },
+      posture: "适合跨文件改代码、设计界面和查证资料。可直接读取录音。",
+      watch: "视频理解工具可让模型回看片段，核对画面和声音。",
+      benchmarks: {
+        "aa-index": { value: 64.03, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.3 Astra (Max)", version: "5.0.2" },
+        "output-speed": { value: 59.7, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.3 Astra (Max)" },
+        terminalbench: { value: 66.16, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.3 Astra (Max)", version: "4.1" },
+        "aa-coding-agent": { value: 55.29, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.3 Astra (Max) / Codex", version: "2.1" },
+        "frontier-code": { value: 48.36, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.3 Astra (Max)", version: "2.0" },
+        "aa-briefcase": { value: 1752.63, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.3 Astra (Max)", version: "1.1" },
+        "hle-diamond": { value: 73.9, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.3 Astra (Max)" },
+        "gdp-pdf": { value: 31.6, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.3 Astra (Max)" },
+        "automation-aa": { value: 76.17, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.3 Astra (Max)" }
+      },
+      sourceRefs: ["openai-changelog", "openai-gpt-6-3-astra"],
+      contextSourceId: "openai-gpt-6-3-astra",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "meta-muse-ember-1-1",
+      providerId: "meta",
+      name: "Muse Ember 1.1",
+      modelIds: ["muse-ember-1.1"],
+      releasedAt: "2026-12-08",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1048576,
+      outputTokens: 524288,
+      priceUsd: {
+        inputPerMTok: 0.07,
+        outputPerMTok: 0.35,
+        sourceId: "meta-pricing",
+        asOf: "2026-12-13",
+        note: "图示为标准 API 价，长上下文不加价。12 月 8 日起有短期限免活动，未计入比较。"
+      },
+      posture: "适合大批量文档和图像处理，可作为子任务模型。",
+      watch: "长请求仍按标准单价计费，适合与分档计价的小模型对照。",
+      benchmarks: {
+        "aa-index": { value: 40.76, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Ember 1.1 (Max)", version: "5.0.2" },
+        "output-speed": { value: 256.47, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Ember 1.1 (Max)" },
+        terminalbench: { value: 54.04, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Ember 1.1 (Max)", version: "4.1" },
+        "aa-coding-agent": { value: 45.94, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Ember 1.1 (Max) / Muse Code", version: "2.1" },
+        "frontier-code": { value: 29.73, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Ember 1.1 (Max)", version: "2.0" },
+        "aa-briefcase": { value: 1568.75, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Ember 1.1 (Max)", version: "1.1" },
+        "hle-diamond": { value: 29, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Ember 1.1 (Max)" },
+        "gdp-pdf": { value: 27.4, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Ember 1.1 (Max)" },
+        "automation-aa": { value: 71.59, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Ember 1.1 (Max)" }
+      },
+      sourceRefs: ["meta-ember", "meta-pricing", "meta-spec", "meta-ember-intro"],
+      contextSourceId: "meta-spec",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "qwen4-35b-a3b",
+      providerId: "qwen",
+      name: "Qwen4-35B-A3B",
+      modelIds: ["qwen4-35b-a3b"],
+      releasedAt: "2026-12-04",
+      stage: "open-weight",
+      access: ["api", "open-weight"],
+      contextTokens: 1000000,
+      outputTokens: null,
+      priceUsd: {
+        inputPerMTok: 0.06,
+        outputPerMTok: 0.36,
+        sourceId: "qwen4-small",
+        asOf: "2026-12-13",
+        note: "QwenCloud 国际站 International 档，输入未命中缓存。"
+      },
+      posture: "开放权重，350 亿参数中每次推理激活约 30 亿。支持图片、视频和长文档。",
+      watch: "部署开放权重时另算显存和计算成本。",
+      benchmarks: {
+        "aa-index": { value: 24.71, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 35B A3B (Xhigh)", version: "5.0.2" },
+        "output-speed": { value: 116.39, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 35B A3B (Xhigh)" },
+        terminalbench: { value: 21.21, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 35B A3B (Xhigh)", version: "4.1" },
+        "frontier-code": { value: 16.06, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 35B A3B (Xhigh)", version: "2.0" },
+        "aa-briefcase": { value: 1485.85, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 35B A3B (Xhigh)", version: "1.1" },
+        "hle-diamond": { value: 11.1, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 35B A3B (Xhigh)" },
+        "gdp-pdf": { value: 15.6, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 35B A3B (Xhigh)" },
+        "automation-aa": { value: 57.89, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 35B A3B (Xhigh)" }
+      },
+      sourceRefs: ["qwen-changelog", "qwen4-small"],
+      contextSourceId: "qwen4-small",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "minimax-m4",
+      providerId: "minimax",
+      name: "MiniMax M4",
+      modelIds: ["MiniMax-M4"],
+      releasedAt: "2026-12-04",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1000000,
+      outputTokens: null,
+      priceUsd: { inputPerMTok: 0.8, outputPerMTok: 3.1, sourceId: "minimax-pricing", asOf: "2026-12-13", note: "标准 API，缓存命中输入每百万 tokens $0.05。" },
+      posture: "支持图像、文本和百万上下文。发布公告提到开放权重计划，暂按 API 版收录。",
+      watch: "读取相同的长文档时，缓存命中输入的单价从 $0.80 降到 $0.05。",
+      benchmarks: {
+        "aa-index": { value: 46.7, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "MiniMax-M4 (Max)", version: "5.0.2" },
+        "output-speed": { value: 76.75, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "MiniMax-M4 (Max)" },
+        terminalbench: { value: 56.06, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "MiniMax-M4 (Max)", version: "4.1" },
+        "frontier-code": { value: 32.92, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "MiniMax-M4 (Max)", version: "2.0" },
+        "aa-briefcase": { value: 1626.76, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "MiniMax-M4 (Max)", version: "1.1" },
+        "hle-diamond": { value: 43.7, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "MiniMax-M4 (Max)" },
+        "gdp-pdf": { value: 27.4, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "MiniMax-M4 (Max)" },
+        "automation-aa": { value: 70.59, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "MiniMax-M4 (Max)" }
+      },
+      sourceRefs: ["minimax-m4", "minimax-pricing"],
+      contextSourceId: "minimax-m4",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "amazon-ergo",
+      providerId: "amazon",
+      name: "Amazon Ergo",
+      modelIds: ["amazon.ergo-1.0", "global.amazon.ergo-1.0", "us.amazon.ergo-1.0"],
+      releasedAt: "2026-12-01",
+      stage: "open-weight",
+      access: ["api", "open-weight"],
+      contextTokens: 1000000,
+      outputTokens: 131072,
+      priceUsd: {
+        inputPerMTok: 1,
+        outputPerMTok: 3,
+        sourceId: "amazon-ergo",
+        asOf: "2026-12-13",
+        note: "按 Bedrock 全球跨区标准价。美国跨区每百万 tokens 输入 $1.10、输出 $3.30。"
+      },
+      posture: "开放权重，面向长时间的编程与专业任务。",
+      watch: "按需调用与自行部署的成本需分开计算。",
+      benchmarks: {
+        "aa-index": { value: 38.02, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Amazon Ergo", version: "5.0.2" },
+        "output-speed": { value: 333.38, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Amazon Ergo" },
+        terminalbench: { value: 48.99, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Amazon Ergo", version: "4.1" },
+        "frontier-code": { value: 28.75, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Amazon Ergo", version: "2.0" },
+        "aa-briefcase": { value: 1629.34, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Amazon Ergo", version: "1.1" },
+        "hle-diamond": { value: 20.5, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Amazon Ergo" },
+        "gdp-pdf": { value: 16.2, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Amazon Ergo" },
+        "automation-aa": { value: 69.05, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Amazon Ergo" }
+      },
+      sourceRefs: ["amazon-ergo"],
+      contextSourceId: "amazon-ergo",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "zhipu-glm-5-4",
+      providerId: "zhipu",
+      name: "GLM-5.4",
+      modelIds: ["glm-5.4"],
+      releasedAt: "2026-11-23",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1000000,
+      outputTokens: null,
+      priceUsd: { inputPerMTok: 1.4, outputPerMTok: 4.4, sourceId: "zhipu-pricing", asOf: "2026-12-13", note: "Z.ai 国际站标准价，缓存命中输入每百万 tokens $0.26。" },
+      posture: "GLM 首款采用循环 Transformer 架构的旗舰型号，保持与 5.3 相同的 API 价格。",
+      watch: "同价的 GLM-5.3 已开放权重，选型时可同时考虑部署方式。",
+      benchmarks: {
+        "aa-index": { value: 41.68, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GLM-5.4 (Max)", version: "5.0.2" },
+        "output-speed": { value: 94.02, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GLM-5.4 (Max)" },
+        terminalbench: { value: 46.46, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GLM-5.4 (Max)", version: "4.1" },
+        "frontier-code": { value: 28.24, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GLM-5.4 (Max)", version: "2.0" },
+        "aa-briefcase": { value: 1652.71, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GLM-5.4 (Max)", version: "1.1" },
+        "hle-diamond": { value: 36.9, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GLM-5.4 (Max)" },
+        "gdp-pdf": { value: 21.6, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GLM-5.4 (Max)" },
+        "automation-aa": { value: 69.37, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GLM-5.4 (Max)" }
+      },
+      sourceRefs: ["zhipu-54", "zhipu-pricing"],
+      contextSourceId: "zhipu-54",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "google-gemini-4-neon",
+      providerId: "google",
+      name: "Gemini 4 Neon",
+      modelIds: ["gemini-4-neon"],
+      releasedAt: "2026-11-18",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1048576,
+      outputTokens: 65536,
+      priceUsd: {
+        inputPerMTok: 3,
+        outputPerMTok: 15,
+        sourceId: "google-gemini-4-neon",
+        asOf: "2026-12-13",
+        note: "付费标准价，输出含思考 tokens。普通同步输出上限 65,536，长输出模式可扩展到共享窗口上限。"
+      },
+      posture: "支持四档思考强度，可处理长文档与复杂编程任务。",
+      watch: "比较 high 与 xhigh 档位时，留意思考 tokens 的开销。",
+      benchmarks: {
+        "aa-index": { value: 61.55, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Neon (Xhigh)", version: "5.0.2" },
+        "output-speed": { value: 113.8, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Neon (Xhigh)" },
+        terminalbench: { value: 65.15, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Neon (Xhigh)", version: "4.1" },
+        "aa-coding-agent": { value: 58.64, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Neon (Xhigh) / Antigravity CLI", version: "2.1" },
+        "frontier-code": { value: 44.41, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Neon (Xhigh)", version: "2.0" },
+        "aa-briefcase": { value: 1692.47, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Neon (Xhigh)", version: "1.1" },
+        "hle-diamond": { value: 71.3, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Neon (Xhigh)" },
+        "gdp-pdf": { value: 28, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Neon (Xhigh)" },
+        "automation-aa": { value: 79.34, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Neon (Xhigh)" },
+        "arena-elo": { value: 1512, rank: 3, variant: "Gemini 4 Neon (xHigh)", sourceId: "benchmark-arena-reprint", asOf: "2026-11-22", note: "档位取 Arena 原榜的 xHigh，转载页面简写 High。" }
+      },
+      sourceRefs: ["google-changelog", "google-gemini-4-neon"],
+      contextSourceId: "google-gemini-4-neon",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "openai-gpt-6-2-sol",
+      providerId: "openai",
+      name: "GPT-6.2 Sol",
+      modelIds: ["gpt-6.2-sol"],
+      releasedAt: "2026-11-17",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1050000,
+      outputTokens: 128000,
+      priceUsd: {
+        inputPerMTok: 2,
+        outputPerMTok: 10,
+        sourceId: "openai-gpt-6-2-sol",
+        asOf: "2026-12-13",
+        note: "标准 API 价。输入超过 272K 时，整次请求输入单价翻倍，输出单价乘 1.5。"
+      },
+      posture: "适合日常写代码和调用工具，标准输出价是 6.3 Astra 的四分之一。",
+      watch: "使用工具调用时需要 Responses API。",
+      benchmarks: {
+        "aa-index": { value: 57.26, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.2 Sol (Max)", version: "5.0.2" },
+        "output-speed": { value: 55.19, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.2 Sol (Max)" },
+        terminalbench: { value: 60.1, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.2 Sol (Max)", version: "4.1" },
+        "aa-coding-agent": { value: 48.62, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.2 Sol (Max) / Codex", version: "2.1" },
+        "frontier-code": { value: 44.38, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.2 Sol (Max)", version: "2.0" },
+        "aa-briefcase": { value: 1608.05, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.2 Sol (Max)", version: "1.1" },
+        "hle-diamond": { value: 64, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.2 Sol (Max)" },
+        "gdp-pdf": { value: 30, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.2 Sol (Max)" },
+        "automation-aa": { value: 71.28, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.2 Sol (Max)" }
+      },
+      sourceRefs: ["openai-changelog", "openai-gpt-6-2-sol"],
+      contextSourceId: "openai-gpt-6-2-sol",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "qwen4-max",
+      providerId: "qwen",
+      name: "Qwen4-Max",
+      modelIds: ["qwen4-max"],
+      releasedAt: "2026-11-16",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1000000,
+      outputTokens: null,
+      priceUsd: {
+        inputPerMTok: 1.5,
+        outputPerMTok: 4.5,
+        sourceId: "qwen4-max-price",
+        asOf: "2026-12-13",
+        note: "QwenCloud 国际站 International 档，输入未命中缓存。"
+      },
+      posture: "支持文本、图片和视频。11 月 25 日起预览版请求转到正式版，按正式版计费。",
+      watch: "11 月 25 日前的预览调用需另核对型号与账单。",
+      benchmarks: {
+        "aa-index": { value: 42.79, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 Max", version: "5.0.2" },
+        "output-speed": { value: 91.95, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 Max" },
+        terminalbench: { value: 47.47, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 Max", version: "4.1" },
+        "frontier-code": { value: 26.45, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 Max", version: "2.0" },
+        "aa-briefcase": { value: 1679.05, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 Max", version: "1.1" },
+        "hle-diamond": { value: 44.9, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 Max" },
+        "gdp-pdf": { value: 26.2, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 Max" },
+        "automation-aa": { value: 72.56, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Qwen4 Max" }
+      },
+      sourceRefs: ["qwen4-max", "qwen4-max-price"],
+      contextSourceId: "qwen4-max-price",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "google-gemini-4-hydrogen",
+      providerId: "google",
+      name: "Gemini 4 Hydrogen",
+      modelIds: ["gemini-4-hydrogen"],
+      releasedAt: "2026-11-12",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1048576,
+      outputTokens: 65536,
+      priceUsd: {
+        inputPerMTok: 1.5,
+        outputPerMTok: 7.5,
+        sourceId: "google-gemini-4-hydrogen",
+        asOf: "2026-12-13",
+        note: "付费标准价，输出含思考 tokens。普通同步输出上限 65,536，长输出模式可扩展到共享窗口上限。"
+      },
+      posture: "适合日常写代码和执行多步任务，也提供免费额度。",
+      watch: "标准单价与 2027 年起 Gemini 3.8 Flash 的公布价相同。",
+      benchmarks: {
+        "aa-index": { value: 54.07, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Hydrogen (Xhigh)", version: "5.0.2" },
+        "output-speed": { value: 188.77, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Hydrogen (Xhigh)" },
+        terminalbench: { value: 55.05, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Hydrogen (Xhigh)", version: "4.1" },
+        "aa-coding-agent": { value: 52.32, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Hydrogen (Xhigh) / Antigravity CLI", version: "2.1" },
+        "frontier-code": { value: 38.96, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Hydrogen (Xhigh)", version: "2.0" },
+        "aa-briefcase": { value: 1562.75, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Hydrogen (Xhigh)", version: "1.1" },
+        "hle-diamond": { value: 58.8, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Hydrogen (Xhigh)" },
+        "gdp-pdf": { value: 27.6, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Hydrogen (Xhigh)" },
+        "automation-aa": { value: 76.14, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Hydrogen (Xhigh)" },
+        "arena-elo": { value: 1490, rank: 17, variant: "Gemini 4 Hydrogen (High)", sourceId: "benchmark-arena-reprint", asOf: "2026-11-22" }
+      },
+      sourceRefs: ["google-changelog", "google-gemini-4-hydrogen"],
+      contextSourceId: "google-gemini-4-hydrogen",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "google-gemini-4-carbon",
+      providerId: "google",
+      name: "Gemini 4 Carbon",
+      modelIds: ["gemini-4-carbon"],
+      releasedAt: "2026-11-10",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1048576,
+      outputTokens: 65536,
+      priceUsd: {
+        inputPerMTok: 4,
+        outputPerMTok: 20,
+        sourceId: "google-gemini-4-carbon",
+        asOf: "2026-12-13",
+        note: "付费标准价，输出含思考 tokens。普通同步输出上限 65,536，长输出模式可扩展到共享窗口上限。"
+      },
+      posture: "适合复杂软件工程、数学推理和科学问题。",
+      watch: "记录的是 11 月 10 日正式开放 API 的日期。11 月优惠已结束。",
+      benchmarks: {
+        "aa-index": { value: 60.13, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Carbon (High)", version: "5.0.2" },
+        "output-speed": { value: 80.01, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Carbon (High)" },
+        terminalbench: { value: 66.16, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Carbon (High)", version: "4.1" },
+        "aa-coding-agent": { value: 55.47, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Carbon (High) / Antigravity CLI", version: "2.1" },
+        "frontier-code": { value: 40.56, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Carbon (High)", version: "2.0" },
+        "aa-briefcase": { value: 1610.63, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Carbon (High)", version: "1.1" },
+        "hle-diamond": { value: 69.1, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Carbon (High)" },
+        "gdp-pdf": { value: 28.4, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Carbon (High)" },
+        "automation-aa": { value: 77.82, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 4 Carbon (High)" },
+        "arena-elo": { value: 1527, rank: 1, variant: "Gemini 4 Carbon (High)", sourceId: "benchmark-arena", asOf: "2026-11-22" }
+      },
+      sourceRefs: ["google-changelog", "google-gemini-4-carbon"],
+      contextSourceId: "google-gemini-4-carbon",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "anthropic-claude-fable-5-2",
+      providerId: "anthropic",
+      name: "Claude Fable 5.2",
+      modelIds: ["claude-fable-5-2"],
+      releasedAt: "2026-11-09",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1000000,
+      outputTokens: 128000,
+      priceUsd: { inputPerMTok: 8, outputPerMTok: 40, sourceId: "anthropic-pricing", asOf: "2026-12-13", note: "Claude API 标准价，不含加速与批处理。" },
+      posture: "适合持续多轮推理、拆解和执行复杂任务。",
+      watch: "与 Fable 5.1 相比，标准输入和输出单价都降低了 20%。",
+      benchmarks: {
+        "aa-index": { value: 64.77, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Fable 5.2 (Max, Default Fallback)", version: "5.0.2" },
+        "output-speed": { value: 108.37, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Fable 5.2 (Max, Default Fallback)" },
+        terminalbench: { value: 61.62, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Fable 5.2 (Max, Default Fallback)", version: "4.1" },
+        "aa-coding-agent": { value: 55.74, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Fable 5.2 (Max, Default Fallback) / Claude Code", version: "2.1" },
+        "frontier-code": { value: 48.76, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Fable 5.2 (Max, Default Fallback)", version: "2.0" },
+        "aa-briefcase": { value: 1776.2, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Fable 5.2 (Max, Default Fallback)", version: "1.1" },
+        "hle-diamond": { value: 80.2, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Fable 5.2 (Max, Default Fallback)" },
+        "gdp-pdf": { value: 24.2, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Fable 5.2 (Max, Default Fallback)" },
+        "automation-aa": { value: 76.42, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Fable 5.2 (Max, Default Fallback)" },
+        "arena-elo": { value: 1502, rank: 8, variant: "Claude Fable 5.2 (Max)", sourceId: "benchmark-arena-reprint", asOf: "2026-11-22" }
+      },
+      sourceRefs: ["anthropic-releases", "anthropic-pricing", "anthropic-models"],
+      contextSourceId: "anthropic-models",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "ling-3-2-flash",
+      providerId: "ling",
+      name: "Ling 3.2 Flash",
+      modelIds: ["Ling-3.2-flash"],
+      releasedAt: "2026-11-05",
+      stage: "open-weight",
+      access: ["api", "open-weight"],
+      contextTokens: 1000000,
+      outputTokens: null,
+      priceUsd: {
+        inputPerMTok: 0.3,
+        outputPerMTok: 0.9,
+        sourceId: "ling-price",
+        asOf: "2026-12-13",
+        note: "采用厂商列出的 OpenRouter 与 ZenMux 美元参考价。直连每百万 tokens 输入 ¥2、输出 ¥6。"
+      },
+      posture: "支持图片、文本和视频，已开放权重。发布日期按百灵 API 首发日记录。",
+      watch: "Flash 与 Air 是不同的型号，图中选用厂商公布的 Flash 美元参考价。",
+      benchmarks: {
+        "aa-index": { value: 32.66, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Ling 3.2 Flash", version: "5.0.2" },
+        "output-speed": { value: 111.43, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Ling 3.2 Flash" },
+        terminalbench: { value: 35.35, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Ling 3.2 Flash", version: "4.1" },
+        "frontier-code": { value: 17.39, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Ling 3.2 Flash", version: "2.0" },
+        "aa-briefcase": { value: 1533.18, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Ling 3.2 Flash", version: "1.1" },
+        "hle-diamond": { value: 18.5, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Ling 3.2 Flash" },
+        "gdp-pdf": { value: 24.8, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Ling 3.2 Flash" },
+        "automation-aa": { value: 64.38, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Ling 3.2 Flash" }
+      },
+      sourceRefs: ["ling-changelog", "ling-price", "ling-weights"],
+      contextSourceId: "ling-changelog",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "mistral-large-4",
+      providerId: "mistral",
+      name: "Mistral Large 4",
+      modelIds: ["mistral-large-4-0"],
+      releasedAt: "2026-10-29",
+      stage: "open-weight",
+      access: ["api", "open-weight"],
+      contextTokens: 1000000,
+      outputTokens: null,
+      priceUsd: {
+        inputPerMTok: 0.7,
+        outputPerMTok: 2.1,
+        sourceId: "mistral-large-4-price",
+        asOf: "2026-12-13",
+        note: "标准 API，缓存命中输入每百万 tokens $0.07。"
+      },
+      posture: "10 月 6 日开放预览，29 日发布正式版。上下文从 Medium 3.5 的 256K 扩展到 1M。",
+      watch: "可同时对照公开 API 定价和本地部署成本。",
+      benchmarks: {
+        "aa-index": { value: 26.12, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Mistral Large 4 (High)", version: "5.0.2" },
+        "output-speed": { value: 80.47, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Mistral Large 4 (High)" },
+        terminalbench: { value: 24.75, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Mistral Large 4 (High)", version: "4.1" },
+        "aa-coding-agent": { value: 40.59, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "Mistral Large 4 (High) / Mistral Vibe", version: "2.1" },
+        "frontier-code": { value: 14.96, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Mistral Large 4 (High)", version: "2.0" },
+        "aa-briefcase": { value: 1344.13, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Mistral Large 4 (High)", version: "1.1" },
+        "hle-diamond": { value: 17.3, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Mistral Large 4 (High)" },
+        "gdp-pdf": { value: 17.6, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Mistral Large 4 (High)" },
+        "automation-aa": { value: 57.83, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Mistral Large 4 (High)" }
+      },
+      sourceRefs: ["mistral-large-4", "mistral-large-4-price"],
+      contextSourceId: "mistral-large-4-price",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "openai-gpt-6-1-terra",
+      providerId: "openai",
+      name: "GPT-6.1 Terra",
+      modelIds: ["gpt-6.1-terra"],
+      releasedAt: "2026-10-26",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1050000,
+      outputTokens: 128000,
+      priceUsd: {
+        inputPerMTok: 1,
+        outputPerMTok: 5,
+        sourceId: "openai-gpt-6-1-terra",
+        asOf: "2026-12-13",
+        note: "标准 API 价。输入超过 272K 时，整次请求输入单价翻倍，输出单价乘 1.5。"
+      },
+      posture: "能读技术图纸、匹配商品照片和操作屏幕。",
+      watch: "大量看图时，输入用量会影响总成本。",
+      benchmarks: {
+        "aa-index": { value: 51.39, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.1 Terra (Max)", version: "5.0.2" },
+        "output-speed": { value: 61.81, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.1 Terra (Max)" },
+        terminalbench: { value: 56.57, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.1 Terra (Max)", version: "4.1" },
+        "aa-coding-agent": { value: 48.65, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.1 Terra (Max) / Codex", version: "2.1" },
+        "frontier-code": { value: 42.08, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.1 Terra (Max)", version: "2.0" },
+        "aa-briefcase": { value: 1396.67, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.1 Terra (Max)", version: "1.1" },
+        "hle-diamond": { value: 47.3, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.1 Terra (Max)" },
+        "gdp-pdf": { value: 28.6, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.1 Terra (Max)" },
+        "automation-aa": { value: 60.17, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6.1 Terra (Max)" }
+      },
+      sourceRefs: ["openai-changelog", "openai-gpt-6-1-terra"],
+      contextSourceId: "openai-gpt-6-1-terra",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "moonshot-kimi-k3-1-pro",
+      providerId: "moonshot",
+      name: "Kimi K3.1 Pro",
+      modelIds: ["kimi-k3.1-pro"],
+      releasedAt: "2026-10-24",
+      stage: "open-weight",
+      access: ["api", "open-weight"],
+      contextTokens: 1048576,
+      outputTokens: null,
+      priceUsd: {
+        inputPerMTok: 2,
+        outputPerMTok: 10,
+        sourceId: "kimi-pricing",
+        asOf: "2026-12-13",
+        note: "标准版价格。Highspeed 每百万 tokens 输入 $4、输出 $20。"
+      },
+      posture: "K3 的后训练版本，支持看图和长任务。每百万输出 tokens 从 K3 的 $15 降至 $10。",
+      watch: "AA 终端任务成功率为 68.18%，与生成速度分开比较。",
+      benchmarks: {
+        "aa-index": { value: 46.55, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Kimi K3.1 Pro", version: "5.0.2" },
+        "output-speed": { value: 30.01, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Kimi K3.1 Pro" },
+        terminalbench: { value: 68.18, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Kimi K3.1 Pro", version: "4.1" },
+        "aa-coding-agent": { value: 48.64, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "Kimi K3.1 Pro / Kimi Code CLI", version: "2.1" },
+        "frontier-code": { value: 25.45, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Kimi K3.1 Pro", version: "2.0" },
+        "aa-briefcase": { value: 1664.44, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Kimi K3.1 Pro", version: "1.1" },
+        "hle-diamond": { value: 37.3, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Kimi K3.1 Pro" },
+        "gdp-pdf": { value: 31.4, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Kimi K3.1 Pro" },
+        "automation-aa": { value: 73.3, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Kimi K3.1 Pro" },
+        "arena-elo": { value: 1483, rank: 27, variant: "Kimi K3.1 Pro (Max)", sourceId: "benchmark-arena-reprint", asOf: "2026-11-22" }
+      },
+      sourceRefs: ["kimi-31-pro", "kimi-31-weights", "kimi-pricing"],
+      contextSourceId: "kimi-31-weights",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "deepseek-v4-1-flash-1017",
+      providerId: "deepseek",
+      name: "DeepSeek V4.1 Flash 1017",
+      modelIds: ["deepseek-flash"],
+      releasedAt: "2026-10-17",
+      stage: "open-weight",
+      access: ["api", "open-weight"],
+      contextTokens: 1000000,
+      outputTokens: 384000,
+      priceUsd: {
+        inputPerMTok: 0.3,
+        outputPerMTok: 1.2,
+        sourceId: "deepseek-pricing",
+        asOf: "2026-12-13",
+        note: "高峰价。北京时间周一至周五 09–12、14–18 时为高峰，中国法定假日除外。其他时段输入与输出减半。"
+      },
+      posture: "旧版 Flash 请求已转到 1017，支持图像输入。每百万输出 tokens 高峰 $1.20，闲时 $0.60。",
+      watch: "处理同样的批量任务，闲时的输入和输出单价均为高峰的一半。",
+      benchmarks: {
+        "aa-index": { value: 32.4, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "DeepSeek V4.1 Flash 1017 (Max)", version: "5.0.2" },
+        "output-speed": { value: 212.48, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "DeepSeek V4.1 Flash 1017 (Max)" },
+        terminalbench: { value: 32.32, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "DeepSeek V4.1 Flash 1017 (Max)", version: "4.1" },
+        "aa-coding-agent": { value: 36.83, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "DeepSeek V4.1 Flash 1017 (Max) / DeepSeek Harness", version: "2.1" },
+        "frontier-code": { value: 28.24, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "DeepSeek V4.1 Flash 1017 (Max)", version: "2.0" },
+        "aa-briefcase": { value: 1570.42, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "DeepSeek V4.1 Flash 1017 (Max)", version: "1.1" },
+        "hle-diamond": { value: 25.3, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "DeepSeek V4.1 Flash 1017 (Max)" },
+        "gdp-pdf": { value: 17.2, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "DeepSeek V4.1 Flash 1017 (Max)" },
+        "automation-aa": { value: 66.64, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "DeepSeek V4.1 Flash 1017 (Max)" }
+      },
+      sourceRefs: ["deepseek-v4-flash", "deepseek-pricing"],
+      contextSourceId: "deepseek-pricing",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "meta-muse-wonder",
+      providerId: "meta",
+      name: "Muse Wonder",
+      modelIds: ["muse-wonder-1.0"],
+      releasedAt: "2026-10-12",
+      stage: "preview",
+      access: ["api"],
+      contextTokens: 1048576,
+      outputTokens: null,
+      priceUsd: { inputPerMTok: 4, outputPerMTok: 20, sourceId: "meta-pricing", asOf: "2026-12-13", note: "按 Meta Model API 标准价计费。" },
+      posture: "可规划多步任务、调用多个工具和分派子任务。",
+      watch: "Model API 预览版，需与 Muse Code 订阅的 Full 版本区分。",
+      benchmarks: {
+        "aa-index": { value: 43.73, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder (Max)", version: "5.0.2" },
+        "output-speed": { value: 102.86, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder (Max)" },
+        terminalbench: { value: 53.54, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder (Max)", version: "4.1" },
+        "aa-coding-agent": { value: 44.48, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder (Max) / Muse Code", version: "2.1" },
+        "frontier-code": { value: 27.88, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder (Max)", version: "2.0" },
+        "aa-briefcase": { value: 1658.65, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder (Max)", version: "1.1" },
+        "hle-diamond": { value: 39, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder (Max)" },
+        "gdp-pdf": { value: 30.6, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder (Max)" },
+        "automation-aa": { value: 68.09, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder (Max)" },
+        "arena-elo": { value: 1512, rank: 4, variant: "Muse Wonder (Max)", sourceId: "benchmark-arena-reprint", asOf: "2026-11-22" }
+      },
+      sourceRefs: ["meta-wonder", "meta-pricing", "meta-spec"],
+      contextSourceId: "meta-spec",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "meta-muse-wonder-full",
+      providerId: "meta",
+      name: "Muse Wonder Full",
+      modelIds: ["muse-wonder-full-1.0"],
+      releasedAt: "2026-10-12",
+      stage: "frontier",
+      access: ["muse-code"],
+      contextTokens: 1000000,
+      outputTokens: null,
+      priceUsd: {
+        inputPerMTok: null,
+        outputPerMTok: null,
+        sourceId: "meta-wonder-spec",
+        asOf: "2026-12-13",
+        note: "仅在 Muse Code 订阅中提供，无独立的按量 API 单价。"
+      },
+      posture: "Muse Code 订阅提供的高阶版本，面向复杂任务。",
+      watch: "订阅费无法换算成统一的每百万 tokens 报价。",
+      benchmarks: {
+        "aa-index": { value: 49.93, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder Full (Max)", version: "5.0.2" },
+        terminalbench: { value: 55.56, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder Full (Max)", version: "4.1" },
+        "aa-coding-agent": { value: 54.48, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder Full (Max) / Muse Code", version: "2.1" },
+        "frontier-code": { value: 37.76, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder Full (Max)", version: "2.0" },
+        "aa-briefcase": { value: 1729.32, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder Full (Max)", version: "1.1" },
+        "hle-diamond": { value: 48.5, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder Full (Max)" },
+        "gdp-pdf": { value: 32.6, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder Full (Max)" },
+        "automation-aa": { value: 71.33, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Wonder Full (Max)" }
+      },
+      sourceRefs: ["meta-wonder", "meta-wonder-spec"],
+      contextSourceId: "meta-wonder-spec",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "anthropic-claude-haiku-5-5",
+      providerId: "anthropic",
+      name: "Claude Haiku 5.5",
+      modelIds: ["claude-haiku-5-5"],
+      releasedAt: "2026-10-07",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1000000,
+      outputTokens: 128000,
+      priceUsd: {
+        inputPerMTok: 0.1,
+        outputPerMTok: 0.5,
+        sourceId: "anthropic-pricing",
+        asOf: "2026-12-13",
+        note: "按输入不超过 100K 计算。超过后，每百万 tokens 输入 $0.50、输出 $2.50。"
+      },
+      posture: "适合短请求分类、字段提取和请求分流。",
+      watch: "单次提示超过 10 万 tokens 时，输入与输出单价都涨到短请求的 5 倍。",
+      benchmarks: {
+        "aa-index": { value: 36.54, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Haiku 5.5 (Max)", version: "5.0.2" },
+        "output-speed": { value: 257.09, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Haiku 5.5 (Max)" },
+        terminalbench: { value: 33.33, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Haiku 5.5 (Max)", version: "4.1" },
+        "aa-coding-agent": { value: 29.59, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Haiku 5.5 (Max) / Claude Code", version: "2.1" },
+        "frontier-code": { value: 34.93, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Haiku 5.5 (Max)", version: "2.0" },
+        "aa-briefcase": { value: 1567.85, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Haiku 5.5 (Max)", version: "1.1" },
+        "hle-diamond": { value: 29.6, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Haiku 5.5 (Max)" },
+        "gdp-pdf": { value: 20.8, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Haiku 5.5 (Max)" },
+        "automation-aa": { value: 35.41, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Haiku 5.5 (Max)" }
+      },
+      sourceRefs: ["anthropic-releases", "anthropic-pricing", "anthropic-models"],
+      contextSourceId: "anthropic-models",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "anthropic-claude-sonnet-5-5",
+      providerId: "anthropic",
+      name: "Claude Sonnet 5.5",
+      modelIds: ["claude-sonnet-5-5"],
+      releasedAt: "2026-09-28",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1000000,
+      outputTokens: 128000,
+      priceUsd: { inputPerMTok: 2, outputPerMTok: 10, sourceId: "anthropic-pricing", asOf: "2026-12-13", note: "Claude API 标准价，不含加速与批处理。" },
+      posture: "适合日常编程和工具调用，标准输出价为 Opus 5.5 的一半。",
+      watch: "反复读取相同长文档时，可比较命中缓存后的实际费用。",
+      benchmarks: {
+        "aa-index": { value: 54.73, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Sonnet 5.5 (Max, Default Fallback)", version: "5.0.2" },
+        "output-speed": { value: 146.84, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Sonnet 5.5 (Max, Default Fallback)" },
+        terminalbench: { value: 65.15, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Sonnet 5.5 (Max, Default Fallback)", version: "4.1" },
+        "aa-coding-agent": { value: 56.33, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Sonnet 5.5 (Max, Default Fallback) / Claude Code", version: "2.1" },
+        "frontier-code": { value: 41.94, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Sonnet 5.5 (Max, Default Fallback)", version: "2.0" },
+        "aa-briefcase": { value: 1804.88, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Sonnet 5.5 (Max, Default Fallback)", version: "1.1" },
+        "hle-diamond": { value: 53.3, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Sonnet 5.5 (Max, Default Fallback)" },
+        "gdp-pdf": { value: 25.8, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Sonnet 5.5 (Max, Default Fallback)" },
+        "automation-aa": { value: 71.77, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Sonnet 5.5 (Max, Default Fallback)" }
+      },
+      sourceRefs: ["anthropic-releases", "anthropic-pricing", "anthropic-models"],
+      contextSourceId: "anthropic-models",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "openai-gpt-6-luna",
+      providerId: "openai",
+      name: "GPT-6 Luna",
+      modelIds: ["gpt-6-luna"],
+      releasedAt: "2026-09-22",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1050000,
+      outputTokens: 128000,
+      priceUsd: {
+        inputPerMTok: 0.1,
+        outputPerMTok: 0.5,
+        sourceId: "openai-gpt-6-luna",
+        asOf: "2026-12-13",
+        note: "标准 API 价。输入超过 272K 时，整次请求输入单价翻倍，输出单价乘 1.5。"
+      },
+      posture: "适合批量分类、提取字段和处理固定格式的请求。",
+      watch: "先对照真实样本核对错误率，再决定是否批量切换。",
+      benchmarks: {
+        "aa-index": { value: 27.86, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6 Luna (Max)", version: "5.0.2" },
+        "output-speed": { value: 148.73, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6 Luna (Max)" },
+        terminalbench: { value: 12.63, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6 Luna (Max)", version: "4.1" },
+        "aa-coding-agent": { value: 25.89, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6 Luna (Max) / Codex", version: "2.1" },
+        "frontier-code": { value: 25.17, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6 Luna (Max)", version: "2.0" },
+        "aa-briefcase": { value: 1334.71, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6 Luna (Max)", version: "1.1" },
+        "hle-diamond": { value: 22.2, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6 Luna (Max)" },
+        "gdp-pdf": { value: 22.8, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6 Luna (Max)" },
+        "automation-aa": { value: 53.17, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-6 Luna (Max)" }
+      },
+      sourceRefs: ["openai-changelog", "openai-gpt-6-luna"],
+      contextSourceId: "openai-gpt-6-luna",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "anthropic-claude-opus-5-5",
+      providerId: "anthropic",
+      name: "Claude Opus 5.5",
+      modelIds: ["claude-opus-5-5"],
+      releasedAt: "2026-09-22",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1000000,
+      outputTokens: 128000,
+      priceUsd: { inputPerMTok: 4, outputPerMTok: 20, sourceId: "anthropic-pricing", asOf: "2026-12-13", note: "Claude API 标准价，不含加速与批处理。" },
+      posture: "适合长时间的代码修改和知识工作，支持自适应思考。",
+      watch: "思考始终开启，可调节思考深度。",
+      benchmarks: {
+        "aa-index": { value: 59.12, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Opus 5.5 (Max, Default Fallback)", version: "5.0.2" },
+        "output-speed": { value: 116.53, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Opus 5.5 (Max, Default Fallback)" },
+        terminalbench: { value: 59.09, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Opus 5.5 (Max, Default Fallback)", version: "4.1" },
+        "aa-coding-agent": { value: 58.16, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Opus 5.5 (Max, Default Fallback) / Claude Code", version: "2.1" },
+        "frontier-code": { value: 46.9, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Opus 5.5 (Max, Default Fallback)", version: "2.0" },
+        "aa-briefcase": { value: 1790.57, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Opus 5.5 (Max, Default Fallback)", version: "1.1" },
+        "hle-diamond": { value: 67.9, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Opus 5.5 (Max, Default Fallback)" },
+        "gdp-pdf": { value: 26.2, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Opus 5.5 (Max, Default Fallback)" },
+        "automation-aa": { value: 69.54, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Claude Opus 5.5 (Max, Default Fallback)" },
+        "arena-elo": { value: 1507, rank: 5, variant: "Claude Opus 5.5 (High)", sourceId: "benchmark-arena-reprint", asOf: "2026-11-22" }
+      },
+      sourceRefs: ["anthropic-releases", "anthropic-pricing", "anthropic-models"],
+      contextSourceId: "anthropic-models",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "xai-grok-4-7",
+      providerId: "xai",
+      name: "Grok 4.7",
+      modelIds: ["grok-4.7"],
+      releasedAt: "2026-09-21",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 500000,
+      outputTokens: null,
+      priceUsd: {
+        inputPerMTok: 2,
+        outputPerMTok: 6,
+        sourceId: "xai-releases",
+        asOf: "2026-12-13",
+        note: "按低于 200K 的输入计算。超过 200K 时，每百万 tokens 输入 $4、输出 $12。"
+      },
+      posture: "支持文字、图片和工具调用，提供四档思考强度。",
+      watch: "Grok 4.7 Fast 使用相同模型和加速硬件，费用另计。",
+      benchmarks: {
+        "aa-index": { value: 35.37, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Grok 4.7 (Xhigh)", version: "5.0.2" },
+        "output-speed": { value: 100.18, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Grok 4.7 (Xhigh)" },
+        terminalbench: { value: 24.24, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Grok 4.7 (Xhigh)", version: "4.1" },
+        "aa-coding-agent": { value: 41.64, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "Grok 4.7 (Xhigh) / Grok Build", version: "2.1" },
+        "frontier-code": { value: 28.88, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Grok 4.7 (Xhigh)", version: "2.0" },
+        "aa-briefcase": { value: 1629.6, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Grok 4.7 (Xhigh)", version: "1.1" },
+        "hle-diamond": { value: 23.2, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Grok 4.7 (Xhigh)" },
+        "gdp-pdf": { value: 20, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Grok 4.7 (Xhigh)" },
+        "automation-aa": { value: 65.56, sourceId: "benchmark-aa", asOf: "2026-12-13", dateBasis: "observed", variant: "Grok 4.7 (Xhigh)" }
+      },
+      sourceRefs: ["xai-releases"],
+      contextSourceId: "xai-releases",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "google-gemini-3-8-flash",
+      providerId: "google",
+      name: "Gemini 3.8 Flash",
+      modelIds: ["gemini-3.8-flash"],
+      releasedAt: "2026-09-02",
+      stage: "frontier",
+      access: ["api"],
+      contextTokens: 1048576,
+      outputTokens: 65536,
+      priceUsd: {
+        inputPerMTok: 0.75,
+        outputPerMTok: 3.75,
+        sourceId: "google-pricing",
+        asOf: "2026-12-13",
+        note: "优惠价至 2026-12-31。2027-01-01 起每百万 tokens 输入 $1.50、输出 $7.50。"
+      },
+      posture: "支持图片和视频，当前采用年末前的优惠价。",
+      watch: "关注长任务中的实际耗时，以及 2027 年起的价格变化。",
+      benchmarks: {
+        "gdpval-aa-v2": { value: 1463.81, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Gemini 3.8 Flash (high)" },
+        "aa-index": { value: 31, sourceId: "benchmark-aa-google", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 3.8 Flash (High)", version: "5.0.2" },
+        "output-speed": { value: 107, sourceId: "benchmark-aa-google", asOf: "2026-12-13", dateBasis: "observed", variant: "Gemini 3.8 Flash (High)" },
+        "arena-elo": { value: 1498, rank: 11, variant: "Gemini 3.8 Flash (High)", sourceId: "benchmark-arena", asOf: "2026-11-22" }
+      },
+      sourceRefs: ["google-gemini-38", "google-pricing"],
+      contextSourceId: "google-gemini-38",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "meta-muse-spark-1-3",
+      providerId: "meta",
+      name: "Muse Spark 1.3",
+      modelIds: ["muse-spark-1.3"],
+      releasedAt: "2026-09-02",
+      stage: "preview",
+      access: ["api"],
+      contextTokens: 1048576,
+      outputTokens: null,
+      priceUsd: { inputPerMTok: 1.25, outputPerMTok: 4.25, sourceId: "meta-pricing", asOf: "2026-12-13", note: "Meta Model API 标准价。" },
+      posture: "多模态模型，面向长程任务与编程，输出价约为 Wonder 的五分之一。",
+      watch: "分开比较输入与输出用量，避免高估长上下文场景下的节省。",
+      benchmarks: {
+        "gdpval-aa-v2": { value: 1703.34, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Muse Spark 1.3 (max)" },
+        "aa-index": { value: 37, sourceId: "benchmark-aa-meta", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Spark 1.3 (Max)", version: "5.0.2" },
+        "output-speed": { value: 119, sourceId: "benchmark-aa-meta", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Spark 1.3 (Max)" },
+        "aa-coding-agent": { value: 36.77, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "Muse Spark 1.3 (Max) / Muse Code", version: "2.1" },
+        "arena-elo": { value: 1498, rank: 12, variant: "Muse Spark 1.3 (Max)", sourceId: "benchmark-arena-reprint", asOf: "2026-11-22" }
+      },
+      sourceRefs: ["meta-spec", "meta-pricing"],
+      contextSourceId: "meta-spec",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "zhipu-glm-5-3-flash",
+      providerId: "zhipu",
+      name: "GLM-5.3 Flash",
+      modelIds: ["glm-5.3-flash"],
+      releasedAt: "2026-08-26",
+      stage: "open-weight",
+      access: ["api", "open-weight"],
+      contextTokens: 1000000,
+      outputTokens: null,
+      priceUsd: { inputPerMTok: 0.15, outputPerMTok: 0.5, sourceId: "zhipu-pricing", asOf: "2026-12-13", note: "Z.ai 国际站标准价。" },
+      posture: "原生多模态模型，每百万输出 tokens 为 $0.50。",
+      watch: "同系列低价版本，适合与同价的 GPT-6 Luna、Claude Haiku 5.5 比较。",
+      benchmarks: {
+        "gdpval-aa-v2": { value: 1669.27, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GLM-5.3-Flash" },
+        "aa-index": { value: 28, sourceId: "benchmark-aa-zai", asOf: "2026-12-13", dateBasis: "observed", variant: "GLM-5.3-Flash (Max)", version: "5.0.2" },
+        "output-speed": { value: 59, sourceId: "benchmark-aa-zai", asOf: "2026-12-13", dateBasis: "observed", variant: "GLM-5.3-Flash (Max)" },
+        "aa-coding-agent": { value: 36.82, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "GLM-5.3-Flash (Max) / ZCode", version: "2.1" },
+        "arena-elo": { value: 1476, rank: 37, variant: "GLM-5.3-Flash", sourceId: "benchmark-arena", asOf: "2026-11-22" }
+      },
+      sourceRefs: ["zhipu-release"],
+      contextSourceId: "benchmark-aa-zai",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "zhipu-glm-5-3",
+      providerId: "zhipu",
+      name: "GLM-5.3",
+      modelIds: ["glm-5.3"],
+      releasedAt: "2026-08-18",
+      stage: "open-weight",
+      access: ["api", "open-weight"],
+      contextTokens: 1000000,
+      outputTokens: null,
+      priceUsd: { inputPerMTok: 1.4, outputPerMTok: 4.4, sourceId: "zhipu-pricing", asOf: "2026-12-13", note: "Z.ai 国际站标准价。" },
+      posture: "上代开放权重型号，标准输入与输出价格和 GLM-5.4 相同。",
+      watch: "编程任务使用 OpenCode 的实测成绩。",
+      benchmarks: {
+        "gdpval-aa-v2": { value: 1674.94, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GLM-5.3 (max)" },
+        "aa-index": { value: 32, sourceId: "benchmark-aa-zai", asOf: "2026-12-13", dateBasis: "observed", variant: "GLM-5.3 (Max)", version: "5.0.2" },
+        "output-speed": { value: 86, sourceId: "benchmark-aa-zai", asOf: "2026-12-13", dateBasis: "observed", variant: "GLM-5.3 (Max)" },
+        "aa-coding-agent": { value: 40.12, sourceId: "benchmark-aa-coding", asOf: "2026-12-13", dateBasis: "observed", variant: "GLM-5.3 (Max) / OpenCode", version: "2.1" },
+        "arena-elo": { value: 1481, rank: 33, variant: "GLM-5.3 (Max)", sourceId: "benchmark-arena-reprint", asOf: "2026-11-22" }
+      },
+      sourceRefs: ["zhipu-release"],
+      contextSourceId: "benchmark-aa-zai",
+      contextAsOf: "2026-12-13"
+    },
+    {
+      id: "deepseek-v4-pro",
+      providerId: "deepseek",
+      name: "DeepSeek V4 Pro 0813",
+      modelIds: ["deepseek-v4-pro"],
+      releasedAt: "2026-08-13",
+      stage: "open-weight",
+      access: ["api", "open-weight"],
+      contextTokens: 1000000,
+      outputTokens: 384000,
+      priceUsd: {
+        inputPerMTok: 1.32,
+        outputPerMTok: 3.96,
+        sourceId: "deepseek-pricing",
+        asOf: "2026-12-13",
+        note: "高峰价。北京时间周一至周五 09–12、14–18 时为高峰，中国法定假日除外。其他时段输入与输出减半。"
+      },
+      posture: "V4 Pro 已转正式版，强化 Agent 工作流，并加入原生 Responses API。",
+      watch: "官方 API 仍使用 deepseek-v4-pro。闲时每百万输出 tokens 为 $1.98。",
+      benchmarks: {
+        "gdpval-aa-v2": { value: 1493.31, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "DeepSeek V4 Pro 0813 (max)" },
+        "aa-index": { value: 23, sourceId: "benchmark-aa-deepseek", asOf: "2026-12-13", dateBasis: "observed", variant: "DeepSeek V4 Pro 0813 (Max)", version: "5.0.2" },
+        "output-speed": { value: 92, sourceId: "benchmark-aa-deepseek", asOf: "2026-12-13", dateBasis: "observed", variant: "DeepSeek V4 Pro 0813 (Max)" }
+      },
+      sourceRefs: ["deepseek-pro-0813"],
+      contextSourceId: "deepseek-pricing",
+      contextAsOf: "2026-12-13"
+    },
     {
       id: "openai-gpt-5-6-sol",
       providerId: "openai",
@@ -475,276 +1395,20 @@ export const modelRadarSeed = {
       access: ["api", "chat"],
       contextTokens: 1050000,
       outputTokens: 128000,
-      priceUsd: { inputPerMTok: 4, outputPerMTok: 20, sourceId: "openai-pricing", asOf: "2026-09-10", note: "标准 API 价；输入超过 272K 时，整次请求输出单价乘 1.5，输入单价乘 2。 当前优惠至少持续至 2026-11-21，届时复核。" },
-      posture: "GPT-5.6 的高能力档位，API 已调整为 $4 输入 / $20 输出。",
-      watch: "优惠至少持续至 2026-11-21；与 Astra 比较实际任务完成成本。",
+      priceUsd: { inputPerMTok: 5, outputPerMTok: 30, asOf: "2026-12-13", sourceId: "openai-sol-price", note: "输入超过 272K 时，整次请求输入单价翻倍，输出单价乘 1.5。" },
+      posture: "旧版旗舰，七月厂商公布的 SWE-Bench Pro 成绩为 64.6%。",
+      watch: "新版 AA 榜单暂缺 Max 档智力指数，未沿用 9 月评分。",
       benchmarks: {
         "swebench-pro": { value: 64.6, sourceId: "openai-gpt-56", asOf: "2026-07-09", provenance: "vendor-reported" },
         "agent-last-exam": { value: 52.7, sourceId: "openai-gpt-56", asOf: "2026-07-09", provenance: "vendor-reported" },
         "terminalbench-vendor": { value: 88.8, sourceId: "openai-gpt-56", asOf: "2026-07-09", provenance: "vendor-reported", variant: "Terminal-Bench 2.1 / provider harness" },
-        "aa-index": { value: 47.06, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Sol (max)", version: "4.3" },
-        "output-speed": { value: 64.17, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Sol (max) / long prompt" },
-        terminalbench: { value: 39.9, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Sol (max) / AA harness", version: "4.0" },
         "gdpval-aa-v2": { value: 1624.11, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Sol (max)" },
-        "aa-briefcase": { value: 1475, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Sol (max)" },
-        "arena-elo": { value: 1483, rank: 17, variant: "gpt-5.6-sol-xhigh", sourceId: "benchmark-arena", asOf: "2026-09-02" },
-        "aa-coding-agent": { value: 55, variant: "max / Codex", version: "2026-09-09", asOf: "2026-09-09", sourceId: "benchmark-aa-astra" }
+        "output-speed": { value: 110, sourceId: "benchmark-aa-openai", asOf: "2026-12-13", dateBasis: "observed", variant: "GPT-5.6 Sol (Max)" },
+        "arena-elo": { value: 1485, rank: 25, variant: "GPT-5.6 Sol (xHigh)", sourceId: "benchmark-arena-reprint", asOf: "2026-11-22" }
       },
-      sourceRefs: ["openai-gpt-56"],
-      contextSourceId: "openai-pricing",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "anthropic-claude-opus-5",
-      providerId: "anthropic",
-      name: "Claude Opus 5",
-      modelIds: ["claude-opus-5", "claude-opus-5-high"],
-      releasedAt: "2026-07-24",
-      stage: "frontier",
-      access: ["api", "claude"],
-      contextTokens: 1000000,
-      outputTokens: 128000,
-      priceUsd: { inputPerMTok: 5, outputPerMTok: 25, sourceId: "anthropic-pricing", asOf: "2026-09-10", note: "标准 API 价，非 Fast 模式；1M 上下文不额外加价。" },
-      posture: "Anthropic 的高能力型号；输出单价为 Fable 5.1 的一半。",
-      watch: "The practical question is how quickly Opus 5 becomes the default agent model.",
-      benchmarks: {
-        "aa-index": { value: 50.7, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Opus 5 (max)", version: "4.3" },
-        "output-speed": { value: 51.41, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Opus 5 (max) / long prompt" },
-        terminalbench: { value: 48.99, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Opus 5 (max) / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 1735.09, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Opus 5 (max)" },
-        "aa-briefcase": { value: 1644.9, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Opus 5 (max)" },
-        "arena-elo": { value: 1493, rank: 9, variant: "claude-opus-5-high", sourceId: "benchmark-arena", asOf: "2026-09-02" },
-        "aa-coding-agent": { value: 60, variant: "max / Claude Code", version: "2026-09-09", asOf: "2026-09-09", sourceId: "benchmark-aa-astra" }
-      },
-      sourceRefs: ["anthropic-opus-5"],
-      contextSourceId: "anthropic-pricing",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "anthropic-claude-fable-5",
-      providerId: "anthropic",
-      name: "Claude Fable 5",
-      modelIds: ["claude-fable-5"],
-      releasedAt: "2026-06-09",
-      stage: "frontier",
-      access: ["api", "claude"],
-      contextTokens: 1000000,
-      outputTokens: 128000,
-      priceUsd: { inputPerMTok: 10, outputPerMTok: 50, sourceId: "anthropic-pricing", asOf: "2026-09-10", note: "标准 API 价，非 Fast 模式；1M 上下文不额外加价。" },
-      posture: "上一版 Fable 仍有 Arena 偏好优势；与 5.1 保留为两个型号比较。",
-      watch: "Watch for capability transfer into the cheaper Opus and Sonnet lanes.",
-      benchmarks: {
-        "agent-last-exam": { value: 40.5, sourceId: "openai-gpt-56", asOf: "2026-07-09", provenance: "vendor-reported" },
-        "swebench-pro": { value: 80, sourceId: "anthropic-fable-5", asOf: "2026-06-09", provenance: "vendor-reported" },
-        "terminalbench-vendor": { value: 84.3, sourceId: "anthropic-fable-5", asOf: "2026-06-09", provenance: "vendor-reported", variant: "Terminal-Bench 2.1 / provider harness" },
-        "aa-index": { value: 49.7, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Fable 5 (with fallback)", version: "4.3" },
-        "output-speed": { value: 63.26, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Fable 5 (with fallback) / long prompt" },
-        terminalbench: { value: 42.42, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Fable 5 (with fallback) / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 1631.46, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Fable 5 (with fallback)" },
-        "aa-briefcase": { value: 1529.62, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Fable 5 (with fallback)" },
-        "arena-elo": { value: 1507, rank: 1, variant: "claude-fable-5", sourceId: "benchmark-arena", asOf: "2026-09-02" }
-      },
-      sourceRefs: ["anthropic-fable-5"],
-      contextSourceId: "anthropic-pricing",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "google-gemini-3-8-flash",
-      providerId: "google",
-      name: "Gemini 3.8 Flash",
-      modelIds: ["gemini-3.8-flash"],
-      releasedAt: "2026-09-02",
-      stage: "frontier",
-      access: ["api"],
-      contextTokens: 1000000,
-      outputTokens: 65536,
-      priceUsd: { inputPerMTok: 0.75, outputPerMTok: 3.75, sourceId: "google-gemini-38", asOf: "2026-09-10", note: "优惠价至 2026-12-31；2027-01-01 起输入 $1.50、输出 $7.50 / 百万 tokens。" },
-      posture: "生成速度快，支持图片、视频及长上下文；当前采用年末前的优惠价。",
-      watch: "关注长任务中的实际耗时，以及 2027 年起的价格变化。",
-      benchmarks: {
-        "aa-index": { value: 41.19, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Gemini 3.8 Flash (high)", version: "4.3" },
-        "output-speed": { value: 271.29, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Gemini 3.8 Flash (high) / long prompt" },
-        terminalbench: { value: 19.7, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Gemini 3.8 Flash (high) / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 1463.81, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Gemini 3.8 Flash (high)" },
-        "aa-briefcase": { value: 1201.59, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Gemini 3.8 Flash (high)" },
-        "arena-elo": { value: 1494, rank: 8, variant: "gemini-3.8-flash-high", sourceId: "benchmark-arena", asOf: "2026-09-02", preliminary: true }
-      },
-      sourceRefs: ["google-gemini-38"],
-      contextSourceId: "google-gemini-38",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "xai-grok-4-6",
-      providerId: "xai",
-      name: "Grok 4.6",
-      modelIds: ["grok-4.6"],
-      releasedAt: "2026-08-12",
-      stage: "frontier",
-      access: ["api"],
-      contextTokens: 500000,
-      outputTokens: null,
-      priceUsd: { inputPerMTok: 2, outputPerMTok: 6, sourceId: "xai-grok-46", asOf: "2026-09-10", note: "输入少于 200K 的标准价；超过 200K 时采用输入 $4、输出 $12 的长上下文档。" },
-      posture: "支持图片理解、工具调用和 500K 上下文，提供多档思考强度。",
-      watch: "Arena high 档位仍为初步结果，继续观察偏好分数。",
-      benchmarks: {
-        "aa-index": { value: 44.41, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Grok 4.6 (high)", version: "4.3" },
-        "output-speed": { value: 52.76, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Grok 4.6 (high) / long prompt" },
-        terminalbench: { value: 21.21, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Grok 4.6 (high) / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 1642.96, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Grok 4.6 (high)" },
-        "aa-briefcase": { value: 1534.13, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Grok 4.6 (high)" },
-        "arena-elo": { value: 1461, rank: 49, variant: "grok-4.6-high", sourceId: "benchmark-arena", asOf: "2026-09-02", preliminary: true }
-      },
-      sourceRefs: ["xai-grok-46"],
-      contextSourceId: "xai-grok-46",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "deepseek-v4-pro",
-      providerId: "deepseek",
-      name: "DeepSeek-V4 Pro 0813",
-      modelIds: ["deepseek-v4-pro"],
-      releasedAt: "2026-08-13",
-      stage: "open-weight",
-      access: ["api", "open-weight"],
-      contextTokens: 1000000,
-      outputTokens: 384000,
-      priceUsd: { inputPerMTok: 1.32, outputPerMTok: 3.96, sourceId: "deepseek-pricing", asOf: "2026-09-10", note: "图中采用高峰价；闲时输入 $0.66、输出 $1.98 / 百万 tokens。高峰为 UTC 01–04、06–10 点（北京时间 09–12、14–18 点），2026-08-16 16:00 UTC 起生效。" },
-      posture: "V4 Pro 已转正式版，强化 Agent 工作流，并加入原生 Responses API。",
-      watch: "官方 API 别名不变；使用时核对 0813 版本与峰谷计费时段。",
-      benchmarks: {
-        "aa-index": { value: 36.28, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "DeepSeek V4 Pro 0813 (max)", version: "4.3" },
-        "output-speed": { value: 78.47, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "DeepSeek V4 Pro 0813 (max) / long prompt" },
-        terminalbench: { value: 14.14, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "DeepSeek V4 Pro 0813 (max) / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 1493.31, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "DeepSeek V4 Pro 0813 (max)" },
-        "aa-briefcase": { value: 1264.67, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "DeepSeek V4 Pro 0813 (max)" },
-        "arena-elo": { value: 1460, rank: 52, variant: "deepseek-v4-pro-high-20260813", sourceId: "benchmark-arena", asOf: "2026-09-02" }
-      },
-      sourceRefs: ["deepseek-pro-0813"],
-      contextSourceId: "deepseek-pricing",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "deepseek-v4-flash-0731",
-      providerId: "deepseek",
-      name: "DeepSeek-V4 Flash 0731",
-      modelIds: ["deepseek-v4-flash", "deepseek-v4-flash-0731", "deepseek-v4-flash-high-preview"],
-      releasedAt: "2026-07-31",
-      stage: "frontier",
-      access: ["api"],
-      contextTokens: 1000000,
-      outputTokens: 384000,
-      priceUsd: { inputPerMTok: 0.44, outputPerMTok: 1.32, sourceId: "deepseek-pricing", asOf: "2026-09-10", note: "图中采用高峰价；闲时输入 $0.22、输出 $0.66 / 百万 tokens。高峰为 UTC 01–04、06–10 点（北京时间 09–12、14–18 点），2026-08-16 16:00 UTC 起生效。" },
-      posture: "保留 0731 正式版；低价且输出较快，API 已更新为峰谷定价。",
-      watch: "Independent long-horizon replication is now the decisive follow-up signal.",
-      benchmarks: {
-        "terminalbench-vendor": { value: 82.7, sourceId: "deepseek-v4-flash", asOf: "2026-07-31", provenance: "vendor-reported" },
-        nl2repo: { value: 54.2, sourceId: "deepseek-v4-flash", asOf: "2026-07-31", provenance: "vendor-reported" },
-        cybergym: { value: 76.7, sourceId: "deepseek-v4-flash", asOf: "2026-07-31", provenance: "vendor-reported" },
-        deepswe: { value: 54.4, sourceId: "deepseek-v4-flash", asOf: "2026-07-31", provenance: "vendor-reported" },
-        toolathlon: { value: 70.3, sourceId: "deepseek-v4-flash", asOf: "2026-07-31", provenance: "vendor-reported" },
-        "agent-last-exam": { value: 25.2, sourceId: "deepseek-v4-flash", asOf: "2026-07-31", provenance: "vendor-reported" },
-        "automation-bench": { value: 25.1, sourceId: "deepseek-v4-flash", asOf: "2026-07-31", provenance: "vendor-reported" },
-        "dsbench-fullstack": { value: 68.7, sourceId: "deepseek-v4-flash", asOf: "2026-07-31", provenance: "vendor-reported" },
-        "dsbench-hard": { value: 59.6, sourceId: "deepseek-v4-flash", asOf: "2026-07-31", provenance: "vendor-reported" },
-        "aa-index": { value: 35, sourceId: "benchmark-aa-flash", asOf: "2026-09-10", dateBasis: "observed", variant: "max / 0731", version: "4.3" },
-        "output-speed": { value: 122.6, sourceId: "benchmark-aa-flash", asOf: "2026-09-10", dateBasis: "observed", variant: "max / 0731" }
-      },
-      sourceRefs: ["deepseek-v4-flash"],
-      contextSourceId: "deepseek-pricing",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "moonshot-kimi-k3",
-      providerId: "moonshot",
-      name: "Kimi K3",
-      modelIds: ["kimi-k3", "kimi-k3-max"],
-      releasedAt: "2026-07-16",
-      stage: "open-weight",
-      access: ["api", "web", "open-weight"],
-      contextTokens: 1048576,
-      outputTokens: 131072,
-      priceUsd: { inputPerMTok: 3, outputPerMTok: 15, sourceId: "kimi-pricing", asOf: "2026-09-10" },
-      posture: "Large open-weight coding and agent model competing in the global top tier.",
-      watch: "Open weights turn leaderboard movement into immediate deployment pressure.",
-      benchmarks: {
-        "aa-index": { value: 43.78, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Kimi K3 (max)", version: "4.3" },
-        "output-speed": { value: 35.51, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Kimi K3 (max) / long prompt" },
-        terminalbench: { value: 12.63, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Kimi K3 (max) / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 1583.53, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Kimi K3 (max)" },
-        "aa-briefcase": { value: 1496.56, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Kimi K3 (max)" },
-        "arena-elo": { value: 1489, rank: 12, variant: "kimi-k3-max", sourceId: "benchmark-arena", asOf: "2026-09-02" }
-      },
-      sourceRefs: ["moonshot-kimi-k3"],
-      contextSourceId: "benchmark-aa",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "mistral-medium-3-5",
-      providerId: "mistral",
-      name: "Mistral Medium 3.5",
-      modelIds: ["mistral-medium-3-5"],
-      releasedAt: "2026-04-28",
-      stage: "open-weight",
-      access: ["api", "open-weight", "enterprise"],
-      contextTokens: 256000,
-      outputTokens: 65536,
-      priceUsd: { inputPerMTok: 1.5, outputPerMTok: 7.5, sourceId: "mistral-medium-spec", asOf: "2026-09-10" },
-      posture: "European enterprise alternative optimized around deployment control and latency.",
-      watch: "A new Mistral flagship would reset the oldest clock on this board.",
-      benchmarks: {
-        "aa-index": { value: 14.89, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Mistral Medium 3.5", version: "4.3" },
-        "output-speed": { value: 136.55, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Mistral Medium 3.5 / long prompt" },
-        terminalbench: { value: 0, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Mistral Medium 3.5 / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 875.14, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Mistral Medium 3.5" },
-        "aa-briefcase": { value: 523.63, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Mistral Medium 3.5" },
-        "arena-elo": { value: 1427, rank: 103, variant: "mistral-medium-3.5", sourceId: "benchmark-arena", asOf: "2026-09-02" }
-      },
-      sourceRefs: ["mistral-medium-spec"],
-      contextSourceId: "mistral-medium-spec",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "qwen-3-8-max-0902",
-      providerId: "qwen",
-      name: "Qwen3.8 Max 0902",
-      modelIds: ["qwen3.8-max-0902"],
-      releasedAt: "2026-09-02",
-      stage: "frontier",
-      access: ["api"],
-      contextTokens: 1000000,
-      outputTokens: 131072,
-      priceUsd: { inputPerMTok: 2, outputPerMTok: 6, sourceId: "qwen-38-0902", asOf: "2026-09-10", note: "QwenCloud 国际 API 标价；精确对应 0902 快照，不继承旧版评测。" },
-      posture: "9 月 2 日快照加强工程项目、工具协作与视觉理解，保留 1M 上下文。",
-      watch: "等待 0902 精确版本的独立评测；不沿用 Qwen3.8 Max 或开放权重版的分数。",
-      benchmarks: {  },
-      sourceRefs: ["qwen-38-0902"],
-      contextSourceId: "qwen-38-0902",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "meta-muse-spark-1-3",
-      providerId: "meta",
-      name: "Muse Spark 1.3",
-      modelIds: ["muse-spark-1.3"],
-      releasedAt: "2026-09-02",
-      stage: "preview",
-      access: ["api"],
-      contextTokens: 1000000,
-      outputTokens: null,
-      priceUsd: { inputPerMTok: 1.25, outputPerMTok: 4.25, sourceId: "benchmark-aa", asOf: "2026-09-10", note: "AA 记录的 Meta API 价格；2026-09-10 读取，官方定价页尚未直接复核。" },
-      posture: "Meta 多模态模型更新到 1.3，主攻长程 Agent 与编程，输出速度较快。",
-      watch: "API 仍为 public preview；价格暂采用 AA 记录，等待官方定价页直接复核。",
-      benchmarks: {
-        "aa-index": { value: 48.17, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Muse Spark 1.3 (max)", version: "4.3" },
-        "output-speed": { value: 219.66, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Muse Spark 1.3 (max) / long prompt" },
-        terminalbench: { value: 33.33, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Muse Spark 1.3 (max) / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 1703.34, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Muse Spark 1.3 (max)" },
-        "aa-briefcase": { value: 1589.18, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Muse Spark 1.3 (max)" },
-        "aa-coding-agent": { value: 54, variant: "max / Muse Code", version: "2026-09-09", asOf: "2026-09-09", sourceId: "benchmark-aa-astra" }
-      },
-      sourceRefs: ["meta-muse"],
-      contextSourceId: "benchmark-aa",
-      contextAsOf: "2026-09-10"
+      sourceRefs: ["openai-gpt-56", "openai-sol-price"],
+      contextSourceId: "openai-sol-price",
+      contextAsOf: "2026-12-13"
     },
     {
       id: "cohere-command-a-plus",
@@ -757,316 +1421,230 @@ export const modelRadarSeed = {
       contextTokens: 128000,
       outputTokens: 64000,
       priceUsd: null,
-      posture: "Apache-licensed enterprise model with 25B active parameters and broad language coverage.",
-      watch: "Independent benchmark coverage is still thin, so the missing cells matter here.",
-      benchmarks: {  },
+      posture: "支持图片、文本与 48 种语言，可部署在企业内部。",
+      watch: "限流额度内免费。生产部署无统一按量报价，暂不参加价格比较。",
+      benchmarks: {},
       sourceRefs: ["cohere-command-a-plus"],
       contextSourceId: "cohere-command-a-plus",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "amazon-nova-2-omni",
-      providerId: "amazon",
-      name: "Amazon Nova 2 Omni",
-      modelIds: ["amazon.nova-2-omni-v1:0"],
-      releasedAt: "2025-12-02",
-      stage: "preview",
-      access: ["bedrock-preview", "nova-forge"],
-      contextTokens: 1000000,
-      outputTokens: 32000,
-      priceUsd: null,
-      posture: "Bedrock-native multimodal model whose distribution signal exceeds public benchmark coverage.",
-      watch: "官方目前仍写明 Nova Forge 客户预览，未确认普通公开 API 价格与同版本独立分数。",
-      benchmarks: {  },
-      sourceRefs: ["amazon-nova"],
-      contextSourceId: "amazon-nova",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "zhipu-glm-5-3",
-      providerId: "zhipu",
-      name: "GLM-5.3",
-      modelIds: ["glm-5.3"],
-      releasedAt: "2026-08-18",
-      stage: "open-weight",
-      access: ["api", "open-weight"],
-      contextTokens: 1000000,
-      outputTokens: null,
-      priceUsd: { inputPerMTok: 1.4, outputPerMTok: 4.4, sourceId: "zhipu-pricing", asOf: "2026-09-10" },
-      posture: "GLM 的新旗舰，重点提升编码、长任务与工具协作。",
-      watch: "将厂商框架的能力报告与独立测试分开观察。",
-      benchmarks: {
-        "aa-index": { value: 44.86, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GLM-5.3 (max)", version: "4.3" },
-        "output-speed": { value: 58.79, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GLM-5.3 (max) / long prompt" },
-        terminalbench: { value: 41.92, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GLM-5.3 (max) / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 1674.94, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GLM-5.3 (max)" },
-        "aa-briefcase": { value: 1514.59, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GLM-5.3 (max)" },
-        "arena-elo": { value: 1482, rank: 20, variant: "glm-5.3-max", sourceId: "benchmark-arena", asOf: "2026-09-02" }
-      },
-      sourceRefs: ["zhipu-release"],
-      contextSourceId: "benchmark-aa",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "openai-gpt-6-astra",
-      providerId: "openai",
-      name: "GPT-6 Astra",
-      modelIds: ["gpt-6-astra"],
-      releasedAt: "2026-09-03",
-      stage: "frontier",
-      access: ["api"],
-      contextTokens: 1050000,
-      outputTokens: 128000,
-      priceUsd: { inputPerMTok: 10, outputPerMTok: 50, sourceId: "openai-astra", asOf: "2026-09-10", note: "标准 API 价；输入超过 272K 时，整次请求输出单价乘 1.5，输入单价乘 2。" },
-      posture: "OpenAI 最新高端型号，覆盖复杂推理、编程与完整工作任务。",
-      watch: "单价高；同样任务下的总 token 消耗和完成质量更值得实测。",
-      benchmarks: {
-        "aa-index": { value: 52.81, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-6 Astra (max)", version: "4.3" },
-        "output-speed": { value: 54.29, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-6 Astra (max) / long prompt" },
-        terminalbench: { value: 59.09, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-6 Astra (max) / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 1580.2, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-6 Astra (max)" },
-        "aa-briefcase": { value: 1562.01, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-6 Astra (max)" },
-        "aa-coding-agent": { value: 62, variant: "max / Codex", version: "2026-09-09", asOf: "2026-09-09", sourceId: "benchmark-aa-astra" }
-      },
-      sourceRefs: ["openai-astra"],
-      contextSourceId: "openai-astra",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "openai-gpt-5-6-terra",
-      providerId: "openai",
-      name: "GPT-5.6 Terra",
-      modelIds: ["gpt-5.6-terra"],
-      releasedAt: "2026-07-09",
-      stage: "frontier",
-      access: ["api"],
-      contextTokens: 1050000,
-      outputTokens: 128000,
-      priceUsd: { inputPerMTok: 2, outputPerMTok: 12, sourceId: "openai-pricing", asOf: "2026-09-10", note: "标准 API 价；输入超过 272K 时，整次请求输出单价乘 1.5，输入单价乘 2。" },
-      posture: "GPT-5.6 的中间档位，支持 1.05M 上下文。",
-      watch: "比较具体工作中相对 Sol 的能力损失与费用节省。",
-      benchmarks: {
-        "aa-index": { value: 42.25, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Terra (max)", version: "4.3" },
-        "output-speed": { value: 82.17, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Terra (max) / long prompt" },
-        terminalbench: { value: 35.35, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Terra (max) / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 1476.96, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Terra (max)" },
-        "aa-briefcase": { value: 1330, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Terra (max)" },
-        "arena-elo": { value: 1466, rank: 43, variant: "gpt-5.6-terra-xhigh", sourceId: "benchmark-arena", asOf: "2026-09-02" }
-      },
-      sourceRefs: ["openai-pricing"],
-      contextSourceId: "openai-pricing",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "openai-gpt-5-6-luna",
-      providerId: "openai",
-      name: "GPT-5.6 Luna",
-      modelIds: ["gpt-5.6-luna"],
-      releasedAt: "2026-07-09",
-      stage: "frontier",
-      access: ["api"],
-      contextTokens: 1050000,
-      outputTokens: 128000,
-      priceUsd: { inputPerMTok: 0.2, outputPerMTok: 1.2, sourceId: "openai-luna", asOf: "2026-09-10", note: "标准 API 价；输入超过 272K 时，整次请求输出单价乘 1.5，输入单价乘 2。" },
-      posture: "GPT-5.6 的低价型号，适合高频、预算敏感任务。",
-      watch: "评测使用 max 思考档；真实任务的等待时间与 token 消耗需另测。",
-      benchmarks: {
-        "aa-index": { value: 37.5, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Luna (max)", version: "4.3" },
-        "output-speed": { value: 109.98, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Luna (max) / long prompt" },
-        terminalbench: { value: 11.62, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Luna (max) / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 1489.33, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Luna (max)" },
-        "aa-briefcase": { value: 1339.38, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GPT-5.6 Luna (max)" },
-        "arena-elo": { value: 1453, rank: 65, variant: "gpt-5.6-luna-xhigh", sourceId: "benchmark-arena", asOf: "2026-09-02" }
-      },
-      sourceRefs: ["openai-luna"],
-      contextSourceId: "openai-luna",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "anthropic-claude-fable-5-1",
-      providerId: "anthropic",
-      name: "Claude Fable 5.1",
-      modelIds: ["claude-fable-5-1"],
-      releasedAt: "2026-09-01",
-      stage: "frontier",
-      access: ["api"],
-      contextTokens: 1000000,
-      outputTokens: 128000,
-      priceUsd: { inputPerMTok: 10, outputPerMTok: 50, sourceId: "anthropic-pricing", asOf: "2026-09-10", note: "标准 API 价，非 Fast 模式；1M 上下文不额外加价。" },
-      posture: "Anthropic 最新公开型号，保留 1M 上下文，降低了缓存命中价格。",
-      watch: "AA 使用 max with fallback；非常接近的分数差不代表实际任务稳赢。",
-      benchmarks: {
-        "aa-index": { value: 53.37, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Fable 5.1 (max with fallback)", version: "4.3" },
-        "output-speed": { value: 65.24, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Fable 5.1 (max with fallback) / long prompt" },
-        terminalbench: { value: 52.02, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Fable 5.1 (max with fallback) / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 1763.64, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Fable 5.1 (max with fallback)" },
-        "aa-briefcase": { value: 1661.82, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Claude Fable 5.1 (max with fallback)" },
-        "arena-elo": { value: 1504, rank: 3, variant: "claude-fable-5.1-max", sourceId: "benchmark-arena", asOf: "2026-09-02" },
-        "aa-coding-agent": { value: 62, variant: "max / Claude Code", version: "2026-09-09", asOf: "2026-09-09", sourceId: "benchmark-aa-astra" }
-      },
-      sourceRefs: ["anthropic-fable-51"],
-      contextSourceId: "anthropic-pricing",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "zhipu-glm-5-3-flash",
-      providerId: "zhipu",
-      name: "GLM-5.3 Flash",
-      modelIds: ["glm-5.3-flash"],
-      releasedAt: "2026-08-26",
-      stage: "open-weight",
-      access: ["api", "open-weight"],
-      contextTokens: 1000000,
-      outputTokens: null,
-      priceUsd: { inputPerMTok: 0.15, outputPerMTok: 0.5, sourceId: "zhipu-pricing", asOf: "2026-09-10" },
-      posture: "原生多模态的低价模型；每百万输出 tokens 为 $0.50。",
-      watch: "斩杀线表现突出，仍需按自己的代码、文档和图片任务检验。",
-      benchmarks: {
-        "aa-index": { value: 41.91, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GLM-5.3-Flash", version: "4.3" },
-        "output-speed": { value: 75.97, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GLM-5.3-Flash / long prompt" },
-        terminalbench: { value: 32.83, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GLM-5.3-Flash / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 1669.27, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GLM-5.3-Flash" },
-        "aa-briefcase": { value: 1454.58, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "GLM-5.3-Flash" },
-        "arena-elo": { value: 1474, rank: 29, variant: "glm-5.3-flash", sourceId: "benchmark-arena", asOf: "2026-09-02" }
-      },
-      sourceRefs: ["zhipu-release"],
-      contextSourceId: "benchmark-aa",
-      contextAsOf: "2026-09-10"
-    },
-    {
-      id: "google-gemini-3-5-flash-lite",
-      providerId: "google",
-      name: "Gemini 3.5 Flash-Lite",
-      modelIds: ["gemini-3.5-flash-lite"],
-      releasedAt: "2026-07-21",
-      stage: "frontier",
-      access: ["api"],
-      contextTokens: 1000000,
-      outputTokens: null,
-      priceUsd: { inputPerMTok: 0.3, outputPerMTok: 2.5, sourceId: "benchmark-aa", asOf: "2026-09-10", note: "AA 记录的 API 价格；2026-09-10 读取，官方定价页尚未直接复核。" },
-      posture: "高吞吐小型号，适合快速处理大量轻量请求。",
-      watch: "AA 公布的 API 价格暂作为参考，和更强模型比较任务成功率。",
-      benchmarks: {
-        "aa-index": { value: 22.66, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Gemini 3.5 Flash-Lite", version: "4.3" },
-        "output-speed": { value: 369.2, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Gemini 3.5 Flash-Lite / long prompt" },
-        terminalbench: { value: 1.01, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Gemini 3.5 Flash-Lite / AA harness", version: "4.0" },
-        "gdpval-aa-v2": { value: 1063.25, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Gemini 3.5 Flash-Lite" },
-        "aa-briefcase": { value: 645.32, sourceId: "benchmark-aa", asOf: "2026-09-10", dateBasis: "observed", variant: "Gemini 3.5 Flash-Lite" },
-        "arena-elo": { value: 1457, rank: 57, variant: "gemini-3.5-flash-lite", sourceId: "benchmark-arena", asOf: "2026-09-02" }
-      },
-      sourceRefs: ["google-gemini"],
-      contextSourceId: "benchmark-aa",
-      contextAsOf: "2026-09-10"
+      contextAsOf: "2026-12-13"
     }
   ],
   events: [
-    {
-      id: "astra-live",
-      date: "2026-09-03",
-      status: "released",
-      providerId: "openai",
-      label: "GPT-6 Astra 已发布",
-      detail: "新增高端型号；标准 API 每百万 tokens 输入 $10、输出 $50。",
-      sourceId: "openai-astra"
-    },
-    {
-      id: "fable-51-live",
-      date: "2026-09-01",
-      status: "released",
-      providerId: "anthropic",
-      label: "Claude Fable 5.1 已发布",
-      detail: "公开 API 已上线；AA max with fallback 与 Arena max 分开记录。",
-      sourceId: "anthropic-fable-51"
-    },
-    {
-      id: "gemini-38-live",
-      date: "2026-09-02",
-      status: "released",
-      providerId: "google",
-      label: "Gemini 3.8 Flash 已发布",
-      detail: "输出速度与长程任务更新，年末前采用 $0.75 / $3.75 优惠价。",
-      sourceId: "google-gemini-38"
-    },
-    {
-      id: "qwen-0902-live",
-      date: "2026-09-02",
-      status: "released",
-      providerId: "qwen",
-      label: "Qwen3.8 Max 0902 已发布",
-      detail: "官方版本已确认；等待精确对应 0902 的独立成绩。",
-      sourceId: "qwen-38-0902"
-    },
-    {
-      id: "muse-13-live",
-      date: "2026-09-02",
-      status: "released",
-      providerId: "meta",
-      label: "Muse Spark 1.3 已发布",
-      detail: "重点提升长程编程任务；Meta Model API 仍为公开预览。",
-      sourceId: "meta-muse"
-    },
-    {
-      id: "glm-flash-live",
-      date: "2026-08-26",
-      status: "released",
-      providerId: "zhipu",
-      label: "GLM-5.3 Flash 已发布",
-      detail: "原生多模态，标准 API 输出 $0.50 / 百万 tokens。",
-      sourceId: "zhipu-release"
-    },
-    {
-      id: "glm-53-live",
-      date: "2026-08-18",
-      status: "released",
-      providerId: "zhipu",
-      label: "GLM-5.3 已发布",
-      detail: "强化编码与长程 Agent；厂商与独立测试框架分别保留。",
-      sourceId: "zhipu-release"
-    },
-    {
-      id: "deepseek-pro-ga",
-      date: "2026-08-13",
-      status: "released",
-      providerId: "deepseek",
-      label: "DeepSeek V4 Pro 转正式版",
-      detail: "0813 版本上线；8 月 17 日北京时间零点起采用峰谷定价。",
-      sourceId: "deepseek-pro-0813"
-    },
-    {
-      id: "grok-46-live",
-      date: "2026-08-12",
-      status: "released",
-      providerId: "xai",
-      label: "Grok 4.6 已发布",
-      detail: "500K 上下文，图片输入、工具调用及多档思考强度。",
-      sourceId: "xai-grok-46"
-    },
-    {
-      id: "sonnet-price-confirmed",
-      date: "2026-09-10",
-      status: "released",
-      providerId: "anthropic",
-      label: "Sonnet 5 保持 $2 / $10",
-      detail: "本次核实：原定 9 月 1 日涨至 $3 / $15 的安排已取消，启动优惠价成为标准价。",
-      sourceId: "anthropic-pricing"
-    },
-    {
-      id: "sol-price-review",
-      date: "2026-11-21",
-      status: "deadline",
-      providerId: "openai",
-      label: "Sol 优惠价格复核日",
-      detail: "官方保证 $4 / $20 优惠至少持续到此日，未承诺当日涨价。",
-      sourceId: "openai-pricing"
-    },
     {
       id: "gemini-price-window",
       date: "2026-12-31",
       status: "deadline",
       providerId: "google",
       label: "Gemini 3.8 Flash 优惠结束",
-      detail: "2027-01-01 起输入 $1.50、输出 $7.50 / 百万 tokens。",
-      sourceId: "google-gemini-38"
+      detail: "Google 公布 2027 年元旦起，每百万 tokens 输入从 $0.75 调整到 $1.50，输出从 $3.75 调整到 $7.50。",
+      sourceId: "google-pricing"
+    },
+    {
+      id: "openai-gpt-6-3-astra-live",
+      date: "2026-12-11",
+      status: "released",
+      providerId: "openai",
+      label: "GPT-6.3 Astra 已发布",
+      detail: "适合跨文件改代码、设计界面和查证资料。可直接读取录音。",
+      sourceId: "openai-changelog"
+    },
+    {
+      id: "meta-muse-ember-1-1-live",
+      date: "2026-12-08",
+      status: "released",
+      providerId: "meta",
+      label: "Muse Ember 1.1 已发布",
+      detail: "适合大批量文档和图像处理，可作为子任务模型。",
+      sourceId: "meta-ember"
+    },
+    {
+      id: "qwen4-35b-a3b-live",
+      date: "2026-12-04",
+      status: "released",
+      providerId: "qwen",
+      label: "Qwen4-35B-A3B 已发布",
+      detail: "开放权重，350 亿参数中每次推理激活约 30 亿。支持图片、视频和长文档。",
+      sourceId: "qwen-changelog"
+    },
+    {
+      id: "minimax-m4-live",
+      date: "2026-12-04",
+      status: "released",
+      providerId: "minimax",
+      label: "MiniMax M4 已发布",
+      detail: "支持图像、文本和百万上下文。发布公告提到开放权重计划，暂按 API 版收录。",
+      sourceId: "minimax-m4"
+    },
+    {
+      id: "amazon-ergo-live",
+      date: "2026-12-01",
+      status: "released",
+      providerId: "amazon",
+      label: "Amazon Ergo 已发布",
+      detail: "开放权重，面向长时间的编程与专业任务。",
+      sourceId: "amazon-ergo"
+    },
+    {
+      id: "zhipu-glm-5-4-live",
+      date: "2026-11-23",
+      status: "released",
+      providerId: "zhipu",
+      label: "GLM-5.4 已发布",
+      detail: "GLM 首款采用循环 Transformer 架构的旗舰型号，保持与 5.3 相同的 API 价格。",
+      sourceId: "zhipu-54"
+    },
+    {
+      id: "google-gemini-4-neon-live",
+      date: "2026-11-18",
+      status: "released",
+      providerId: "google",
+      label: "Gemini 4 Neon 已发布",
+      detail: "支持四档思考强度，可处理长文档与复杂编程任务。",
+      sourceId: "google-changelog"
+    },
+    {
+      id: "openai-gpt-6-2-sol-live",
+      date: "2026-11-17",
+      status: "released",
+      providerId: "openai",
+      label: "GPT-6.2 Sol 已发布",
+      detail: "适合日常写代码和调用工具，标准输出价是 6.3 Astra 的四分之一。",
+      sourceId: "openai-changelog"
+    },
+    {
+      id: "qwen4-max-live",
+      date: "2026-11-16",
+      status: "released",
+      providerId: "qwen",
+      label: "Qwen4-Max 已发布",
+      detail: "支持文本、图片和视频。11 月 25 日起预览版请求转到正式版，按正式版计费。",
+      sourceId: "qwen4-max"
+    },
+    {
+      id: "google-gemini-4-hydrogen-live",
+      date: "2026-11-12",
+      status: "released",
+      providerId: "google",
+      label: "Gemini 4 Hydrogen 已发布",
+      detail: "适合日常写代码和执行多步任务，也提供免费额度。",
+      sourceId: "google-changelog"
+    },
+    {
+      id: "google-gemini-4-carbon-live",
+      date: "2026-11-10",
+      status: "released",
+      providerId: "google",
+      label: "Gemini 4 Carbon 已发布",
+      detail: "适合复杂软件工程、数学推理和科学问题。",
+      sourceId: "google-changelog"
+    },
+    {
+      id: "anthropic-claude-fable-5-2-live",
+      date: "2026-11-09",
+      status: "released",
+      providerId: "anthropic",
+      label: "Claude Fable 5.2 已发布",
+      detail: "适合持续多轮推理、拆解和执行复杂任务。",
+      sourceId: "anthropic-releases"
+    },
+    {
+      id: "ling-3-2-flash-live",
+      date: "2026-11-05",
+      status: "released",
+      providerId: "ling",
+      label: "Ling 3.2 Flash 已发布",
+      detail: "支持图片、文本和视频，已开放权重。发布日期按百灵 API 首发日记录。",
+      sourceId: "ling-changelog"
+    },
+    {
+      id: "mistral-large-4-live",
+      date: "2026-10-29",
+      status: "released",
+      providerId: "mistral",
+      label: "Mistral Large 4 已发布",
+      detail: "10 月 6 日开放预览，29 日发布正式版。上下文从 Medium 3.5 的 256K 扩展到 1M。",
+      sourceId: "mistral-large-4"
+    },
+    {
+      id: "openai-gpt-6-1-terra-live",
+      date: "2026-10-26",
+      status: "released",
+      providerId: "openai",
+      label: "GPT-6.1 Terra 已发布",
+      detail: "能读技术图纸、匹配商品照片和操作屏幕。",
+      sourceId: "openai-changelog"
+    },
+    {
+      id: "moonshot-kimi-k3-1-pro-live",
+      date: "2026-10-24",
+      status: "released",
+      providerId: "moonshot",
+      label: "Kimi K3.1 Pro 已发布",
+      detail: "K3 的后训练版本，支持看图和长任务。每百万输出 tokens 从 K3 的 $15 降至 $10。",
+      sourceId: "kimi-31-pro"
+    },
+    {
+      id: "deepseek-v4-1-flash-1017-live",
+      date: "2026-10-17",
+      status: "released",
+      providerId: "deepseek",
+      label: "DeepSeek V4.1 Flash 1017 已发布",
+      detail: "旧版 Flash 请求已转到 1017，支持图像输入。每百万输出 tokens 高峰 $1.20，闲时 $0.60。",
+      sourceId: "deepseek-v4-flash"
+    },
+    {
+      id: "meta-muse-wonder-live",
+      date: "2026-10-12",
+      status: "released",
+      providerId: "meta",
+      label: "Muse Wonder 已发布",
+      detail: "可规划多步任务、调用多个工具和分派子任务。",
+      sourceId: "meta-wonder"
+    },
+    {
+      id: "anthropic-claude-haiku-5-5-live",
+      date: "2026-10-07",
+      status: "released",
+      providerId: "anthropic",
+      label: "Claude Haiku 5.5 已发布",
+      detail: "适合短请求分类、字段提取和请求分流。",
+      sourceId: "anthropic-releases"
+    },
+    {
+      id: "anthropic-claude-sonnet-5-5-live",
+      date: "2026-09-28",
+      status: "released",
+      providerId: "anthropic",
+      label: "Claude Sonnet 5.5 已发布",
+      detail: "适合日常编程和工具调用，标准输出价为 Opus 5.5 的一半。",
+      sourceId: "anthropic-releases"
+    },
+    {
+      id: "openai-gpt-6-luna-live",
+      date: "2026-09-22",
+      status: "released",
+      providerId: "openai",
+      label: "GPT-6 Luna 已发布",
+      detail: "适合批量分类、提取字段和处理固定格式的请求。",
+      sourceId: "openai-changelog"
+    },
+    {
+      id: "anthropic-claude-opus-5-5-live",
+      date: "2026-09-22",
+      status: "released",
+      providerId: "anthropic",
+      label: "Claude Opus 5.5 已发布",
+      detail: "适合长时间的代码修改和知识工作，支持自适应思考。",
+      sourceId: "anthropic-releases"
+    },
+    {
+      id: "xai-grok-4-7-live",
+      date: "2026-09-21",
+      status: "released",
+      providerId: "xai",
+      label: "Grok 4.7 已发布",
+      detail: "支持文字、图片和工具调用，提供四档思考强度。",
+      sourceId: "xai-releases"
     }
   ],
   sources: [
@@ -1075,99 +1653,18 @@ export const modelRadarSeed = {
       providerId: "openai",
       sourceType: "provider",
       label: "OpenAI GPT-5.6",
-      url: "https://openai.com/index/gpt-5-6",
+      url: "https://openai.com/index/gpt-5-6/",
       official: true,
       watch: ["gpt-5.6", "gpt-5.6-sol", "swe-bench pro"]
-    },
-    {
-      id: "anthropic-opus-5",
-      providerId: "anthropic",
-      sourceType: "provider",
-      label: "Anthropic Claude Opus 5",
-      url: "https://www.anthropic.com/news/claude-opus-5",
-      official: true,
-      watch: ["claude opus 5", "claude-opus-5", "1m"]
-    },
-    {
-      id: "anthropic-fable-5",
-      providerId: "anthropic",
-      sourceType: "provider",
-      label: "Anthropic Claude Fable 5",
-      url: "https://www.anthropic.com/news/claude-fable-5-mythos-5",
-      official: true,
-      watch: ["claude fable 5", "terminal-bench", "swe-bench"]
-    },
-    {
-      id: "google-gemini",
-      providerId: "google",
-      sourceType: "provider",
-      label: "Google Gemini models",
-      url: "https://deepmind.google/models/gemini/",
-      official: true,
-      watch: ["gemini 3.6 flash", "gemini 3.5 pro", "1m"]
-    },
-    {
-      id: "xai-grok-45",
-      providerId: "xai",
-      sourceType: "provider",
-      label: "xAI Grok 4.5",
-      url: "https://x.ai/news/grok-4-5",
-      official: true,
-      watch: ["grok 4.5", "terminal-bench", "swe-bench"]
-    },
-    {
-      id: "deepseek-v4",
-      providerId: "deepseek",
-      sourceType: "provider",
-      label: "DeepSeek · 更新记录",
-      url: "https://api-docs.deepseek.com/updates/",
-      official: true,
-      watch: ["v4-pro", "0813", "flash-vision"]
     },
     {
       id: "deepseek-v4-flash",
       providerId: "deepseek",
       sourceType: "provider",
-      label: "DeepSeek V4 Flash 0731",
+      label: "DeepSeek · 模型更新",
       url: "https://api-docs.deepseek.com/updates/",
       official: true,
-      watch: ["deepseek-v4-flash", "terminal bench 2.1", "nl2repo", "82.7"]
-    },
-    {
-      id: "moonshot-kimi-k3",
-      providerId: "moonshot",
-      sourceType: "provider",
-      label: "Moonshot Kimi K3",
-      url: "https://www.kimi.com/blog/kimi-k3",
-      official: true,
-      watch: ["kimi k3", "open source", "1m"]
-    },
-    {
-      id: "mistral-models",
-      providerId: "mistral",
-      sourceType: "provider",
-      label: "Mistral model overview",
-      url: "https://docs.mistral.ai/models",
-      official: true,
-      watch: ["medium 3.5", "small 4"]
-    },
-    {
-      id: "qwen-models",
-      providerId: "qwen",
-      sourceType: "provider",
-      label: "Qwen official models",
-      url: "https://qwen.ai/home",
-      official: true,
-      watch: ["qwen3.7", "qwen3.8", "qwen max"]
-    },
-    {
-      id: "meta-muse",
-      providerId: "meta",
-      sourceType: "provider",
-      label: "Meta Muse · 最新型号",
-      url: "https://ai.meta.com/llama",
-      official: true,
-      watch: ["muse spark 1.3", "public preview"]
+      watch: ["deepseek-v4.1-flash", "1017", "0813"]
     },
     {
       id: "cohere-command-a-plus",
@@ -1179,40 +1676,22 @@ export const modelRadarSeed = {
       watch: ["command a+", "command-a-plus", "apache 2.0"]
     },
     {
-      id: "amazon-nova",
-      providerId: "amazon",
-      sourceType: "provider",
-      label: "Amazon Nova",
-      url: "https://aws.amazon.com/ai/generative-ai/nova/",
-      official: true,
-      watch: ["nova 2 omni", "nova 2", "bedrock"]
-    },
-    {
-      id: "zhipu-glm-52",
-      providerId: "zhipu",
-      sourceType: "provider",
-      label: "Z.ai GLM-5.2",
-      url: "https://z.ai/blog/glm-5.2",
-      official: true,
-      watch: ["glm-5.2", "terminal-bench", "swe-bench"]
-    },
-    {
       id: "benchmark-aa",
       providerId: null,
       sourceType: "benchmark",
-      label: "Artificial Analysis · 智力 v4.3",
+      label: "Artificial Analysis · 智力 v5.0.2",
       url: "https://artificialanalysis.ai/models",
       official: false,
-      watch: ["v4.3", "gpt-6-astra", "glm-5.3-flash"]
+      watch: ["v5.0.2", "gpt-6.3-astra", "fable-5.2"]
     },
     {
       id: "benchmark-aa-coding",
       providerId: null,
       sourceType: "benchmark",
-      label: "AA Coding Agent Index",
+      label: "AA Coding Agent Index v2.1",
       url: "https://artificialanalysis.ai/agents/coding-agents",
       official: false,
-      watch: ["coding agent index", "deepswe", "terminal-bench", "swe-atlas"]
+      watch: ["coding agent index", "frontiercode", "terminal-bench", "swe-atlas"]
     },
     {
       id: "benchmark-aa-gdpval",
@@ -1236,10 +1715,10 @@ export const modelRadarSeed = {
       id: "benchmark-arena",
       providerId: null,
       sourceType: "benchmark",
-      label: "Arena Text Leaderboard",
-      url: "https://arena.ai/leaderboard/text",
+      label: "Arena · 文字偏好榜",
+      url: "https://arena.ai/leaderboard/chat/text",
       official: false,
-      watch: ["leaderboard", "claude-fable-5", "qwen3.8"]
+      watch: ["leaderboard", "Gemini 4 Carbon", "Claude Fable 5.2"]
     },
     {
       id: "benchmark-swe",
@@ -1251,24 +1730,6 @@ export const modelRadarSeed = {
       watch: ["swe-bench", "verified", "pro"]
     },
     {
-      id: "benchmark-terminal",
-      providerId: null,
-      sourceType: "benchmark",
-      label: "Terminal-Bench 2.0 reference",
-      url: "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
-      official: false,
-      watch: ["terminal-bench", "leaderboard", "agent"]
-    },
-    {
-      id: "benchmark-arc",
-      providerId: null,
-      sourceType: "benchmark",
-      label: "ARC Prize Leaderboard",
-      url: "https://arcprize.org/leaderboard",
-      official: false,
-      watch: ["arc-agi", "leaderboard", "verified"]
-    },
-    {
       id: "benchmark-ale",
       providerId: null,
       sourceType: "benchmark",
@@ -1278,76 +1739,31 @@ export const modelRadarSeed = {
       watch: ["agents last exam", "leaderboard", "agent"]
     },
     {
-      id: "openai-astra",
-      providerId: "openai",
-      sourceType: "provider",
-      label: "OpenAI GPT-6 Astra · 规格与价格",
-      url: "https://developers.openai.com/api/docs/models/gpt-6-astra",
-      official: true,
-      watch: ["gpt-6-astra", "50.00"]
-    },
-    {
-      id: "openai-pricing",
-      providerId: "openai",
-      sourceType: "provider",
-      label: "OpenAI Sol / Terra · 规格与价格",
-      url: "https://developers.openai.com/api/docs/models/compare",
-      official: true,
-      watch: ["gpt-5.6-sol", "gpt-5.6-terra"]
-    },
-    {
-      id: "openai-luna",
-      providerId: "openai",
-      sourceType: "provider",
-      label: "OpenAI GPT-5.6 Luna · 规格与价格",
-      url: "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
-      official: true,
-      watch: ["gpt-5.6-luna", "1.20"]
-    },
-    {
-      id: "anthropic-fable-51",
-      providerId: "anthropic",
-      sourceType: "provider",
-      label: "Claude Fable 5.1 · 发布与规格",
-      url: "https://platform.claude.com/docs/en/models/fable-5-1/overview",
-      official: true,
-      watch: ["claude-fable-5-1", "1m"]
-    },
-    {
       id: "anthropic-pricing",
       providerId: "anthropic",
       sourceType: "provider",
       label: "Claude · 官方价格",
       url: "https://platform.claude.com/docs/en/about-claude/pricing",
       official: true,
-      watch: ["fable 5.1", "sonnet 5", "standard price"]
+      watch: ["fable 5.2", "sonnet 5.5", "haiku 5.5"]
     },
     {
       id: "google-gemini-38",
       providerId: "google",
       sourceType: "provider",
-      label: "Gemini 3.8 Flash · 规格与优惠价",
-      url: "https://ai.google.dev/gemini-api/docs/latest-model",
+      label: "Gemini 3.8 Flash · 模型规格",
+      url: "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash",
       official: true,
-      watch: ["gemini-3.8-flash", "introductory", "3.75"]
-    },
-    {
-      id: "xai-grok-46",
-      providerId: "xai",
-      sourceType: "provider",
-      label: "Grok 4.6 · 官方规格与价格",
-      url: "https://docs.x.ai/developers/grok-4-6",
-      official: true,
-      watch: ["grok-4.6", "500,000"]
+      watch: ["gemini-3.8-flash", "1,048,576"]
     },
     {
       id: "deepseek-pricing",
       providerId: "deepseek",
       sourceType: "provider",
       label: "DeepSeek · 峰谷价格与版本",
-      url: "https://api-docs.deepseek.com/quick_start/pricing",
+      url: "https://api-docs.deepseek.com/quick_start/pricing/",
       official: true,
-      watch: ["0813", "0731", "peak"]
+      watch: ["0813", "1017", "peak"]
     },
     {
       id: "deepseek-pro-0813",
@@ -1365,25 +1781,7 @@ export const modelRadarSeed = {
       label: "Kimi · 官方 API 价格",
       url: "https://platform.kimi.ai/",
       official: true,
-      watch: ["kimi k3", "15.00"]
-    },
-    {
-      id: "mistral-medium-spec",
-      providerId: "mistral",
-      sourceType: "provider",
-      label: "Mistral Medium 3.5 · 规格与价格",
-      url: "https://docs.mistral.ai/models/mistral-medium-3-5-26-04",
-      official: true,
-      watch: ["medium 3.5", "256k"]
-    },
-    {
-      id: "qwen-38-0902",
-      providerId: "qwen",
-      sourceType: "provider",
-      label: "Qwen3.8-Max-0902 · 规格与价格",
-      url: "https://www.qwencloud.com/models/qwen3.8-max-0902",
-      official: true,
-      watch: ["qwen3.8-max-0902", "upgraded snapshot"]
+      watch: ["kimi k3.1 pro", "highspeed"]
     },
     {
       id: "zhipu-release",
@@ -1401,27 +1799,385 @@ export const modelRadarSeed = {
       label: "Z.ai · 官方价格",
       url: "https://docs.z.ai/guides/overview/pricing",
       official: true,
-      watch: ["glm-5.3-flash", "0.50"]
+      watch: ["glm-5.4", "glm-5.3-flash"]
     },
     {
-      id: "benchmark-aa-flash",
-      providerId: null,
-      sourceType: "benchmark",
-      label: "AA · DeepSeek V4 Flash 0731",
-      url: "https://artificialanalysis.ai/models/deepseek-v4-flash",
-      official: false,
-      watch: ["v4.3", "0731"]
+      id: "openai-changelog",
+      providerId: "openai",
+      sourceType: "provider",
+      label: "OpenAI · API 发布日志",
+      url: "https://developers.openai.com/api/docs/changelog",
+      official: true,
+      watch: ["GPT-6.3 Astra", "GPT-6.2 Sol", "GPT-6.1 Terra", "GPT-6 Luna"]
     },
     {
-      id: "benchmark-aa-astra",
-      providerId: null,
+      id: "openai-gpt-6-3-astra",
+      providerId: "openai",
+      sourceType: "provider",
+      label: "GPT-6.3 Astra · 规格与价格",
+      url: "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      official: true,
+      watch: ["gpt-6.3-astra", "1,050,000"]
+    },
+    {
+      id: "openai-gpt-6-2-sol",
+      providerId: "openai",
+      sourceType: "provider",
+      label: "GPT-6.2 Sol · 规格与价格",
+      url: "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      official: true,
+      watch: ["gpt-6.2-sol", "1,050,000"]
+    },
+    {
+      id: "openai-gpt-6-1-terra",
+      providerId: "openai",
+      sourceType: "provider",
+      label: "GPT-6.1 Terra · 规格与价格",
+      url: "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+      official: true,
+      watch: ["gpt-6.1-terra", "1,050,000"]
+    },
+    {
+      id: "openai-gpt-6-luna",
+      providerId: "openai",
+      sourceType: "provider",
+      label: "GPT-6 Luna · 规格与价格",
+      url: "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      official: true,
+      watch: ["gpt-6-luna", "1,050,000"]
+    },
+    {
+      id: "anthropic-releases",
+      providerId: "anthropic",
+      sourceType: "provider",
+      label: "Anthropic · Claude 发布日志",
+      url: "https://platform.claude.com/docs/en/release-notes/overview",
+      official: true,
+      watch: ["Fable 5.2", "Opus 5.5", "Haiku 5.5", "Sonnet 5.5"]
+    },
+    {
+      id: "anthropic-models",
+      providerId: "anthropic",
+      sourceType: "provider",
+      label: "Claude · 型号与规格",
+      url: "https://platform.claude.com/docs/en/models/overview",
+      official: true,
+      watch: ["Fable 5.2", "Haiku 5.5"]
+    },
+    {
+      id: "google-changelog",
+      providerId: "google",
+      sourceType: "provider",
+      label: "Google · Gemini 发布日志",
+      url: "https://ai.google.dev/gemini-api/docs/changelog",
+      official: true,
+      watch: ["Gemini 4 Neon", "Gemini 4 Carbon", "Gemini 4 Hydrogen"]
+    },
+    {
+      id: "google-gemini-4-neon",
+      providerId: "google",
+      sourceType: "provider",
+      label: "Gemini 4 Neon · 规格与价格",
+      url: "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon",
+      official: true,
+      watch: ["gemini-4-neon", "1,048,576"]
+    },
+    {
+      id: "google-gemini-4-carbon",
+      providerId: "google",
+      sourceType: "provider",
+      label: "Gemini 4 Carbon · 规格与价格",
+      url: "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
+      official: true,
+      watch: ["gemini-4-carbon", "1,048,576"]
+    },
+    {
+      id: "google-gemini-4-hydrogen",
+      providerId: "google",
+      sourceType: "provider",
+      label: "Gemini 4 Hydrogen · 规格与价格",
+      url: "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
+      official: true,
+      watch: ["gemini-4-hydrogen", "1,048,576"]
+    },
+    {
+      id: "xai-releases",
+      providerId: "xai",
+      sourceType: "provider",
+      label: "xAI · API 发布日志",
+      url: "https://docs.x.ai/developers/release-notes",
+      official: true,
+      watch: ["grok-4.7", "500k"]
+    },
+    {
+      id: "meta-pricing",
+      providerId: "meta",
+      sourceType: "provider",
+      label: "Meta · Muse API 价格",
+      url: "https://dev.meta.ai/docs/pricing-rate-limits",
+      official: true,
+      watch: ["muse-wonder-1.0", "muse-ember-1.1"]
+    },
+    {
+      id: "meta-spec",
+      providerId: "meta",
+      sourceType: "provider",
+      label: "Meta · Model API 规格",
+      url: "https://dev.meta.ai/docs/overview",
+      official: true,
+      watch: ["1,048,576", "muse-ember-1.1"]
+    },
+    {
+      id: "meta-wonder",
+      providerId: "meta",
+      sourceType: "provider",
+      label: "Meta · Muse Wonder 发布",
+      url: "https://research.meta.ai/blog/muse-wonder",
+      official: true,
+      watch: ["Muse Wonder", "Muse Code"]
+    },
+    {
+      id: "meta-ember",
+      providerId: "meta",
+      sourceType: "provider",
+      label: "Meta · Muse Ember 1.1 发布",
+      url: "https://research.meta.ai/blog/muse-ember-1-1",
+      official: true,
+      watch: ["Muse Ember 1.1"]
+    },
+    {
+      id: "meta-ember-intro",
+      providerId: "meta",
+      sourceType: "provider",
+      label: "Meta · Muse Ember 1.1 首发优惠",
+      url: "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+      official: true,
+      watch: ["Muse Ember 1.1", "$0.35"]
+    },
+    {
+      id: "meta-wonder-spec",
+      providerId: "meta",
+      sourceType: "provider",
+      label: "Meta · Muse Wonder 与 Full 规格",
+      url: "https://dev.meta.ai/models/muse-wonder",
+      official: true,
+      watch: ["muse-wonder-full-1.0", "Muse Code"]
+    },
+    {
+      id: "amazon-ergo",
+      providerId: "amazon",
+      sourceType: "provider",
+      label: "Amazon Bedrock · Ergo 1.0 型号卡",
+      url: "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      official: true,
+      watch: ["amazon.ergo-1.0", "December 1, 2026"]
+    },
+    {
+      id: "qwen4-max",
+      providerId: "qwen",
+      sourceType: "provider",
+      label: "Qwen4-Max · 发布",
+      url: "https://qwen.ai/blog/qwen4-max",
+      official: true,
+      watch: ["Qwen4-Max"]
+    },
+    {
+      id: "qwen4-max-price",
+      providerId: "qwen",
+      sourceType: "provider",
+      label: "Qwen4-Max · 价格与规格",
+      url: "https://www.qwencloud.com/models/qwen4-max",
+      official: true,
+      watch: ["qwen4-max", "$4.5"]
+    },
+    {
+      id: "qwen4-small",
+      providerId: "qwen",
+      sourceType: "provider",
+      label: "Qwen4-35B-A3B · 价格与规格",
+      url: "https://www.qwencloud.com/models/qwen4-35b-a3b",
+      official: true,
+      watch: ["qwen4-35b-a3b", "$0.36"]
+    },
+    {
+      id: "qwen-changelog",
+      providerId: "qwen",
+      sourceType: "provider",
+      label: "QwenCloud · 模型发布",
+      url: "https://docs.qwencloud.com/changelog/models",
+      official: true,
+      watch: ["qwen4-max", "qwen4-35b-a3b"]
+    },
+    {
+      id: "zhipu-54",
+      providerId: "zhipu",
+      sourceType: "provider",
+      label: "GLM-5.4 · 发布",
+      url: "https://z.ai/blog/glm-5.4?lang=en",
+      official: true,
+      watch: ["GLM-5.4", "Open Weights"]
+    },
+    {
+      id: "kimi-31-pro",
+      providerId: "moonshot",
+      sourceType: "provider",
+      label: "Kimi K3.1 Pro · 发布",
+      url: "https://www.kimi.com/news/kimi-k3-1-pro",
+      official: true,
+      watch: ["Kimi K3.1 Pro"]
+    },
+    {
+      id: "kimi-31-weights",
+      providerId: "moonshot",
+      sourceType: "provider",
+      label: "Kimi K3.1 Pro · 权重与规格",
+      url: "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      official: true,
+      watch: ["1048576", "Kimi-K3.1-Pro"]
+    },
+    {
+      id: "mistral-large-4",
+      providerId: "mistral",
+      sourceType: "provider",
+      label: "Mistral Large 4 · 正式版",
+      url: "https://legal.mistral.ai/ai-governance/models/mistral-large-4/",
+      official: true,
+      watch: ["October 29", "Active"]
+    },
+    {
+      id: "mistral-large-4-price",
+      providerId: "mistral",
+      sourceType: "provider",
+      label: "Mistral Large 4 · 价格与规格",
+      url: "https://docs.mistral.ai/models/mistral-large-4-0",
+      official: true,
+      watch: ["mistral-large-4-0", "Open-Weight"]
+    },
+    {
+      id: "minimax-m4",
+      providerId: "minimax",
+      sourceType: "provider",
+      label: "MiniMax M4 · 发布与价格",
+      url: "https://www.minimax.io/blog/m4",
+      official: true,
+      watch: ["M4", "$3.10"]
+    },
+    {
+      id: "minimax-pricing",
+      providerId: "minimax",
+      sourceType: "provider",
+      label: "MiniMax · API 定价",
+      url: "https://platform.minimax.io/docs/pricing/overview",
+      official: true,
+      watch: ["MiniMax-M4", "$3.10"]
+    },
+    {
+      id: "ling-changelog",
+      providerId: "ling",
+      sourceType: "provider",
+      label: "蚂蚁百灵 · 模型发布",
+      url: "https://developer.ant-ling.com/en/docs/getting-started/changelog",
+      official: true,
+      watch: ["Ling-3.2-flash", "Ling-3.2-air"]
+    },
+    {
+      id: "ling-price",
+      providerId: "ling",
+      sourceType: "provider",
+      label: "蚂蚁百灵 · 直连与第三方定价",
+      url: "https://developer.ant-ling.com/en/docs/models/price",
+      official: true,
+      watch: ["Ling-3.2-flash", "$0.90"]
+    },
+    {
+      id: "ling-weights",
+      providerId: "ling",
+      sourceType: "provider",
+      label: "Ling 3.2 Flash · 开放权重",
+      url: "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+      official: true,
+      watch: ["Ling-3.2-flash", "mit"]
+    },
+    {
+      id: "benchmark-arena-reprint",
       sourceType: "benchmark",
-      label: "AA · Astra 与最新编程 Agent 对比",
-      url: "https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra",
+      providerId: null,
+      label: "AI Rank · Arena 转载（12 月 7 日）",
+      url: "https://airanks.app/models/top-rated",
       official: false,
-      watch: ["astra", "coding agent", "terminal-bench"]
+      watch: ["Gemini 4 Carbon", "Claude Fable 5.2"]
+    },
+    {
+      id: "openai-sol-price",
+      sourceType: "provider",
+      providerId: "openai",
+      label: "GPT-5.6 Sol · 规格与价格",
+      url: "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+      official: true,
+      watch: ["gpt-5.6-sol", "$30.00"]
+    },
+    {
+      id: "google-pricing",
+      sourceType: "provider",
+      providerId: "google",
+      label: "Gemini · API 价格",
+      url: "https://ai.google.dev/gemini-api/docs/pricing",
+      official: true,
+      watch: ["Gemini 3.8 Flash", "2027"]
+    },
+    {
+      id: "benchmark-aa-openai",
+      sourceType: "benchmark",
+      providerId: null,
+      label: "AA · OpenAI 厂商榜",
+      url: "https://artificialanalysis.ai/models/creators/openai",
+      official: false,
+      watch: ["v5.0.2", "GPT-5.6 Sol"]
+    },
+    {
+      id: "benchmark-aa-meta",
+      sourceType: "benchmark",
+      providerId: null,
+      label: "AA · Meta 厂商榜",
+      url: "https://artificialanalysis.ai/models/creators/meta",
+      official: false,
+      watch: ["v5.0.2", "Muse Spark 1.3"]
+    },
+    {
+      id: "benchmark-aa-zai",
+      sourceType: "benchmark",
+      providerId: null,
+      label: "AA · Z.ai 厂商榜",
+      url: "https://artificialanalysis.ai/models/creators/zai",
+      official: false,
+      watch: ["v5.0.2", "GLM-5.3", "GLM-5.3-Flash"]
+    },
+    {
+      id: "benchmark-aa-deepseek",
+      sourceType: "benchmark",
+      providerId: null,
+      label: "AA · DeepSeek 厂商榜",
+      url: "https://artificialanalysis.ai/models/creators/deepseek",
+      official: false,
+      watch: ["v5.0.2", "DeepSeek V4 Pro 0813"]
+    },
+    {
+      id: "benchmark-aa-google",
+      sourceType: "benchmark",
+      providerId: null,
+      label: "AA · Google 厂商榜",
+      url: "https://artificialanalysis.ai/models/creators/google",
+      official: false,
+      watch: ["v5.0.2", "Gemini 3.8 Flash"]
     }
   ],
-  notes: ["模型资料人工核实于 2026-09-10；AA 统一 v4.3，日期表示榜单读取日；Arena 保留榜单公布的 2026-09-02。", "价格保留各自来源、核实日期及适用条件；Meta 与 Gemini Flash-Lite 当前采用 AA 记录，明确注明。", "终端主指标统一为 AA Terminal-Bench 4.0；旧版厂商成绩仅作带日期的专项记录。", "新型号不继承旧版分数。Qwen 0902、Command A+、Nova 2 Omni 的可比缺口保持 N/A。", "每日任务仅低频串行检查固定来源，失败保留人工核实数据；不会自动将观察词转换为模型或分数。", "历史发布节奏只提示关注时间，不承诺发布日期或发布概率。"],
-  curatedAt: "2026-09-10"
+  notes: [
+    "2026-12-13 读取 AA 智力指数 v5.0.2。主榜数值保留两位小数，厂商分榜按公开的整数记录。旧版分数不参与比较。",
+    "Arena 榜单标注 2026-11-22。部分分数由 AI Rank 12 月 7 日转载，具体档位以 Arena 为准。",
+    "每百万输出 tokens 的价格不包含输入、缓存或工具费用。订阅和限免无法代表长期按量成本。",
+    "工程与终端采用 FrontierCode-AA 2.0 和 Terminal-Bench 4.1。旧版厂商成绩仅作带日期的专项记录。",
+    "每日任务仅低频串行检查固定来源。分数和价格由人工核对，保留核对日期。",
+    "历史发布节奏只提示关注时间，不承诺发布日期或发布概率。"
+  ],
+  curatedAt: "2026-12-13"
 };

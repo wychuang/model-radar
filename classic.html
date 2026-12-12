@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A source-backed radar for frontier AI models, benchmarks, release events, and provider cadence.">
+    <title>经典榜单 · Model Radar</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main id="app" class="app" data-smoke="model-radar">
+      <header class="mast">
+        <div class="brand-block">
+          <p>GLOBAL MODEL INTELLIGENCE</p>
+          <h1>Model Radar</h1>
+          <span>世界大模型雷达</span>
+        </div>
+        <div class="mast-manifesto">
+          <strong>发生了什么，接下来盯什么</strong>
+          <p>官方发布 · 独立评测 · 发行节奏</p>
+          <nav class="view-nav" aria-label="选择浏览方式"><a href="./">探索模型雷达 ↗</a><a href="./#value-frontier">模型斩杀线 ↗</a><a href="./v2.html">研究桌面 ↗</a></nav>
+        </div>
+        <div class="mast-readout" aria-label="snapshot status">
+          <span>AS OF</span>
+          <strong id="as-of-label">--</strong>
+          <small id="refresh-label">--</small>
+        </div>
+      </header>
+
+      <aside class="evidence-status" aria-label="数据与来源检查状态">
+        <span id="evidence-summary"></span>
+        <a id="source-summary" href="#source-title"></a>
+      </aside>
+
+      <section id="signals" class="signal-grid" aria-label="global model signals"></section>
+
+      <section class="switchboard" aria-labelledby="switchboard-title">
+        <header class="switchboard-head">
+          <div>
+            <p>BENCHMARK VIEW</p>
+            <h2 id="switchboard-title">切换指标，查看同一批模型如何重排</h2>
+          </div>
+          <div id="metric-tabs" class="metric-tabs" role="tablist" aria-label="选择评分口径"></div>
+        </header>
+
+        <div class="scoreboard">
+          <aside id="metric-hero" class="metric-hero" aria-live="polite"></aside>
+          <section class="ranking-panel" aria-label="model ranking">
+            <div class="ranking-head">
+              <span>排名 / 模型</span>
+              <span>相对位置</span>
+              <span>分值</span>
+            </div>
+            <div id="leaderboard" class="leaderboard"></div>
+          </section>
+          <aside id="selected-model" class="selected-model" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <section class="event-band" aria-labelledby="event-title">
+        <header>
+          <p>TIMELINE</p>
+          <h2 id="event-title">发生与待观察</h2>
+        </header>
+        <div id="event-list" class="event-list"></div>
+      </section>
+
+      <section class="lower-deck">
+        <section class="clock-panel" aria-labelledby="clock-title">
+          <header class="section-head">
+            <div>
+              <p>RELEASE RHYTHM</p>
+              <h2 id="clock-title">发行节奏</h2>
+            </div>
+            <span>推断窗口 / 不承诺日期</span>
+          </header>
+          <div id="clock-list" class="clock-list"></div>
+        </section>
+
+        <section class="source-panel" aria-labelledby="source-title">
+          <header class="section-head">
+            <div>
+              <p>BENCHMARK INPUTS</p>
+              <h2 id="source-title">来源与变化</h2>
+            </div>
+            <span>点击进入原始页面</span>
+          </header>
+          <div id="source-list" class="source-list"></div>
+        </section>
+      </section>
+
+      <footer class="footnotes">
+        <strong>口径说明</strong>
+        <div id="notes"></div>
+      </footer>
+    </main>
+
+    <script type="module" src="./src/app.mjs"></script>
+  </body>
+</html>
