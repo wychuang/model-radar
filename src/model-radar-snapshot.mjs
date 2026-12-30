@@ -1,6 +1,6 @@
 export const modelRadarSnapshot = {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T04:11:41.755Z",
+  "generatedAt": "2026-12-30T02:38:47.472Z",
   "refresh": {
     "cadence": "daily",
     "nextRunHint": "daily low-frequency source refresh; failures keep curated benchmark rows intact",
@@ -3786,22 +3786,22 @@ export const modelRadarSnapshot = {
         "gpt-5.6-sol",
         "swe-bench pro"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "gpt-5.6",
         "gpt-5.6-sol",
         "swe-bench pro"
       ],
-      "sha256": "00d9f5a2a89081b5818f5257b360bd9abe0f8e415a586a5d480773506e6abf21",
+      "sha256": "e1184ab666dff1e131ba53a2fadf057159b93d7f6384509b3120a8e688636923",
       "foundSignals": [
         "gpt-5.6",
         "gpt-5.6-sol",
         "swe-bench pro"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -3817,22 +3817,22 @@ export const modelRadarSnapshot = {
         "1017",
         "0813"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "deepseek-v4.1-flash",
         "1017",
         "0813"
       ],
-      "sha256": "43c37ff346be437f86195e4ea42fefcf14cd38aa5346bd5b9e3610e1c1ba1cb9",
+      "sha256": "274151c7a560969e869c302eab42e39604b84ffe09e6f6748f082d00e2c6684f",
       "foundSignals": [
         "deepseek-v4.1-flash",
         "1017",
         "0813"
       ],
-      "changed": false,
-      "lastChangedAt": "2026-12-26T02:15:49.250Z",
+      "changed": true,
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -3848,9 +3848,9 @@ export const modelRadarSnapshot = {
         "command-a-plus",
         "apache 2.0"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "command a+",
         "command-a-plus",
@@ -3879,21 +3879,21 @@ export const modelRadarSnapshot = {
         "gpt-6.3-astra",
         "fable-5.2"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "v5.0.2",
         "gpt-6.3-astra",
         "fable-5.2"
       ],
-      "sha256": "d9fc676a2824b982dc22768b68e3eae87cd677817d72cacb1ae8fd8d075c0bd4",
+      "sha256": "05c1dc303a4e927d7bf529208ec77df4030a541b86c5bfa128fc6fa464a0b73e",
       "foundSignals": [
         "gpt-6.3-astra",
         "fable-5.2"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": {
         "detectedAt": "2026-12-24T02:29:56.344Z",
         "added": [],
@@ -3916,16 +3916,16 @@ export const modelRadarSnapshot = {
         "terminal-bench",
         "swe-atlas"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "coding agent index",
         "frontiercode",
         "terminal-bench",
         "swe-atlas"
       ],
-      "sha256": "efd342d0b7edbcca6b9c3b8e180fcafee95ee38a60ee3f275f1833156168d452",
+      "sha256": "fef0625459fdd25a9edd96cd77e58c4acf815dc3f6ade03917c050bedc9ecc59",
       "foundSignals": [
         "coding agent index",
         "frontiercode",
@@ -3933,7 +3933,7 @@ export const modelRadarSnapshot = {
         "swe-atlas"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": {
         "detectedAt": "2026-10-23T00:36:51.264Z",
         "added": [],
@@ -3955,21 +3955,21 @@ export const modelRadarSnapshot = {
         "agentic real-world work",
         "elo"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "gdpval-aa v2",
         "agentic real-world work",
         "elo"
       ],
-      "sha256": "5952ae7d50e0a3ee8789a8fa5403f44bec29f66f65f2b558b4e6cee0f9b7b16b",
+      "sha256": "43bc60ebe0edfc4a5d66d28482d34def7a97925811ddda5682c6ba57edbb6f3b",
       "foundSignals": [
         "gdpval-aa v2",
         "elo"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -3985,22 +3985,22 @@ export const modelRadarSnapshot = {
         "agentic knowledge work",
         "elo"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "aa-briefcase",
         "agentic knowledge work",
         "elo"
       ],
-      "sha256": "0983833b0b0e74154c4411da4f33b2db2cd65b2fa1dd262f188d8e3f243b2776",
+      "sha256": "a6354fec33c535ee0e2982105863c3968bf654a247c17fbeb96cafa1afea0666",
       "foundSignals": [
         "aa-briefcase",
         "agentic knowledge work",
         "elo"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4016,7 +4016,7 @@ export const modelRadarSnapshot = {
         "Gemini 4 Carbon",
         "Claude Fable 5.2"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": false,
       "lastSuccessAt": null,
       "lastSuccessfulWatch": [],
@@ -4039,9 +4039,9 @@ export const modelRadarSnapshot = {
         "verified",
         "pro"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "swe-bench",
         "verified",
@@ -4070,9 +4070,9 @@ export const modelRadarSnapshot = {
         "leaderboard",
         "agent"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "agents last exam",
         "leaderboard",
@@ -4101,22 +4101,22 @@ export const modelRadarSnapshot = {
         "sonnet 5.5",
         "haiku 5.5"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "fable 5.2",
         "sonnet 5.5",
         "haiku 5.5"
       ],
-      "sha256": "9d8899983e13f4294d50dc6b04365c24d2b48723331abf812d26582b3a3e51f1",
+      "sha256": "06598511ca16bab1520910b42bd1668d88a1daf2cefb31c9800772a485ca29f2",
       "foundSignals": [
         "fable 5.2",
         "sonnet 5.5",
         "haiku 5.5"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": {
         "detectedAt": "2026-09-11T00:05:07.821Z",
         "added": [
@@ -4139,7 +4139,7 @@ export const modelRadarSnapshot = {
         "gemini-3.8-flash",
         "1,048,576"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": false,
       "lastSuccessAt": null,
       "lastSuccessfulWatch": [],
@@ -4162,21 +4162,21 @@ export const modelRadarSnapshot = {
         "1017",
         "peak"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "0813",
         "1017",
         "peak"
       ],
-      "sha256": "8cdf5407047494abfb3405e1cad6a4f5675b836e171a11a1271bdc0335802d00",
+      "sha256": "20c38197a8c024bffbe2a4cfde7c6b1109b996226ae3a2c0044debba3aa11d8a",
       "foundSignals": [
         "0813",
         "peak"
       ],
-      "changed": false,
-      "lastChangedAt": "2026-12-26T02:15:49.250Z",
+      "changed": true,
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": {
         "detectedAt": "2026-12-15T15:59:30.152Z",
         "added": [],
@@ -4197,20 +4197,20 @@ export const modelRadarSnapshot = {
         "v4-pro",
         "off-peak"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "v4-pro",
         "off-peak"
       ],
-      "sha256": "b9415f213991e824e38b2febb385d110e8994130dcea948740573ce7e6410116",
+      "sha256": "6fe8d9e0cd7eb4d0ff6f84e55ad2d00cbf711ff6d137e8c36322c644fe5a33dd",
       "foundSignals": [
         "v4-pro",
         "off-peak"
       ],
-      "changed": false,
-      "lastChangedAt": "2026-12-26T02:15:49.250Z",
+      "changed": true,
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4225,20 +4225,20 @@ export const modelRadarSnapshot = {
         "kimi k3.1 pro",
         "highspeed"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "kimi k3.1 pro",
         "highspeed"
       ],
-      "sha256": "689b11b01326d7278792214cca356e070c621c17e40df7cac72a6f23e77e7b1a",
+      "sha256": "5d476fc10f35673da0a1ba729f65e09c16f9b2dcf9a94725b89c719abdb7a4b5",
       "foundSignals": [
         "kimi k3.1 pro",
         "highspeed"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4253,20 +4253,20 @@ export const modelRadarSnapshot = {
         "glm-5.3",
         "glm-5.3-flash"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "glm-5.3",
         "glm-5.3-flash"
       ],
-      "sha256": "0eb66f1533619bb02d5c5eb905461b27313144f5bc49f9b2ed4972d43b3334d5",
+      "sha256": "37c824faa7a5d70901de3c2949f0b9d4ad2bb36c1ba58dfd126a3e76c018edde",
       "foundSignals": [
         "glm-5.3",
         "glm-5.3-flash"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4281,20 +4281,20 @@ export const modelRadarSnapshot = {
         "glm-5.4",
         "glm-5.3-flash"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "glm-5.4",
         "glm-5.3-flash"
       ],
-      "sha256": "3c2a293516cbf1fb58f38db2b0837c449230338bdfc5a35aea2b7649b3ed26bb",
+      "sha256": "9f4d2fc2092f9275eec397de8f41612823afb1c081cff16c38465de5189994a5",
       "foundSignals": [
         "glm-5.4",
         "glm-5.3-flash"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4311,16 +4311,16 @@ export const modelRadarSnapshot = {
         "GPT-6.1 Terra",
         "GPT-6 Luna"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "GPT-6.3 Astra",
         "GPT-6.2 Sol",
         "GPT-6.1 Terra",
         "GPT-6 Luna"
       ],
-      "sha256": "0839ef6a85f2c3685ac8486848b1b35c77d91a3423fde4b2cad155cf4e803ff6",
+      "sha256": "9042f69cf3f46b4320f4ecf7621d44feb1b618222d090b446c69e87857c6d389",
       "foundSignals": [
         "GPT-6.3 Astra",
         "GPT-6.2 Sol",
@@ -4328,7 +4328,7 @@ export const modelRadarSnapshot = {
         "GPT-6 Luna"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4343,20 +4343,20 @@ export const modelRadarSnapshot = {
         "gpt-6.3-astra",
         "1,050,000"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "gpt-6.3-astra",
         "1,050,000"
       ],
-      "sha256": "ee6cb033091a2285199b02d710331cb593ac756a038d1ca44e727c54d573f5b6",
+      "sha256": "3cf23626dff2f4a3327b0d7f5a83eb5106438d5f11900704376c0bbdb1f9a73a",
       "foundSignals": [
         "gpt-6.3-astra",
         "1,050,000"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4371,20 +4371,20 @@ export const modelRadarSnapshot = {
         "gpt-6.2-sol",
         "1,050,000"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "gpt-6.2-sol",
         "1,050,000"
       ],
-      "sha256": "d5b5f85889e478f97b4e5a4e15bf83bfab2b29aedbaa9a60a3365c699c6546d9",
+      "sha256": "1622b6d4bab9bd31827b2ad13f11736e3ac821d50b8868821e0ef288a24ee3d1",
       "foundSignals": [
         "gpt-6.2-sol",
         "1,050,000"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4399,20 +4399,20 @@ export const modelRadarSnapshot = {
         "gpt-6.1-terra",
         "1,050,000"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "gpt-6.1-terra",
         "1,050,000"
       ],
-      "sha256": "7a25acf2d8f9a95ca2a94c6fba60336b0f2125dee8b15536efd7846af04c182c",
+      "sha256": "5a3d7a999c220ca36460c0e8dd2830c7a8eaa8b444f1fe5a40c38ac778e4232a",
       "foundSignals": [
         "gpt-6.1-terra",
         "1,050,000"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4427,20 +4427,20 @@ export const modelRadarSnapshot = {
         "gpt-6-luna",
         "1,050,000"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "gpt-6-luna",
         "1,050,000"
       ],
-      "sha256": "89777445f15729adc60125ec8f71441faf8fac1e93cc33eec4a727b191a1bc46",
+      "sha256": "f5bf23c1cdbfeac0e013d1524670d2c6790803a90769522e3b9d0f57782410fb",
       "foundSignals": [
         "gpt-6-luna",
         "1,050,000"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4457,16 +4457,16 @@ export const modelRadarSnapshot = {
         "Haiku 5.5",
         "Sonnet 5.5"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "Fable 5.2",
         "Opus 5.5",
         "Haiku 5.5",
         "Sonnet 5.5"
       ],
-      "sha256": "8939fec854f23e06e4946ca65c33ced58204132c9480ed044db5183442e8f8e8",
+      "sha256": "80022906a8102d830b4670f106a74ec023704b98e39bf0701bbb91fc81358dfa",
       "foundSignals": [
         "Fable 5.2",
         "Opus 5.5",
@@ -4474,7 +4474,7 @@ export const modelRadarSnapshot = {
         "Sonnet 5.5"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4489,20 +4489,20 @@ export const modelRadarSnapshot = {
         "Fable 5.2",
         "Haiku 5.5"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "Fable 5.2",
         "Haiku 5.5"
       ],
-      "sha256": "126a62ee59a64b6fffe7a8575c547a99b5c99c2b2ca8e16a583571caa42d4c47",
+      "sha256": "91de666cd2c1066f3dd3d79542ace072fb7a622926f5f439458c363403d7aa70",
       "foundSignals": [
         "Fable 5.2",
         "Haiku 5.5"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4518,7 +4518,7 @@ export const modelRadarSnapshot = {
         "Gemini 4 Carbon",
         "Gemini 4 Hydrogen"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": false,
       "lastSuccessAt": null,
       "lastSuccessfulWatch": [],
@@ -4540,7 +4540,7 @@ export const modelRadarSnapshot = {
         "gemini-4-neon",
         "1,048,576"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": false,
       "lastSuccessAt": null,
       "lastSuccessfulWatch": [],
@@ -4562,7 +4562,7 @@ export const modelRadarSnapshot = {
         "gemini-4-carbon",
         "1,048,576"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": false,
       "lastSuccessAt": null,
       "lastSuccessfulWatch": [],
@@ -4584,7 +4584,7 @@ export const modelRadarSnapshot = {
         "gemini-4-hydrogen",
         "1,048,576"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": false,
       "lastSuccessAt": null,
       "lastSuccessfulWatch": [],
@@ -4606,7 +4606,7 @@ export const modelRadarSnapshot = {
         "grok-4.7",
         "500k"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": false,
       "lastSuccessAt": null,
       "lastSuccessfulWatch": [],
@@ -4628,20 +4628,20 @@ export const modelRadarSnapshot = {
         "muse-wonder-1.0",
         "muse-ember-1.1"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "muse-wonder-1.0",
         "muse-ember-1.1"
       ],
-      "sha256": "681acafe6f00b2a008a2e7859b86b29d653b6db602b3babf09e015387ae501fe",
+      "sha256": "f233f8fc17a9fad5344f5e01cd112a5ae95d1cbe448514f6756faaae523e968f",
       "foundSignals": [
         "muse-wonder-1.0",
         "muse-ember-1.1"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4656,20 +4656,20 @@ export const modelRadarSnapshot = {
         "1,048,576",
         "muse-ember-1.1"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "1,048,576",
         "muse-ember-1.1"
       ],
-      "sha256": "488df193ed9f793ab15a6eb5ae3aeab0a804400a83cf5ac081aec2144c066548",
+      "sha256": "4cda4e159fc5e9dbdc13ced4408f0be0b8169fb3fa70d327b37c1eb8e9d2a072",
       "foundSignals": [
         "1,048,576",
         "muse-ember-1.1"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4684,20 +4684,20 @@ export const modelRadarSnapshot = {
         "Muse Wonder",
         "Muse Code"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "Muse Wonder",
         "Muse Code"
       ],
-      "sha256": "8d3b53b26a0f86038b22ca78c135e77596103d231df62d24a08f848973e05362",
+      "sha256": "d7374c19a57c4fa2374f7c57c5cfa937576f15caf832552152c4e77774bd8457",
       "foundSignals": [
         "Muse Wonder",
         "Muse Code"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4711,18 +4711,18 @@ export const modelRadarSnapshot = {
       "watch": [
         "Muse Ember 1.1"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "Muse Ember 1.1"
       ],
-      "sha256": "ce62f26e454ada77f596d487dec1eee884400cc93e47b9a5ccc62463c3e70ae0",
+      "sha256": "55f7bad93a30273b567e0c594de8e14c025f3f4669aef250424d13b8be916033",
       "foundSignals": [
         "Muse Ember 1.1"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4737,20 +4737,20 @@ export const modelRadarSnapshot = {
         "Muse Ember 1.1",
         "$0.35"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "Muse Ember 1.1",
         "$0.35"
       ],
-      "sha256": "02762da902be157953bcc0b1119cdf5881c3eec04aaeaeabad8fdca4715799e6",
+      "sha256": "96c662f8083ffd10f0a2e5b20a6236bf42217511f4b5d9d83808814dfbe1d109",
       "foundSignals": [
         "Muse Ember 1.1",
         "$0.35"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4765,20 +4765,20 @@ export const modelRadarSnapshot = {
         "muse-wonder-full-1.0",
         "Muse Code"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "muse-wonder-full-1.0",
         "Muse Code"
       ],
-      "sha256": "8a8a467aee4c9c743b4a7ba28f47d085ce1868c6b21cfbac74e760c391fb7e5d",
+      "sha256": "41c0fc2909be066d68e404082c1a67c606e076ba633716e728c5be22a47c823d",
       "foundSignals": [
         "muse-wonder-full-1.0",
         "Muse Code"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4793,9 +4793,9 @@ export const modelRadarSnapshot = {
         "amazon.ergo-1.0",
         "December 1, 2026"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "amazon.ergo-1.0",
         "December 1, 2026"
@@ -4820,16 +4820,16 @@ export const modelRadarSnapshot = {
       "watch": [
         "Qwen4-Max"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "Qwen4-Max"
       ],
-      "sha256": "5c261882ea4731987ecddb8867bfc28bbfa1b97220215668519f6658d57c8034",
+      "sha256": "1528bad02d8c1f39f229dca6560ccd1f6208868bf871583ee2ad851d7bdb7628",
       "foundSignals": [],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4844,19 +4844,19 @@ export const modelRadarSnapshot = {
         "qwen4-max",
         "$4.5"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "qwen4-max",
         "$4.5"
       ],
-      "sha256": "05f5d33ee62a04d3d0bf13e04508c6ffcfc285bc0940c564da94628c6fee36c6",
+      "sha256": "4ac703a73ba93d2f770a8a5f3c809a0d73e1d9e600b306bb388dc6a078f1ac84",
       "foundSignals": [
         "qwen4-max"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4871,19 +4871,19 @@ export const modelRadarSnapshot = {
         "qwen4-35b-a3b",
         "$0.36"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "qwen4-35b-a3b",
         "$0.36"
       ],
-      "sha256": "45ce71620350ef90aff4eedb8497b538e8a581f9a122d04a8cbc2a9d909159b4",
+      "sha256": "ca030753bc99ef686b9785c8b7cd1bb3094d6bb6aa87949498c4904c9883f334",
       "foundSignals": [
         "qwen4-35b-a3b"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4898,20 +4898,20 @@ export const modelRadarSnapshot = {
         "qwen4-max",
         "qwen4-35b-a3b"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "qwen4-max",
         "qwen4-35b-a3b"
       ],
-      "sha256": "68d7d592695b37dff7ce715be231af52188645e85203f9683806ee554a92b5b6",
+      "sha256": "637dbc4e968076ddff10bb37cb72a439bc5b9526e780d6f21892a8b8b999d837",
       "foundSignals": [
         "qwen4-max",
         "qwen4-35b-a3b"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4926,9 +4926,9 @@ export const modelRadarSnapshot = {
         "GLM-5.4",
         "Open Weights"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "GLM-5.4",
         "Open Weights"
@@ -4952,18 +4952,18 @@ export const modelRadarSnapshot = {
       "watch": [
         "Kimi K3.1 Pro"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "Kimi K3.1 Pro"
       ],
-      "sha256": "03dc581cf8feaedf581ba4634c151e9c54c67353135cf36ee765789426d6d12e",
+      "sha256": "09e993bc47ff487e6f6f392a5a69b175c728e45b5cebc4df896019018daa0fe2",
       "foundSignals": [
         "Kimi K3.1 Pro"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -4978,20 +4978,20 @@ export const modelRadarSnapshot = {
         "1048576",
         "Kimi-K3.1-Pro"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "1048576",
         "Kimi-K3.1-Pro"
       ],
-      "sha256": "334ebd5423be2e93491c7614f4f89784c3a981b450f3833e07096a5f0c70af2e",
+      "sha256": "077f7537f29d633cba7d4d048f7eadc2dc5bfd04526646892593cd0a27b0b9a4",
       "foundSignals": [
         "1048576",
         "Kimi-K3.1-Pro"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -5006,9 +5006,9 @@ export const modelRadarSnapshot = {
         "October 29",
         "Active"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "October 29",
         "Active"
@@ -5034,20 +5034,20 @@ export const modelRadarSnapshot = {
         "mistral-large-4-0",
         "Open-Weight"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "mistral-large-4-0",
         "Open-Weight"
       ],
-      "sha256": "4f6786511b454f0590060f38e7d952744ac51bc74c0ef3fb529158a2dca3f789",
+      "sha256": "d9ca6d149fe065e6398aac2f82fbf79e31c9de2dfc061abe7c044005b42d03c8",
       "foundSignals": [
         "mistral-large-4-0",
         "Open-Weight"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -5062,9 +5062,9 @@ export const modelRadarSnapshot = {
         "M4",
         "$3.10"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "M4",
         "$3.10"
@@ -5074,7 +5074,7 @@ export const modelRadarSnapshot = {
         "M4",
         "$3.10"
       ],
-      "changed": true,
+      "changed": false,
       "lastChangedAt": "2026-12-29T04:11:41.755Z",
       "signalChange": null,
       "error": ""
@@ -5090,20 +5090,20 @@ export const modelRadarSnapshot = {
         "MiniMax-M4",
         "$3.10"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "MiniMax-M4",
         "$3.10"
       ],
-      "sha256": "6616d7e23f42a32f6e3f66016ec485d64cfd1ad56f528904d2997ef72903ca0b",
+      "sha256": "330a6e49cffb090d130d61ab1f6838df4da4995e3903c087401a52c69921b980",
       "foundSignals": [
         "MiniMax-M4",
         "$3.10"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -5118,20 +5118,20 @@ export const modelRadarSnapshot = {
         "Ling-3.2-flash",
         "Ling-3.2-air"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "Ling-3.2-flash",
         "Ling-3.2-air"
       ],
-      "sha256": "26f8a91c14576e9902a976ff41301492697c2e888d045535203ee5c7f784adc8",
+      "sha256": "0bef3a9e251b50c2c521d4684d0f2f0eda1f1f95cc3c602ae673b191d245c56e",
       "foundSignals": [
         "Ling-3.2-flash",
         "Ling-3.2-air"
       ],
-      "changed": false,
-      "lastChangedAt": "2026-12-27T01:25:59.195Z",
+      "changed": true,
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -5146,20 +5146,20 @@ export const modelRadarSnapshot = {
         "Ling-3.2-flash",
         "$0.90"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "Ling-3.2-flash",
         "$0.90"
       ],
-      "sha256": "8a650c896ac1e9f4e70500320e019a259df5b3162852acbd6b0f0198c0e426dd",
+      "sha256": "162119c386c358695292d70772f9481bb5b23826c0afc011409497493fb8a014",
       "foundSignals": [
         "Ling-3.2-flash",
         "$0.90"
       ],
-      "changed": false,
-      "lastChangedAt": "2026-12-27T01:25:59.195Z",
+      "changed": true,
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -5174,20 +5174,20 @@ export const modelRadarSnapshot = {
         "Ling-3.2-flash",
         "mit"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "Ling-3.2-flash",
         "mit"
       ],
-      "sha256": "45fd19cf9185a2fc503a13bac862ccb62bc6f32ade0257cf24d40d82719b967e",
+      "sha256": "6b1d640711bdd65847cfb0f87d35fc12061bff588dee24df91917828eb9a67b4",
       "foundSignals": [
         "Ling-3.2-flash",
         "mit"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -5202,20 +5202,20 @@ export const modelRadarSnapshot = {
         "Gemini 4 Carbon",
         "Claude Fable 5.2"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "Gemini 4 Carbon",
         "Claude Fable 5.2"
       ],
-      "sha256": "0e9f70bf97b498a923607a9b4213482b0995d2bdb324f89724bd103b658cdffa",
+      "sha256": "279220b2b89ba983791e284df0887b1245c0b71c074d32c6661806c70ce94207",
       "foundSignals": [
         "Gemini 4 Carbon",
         "Claude Fable 5.2"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -5230,20 +5230,20 @@ export const modelRadarSnapshot = {
         "gpt-5.6-sol",
         "$30.00"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "gpt-5.6-sol",
         "$30.00"
       ],
-      "sha256": "c8602b562388ef4aa1a3df30080f8b585b9ca68d2a317c85ef327d2fc0eb7b0a",
+      "sha256": "a792a832df694cb475f4ff2831728d2a503c4428b5432c0abf0f4e200ccef1c9",
       "foundSignals": [
         "gpt-5.6-sol",
         "$30.00"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": null,
       "error": ""
     },
@@ -5258,7 +5258,7 @@ export const modelRadarSnapshot = {
         "Gemini 3.8 Flash",
         "2027"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": false,
       "lastSuccessAt": null,
       "lastSuccessfulWatch": [],
@@ -5280,19 +5280,19 @@ export const modelRadarSnapshot = {
         "v5.0.2",
         "GPT-5.6 Sol"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "v5.0.2",
         "GPT-5.6 Sol"
       ],
-      "sha256": "53760e39f2a3f905e83d3f3d40d2a5eddcb6fcbeeb88771518ec10b51fccda3f",
+      "sha256": "40e20d1d1ff8d788612852de55fbfc2fc8d8e3256f43618230d815372e1d73d4",
       "foundSignals": [
         "GPT-5.6 Sol"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": {
         "detectedAt": "2026-12-24T02:29:56.344Z",
         "added": [],
@@ -5313,19 +5313,19 @@ export const modelRadarSnapshot = {
         "v5.0.2",
         "Muse Spark 1.3"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "v5.0.2",
         "Muse Spark 1.3"
       ],
-      "sha256": "32997f27a292f3a61480d958a5488295d6267a87841fe2068b255833ad3e3ee1",
+      "sha256": "4d0b5bbb1db6c7a9e62abc5e0b9a5ca3ece1f93290b8ce5dc350fec0eac7d863",
       "foundSignals": [
         "Muse Spark 1.3"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": {
         "detectedAt": "2026-12-24T02:29:56.344Z",
         "added": [],
@@ -5347,21 +5347,21 @@ export const modelRadarSnapshot = {
         "GLM-5.3",
         "GLM-5.3-Flash"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "v5.0.2",
         "GLM-5.3",
         "GLM-5.3-Flash"
       ],
-      "sha256": "ba59415d7530a0d7ac4705765cf596a216f17e9af0b17dbd9c2f80d83c6c6bdd",
+      "sha256": "612e95a2e69e74ddd9cfa3853cf2a1172c0321983d3053ab21dfd2c61346b296",
       "foundSignals": [
         "GLM-5.3",
         "GLM-5.3-Flash"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": {
         "detectedAt": "2026-12-24T02:29:56.344Z",
         "added": [],
@@ -5382,19 +5382,19 @@ export const modelRadarSnapshot = {
         "v5.0.2",
         "DeepSeek V4 Pro 0813"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "v5.0.2",
         "DeepSeek V4 Pro 0813"
       ],
-      "sha256": "71b3663b484aa35708e7a66730ff1d74d01bcd1dc7bdda6e454f7fb11fa7b58f",
+      "sha256": "e73b1bd5c504e622d337dc7527c47e59d0619e6375dc30a10397425580c480ec",
       "foundSignals": [
         "DeepSeek V4 Pro 0813"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": {
         "detectedAt": "2026-12-24T02:29:56.344Z",
         "added": [],
@@ -5415,19 +5415,19 @@ export const modelRadarSnapshot = {
         "v5.0.2",
         "Gemini 3.8 Flash"
       ],
-      "lastCheckedAt": "2026-12-29T04:11:41.755Z",
+      "lastCheckedAt": "2026-12-30T02:38:47.472Z",
       "ok": true,
-      "lastSuccessAt": "2026-12-29T04:11:41.755Z",
+      "lastSuccessAt": "2026-12-30T02:38:47.472Z",
       "lastSuccessfulWatch": [
         "v5.0.2",
         "Gemini 3.8 Flash"
       ],
-      "sha256": "74686c94817c931f6eb0303f9719e82bbeda4ed582821c44e3b36ad0309aeba0",
+      "sha256": "accdf176d01011dcd35389c9b216119e30367bf3f92ab80aba1c4f77efa0f0fd",
       "foundSignals": [
         "Gemini 3.8 Flash"
       ],
       "changed": true,
-      "lastChangedAt": "2026-12-29T04:11:41.755Z",
+      "lastChangedAt": "2026-12-30T02:38:47.472Z",
       "signalChange": {
         "detectedAt": "2026-12-24T02:29:56.344Z",
         "added": [],
